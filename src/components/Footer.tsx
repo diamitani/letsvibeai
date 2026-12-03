@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { BrandStrip, Logo } from './Brand';
 import { catalog } from '@/lib/catalog';
 import { site } from '@/lib/site';
+import { NewsletterSignup } from './NewsletterSignup';
 
 export function Footer() {
   return (
@@ -15,6 +16,7 @@ export function Footer() {
             <strong className="text-white">Real skills. Lasting impact.</strong> LetsVibeAI teaches people how to use AI
             confidently in their jobs and lives, then turns learning into real projects, workshops and community outcomes.
           </p>
+          <div className="mt-5"><NewsletterSignup source="footer" dark /></div>
           <p className="mt-4 text-sm">
             <a className="text-white hover:text-growth" href={`mailto:${site.email}`}>
               {site.email}

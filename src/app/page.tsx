@@ -3,6 +3,7 @@ import { ArrowRight, Clapperboard, Hammer, PlayCircle, Rocket } from 'lucide-rea
 import { CourseCard } from '@/components/CourseCard';
 import { JoinButton } from '@/components/JoinButton';
 import { NewsStrip } from '@/components/NewsStrip';
+import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { catalog, posterSrc, readingCatalog, totalVideoLessons, videoCourses, videoMinutesTotal } from '@/lib/catalog';
 import { offers, processSteps, site } from '@/lib/site';
@@ -120,6 +121,10 @@ export default function HomePage() {
       </section>
 
       <NewsStrip />
+
+      <section className="wrap py-10">
+        <NewsletterSignup source="home" />
+      </section>
 
       <section className="wrap py-16 sm:py-20">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

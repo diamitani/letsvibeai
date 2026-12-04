@@ -31,6 +31,8 @@ export interface Course {
   poster: string;
   outcomes: string[];
   whoFor: string;
+  /** Optional files learners can download from the course page (served from /public). */
+  downloads?: { label: string; href: string; note?: string }[];
   lessons: Lesson[];
 }
 
@@ -160,6 +162,36 @@ const cowork: Course = {
   lessons: loadLessons('claude-cowork', (s) => (s.startsWith('00') ? 'cw-00-trailer' : `cw-${s}`)),
 };
 
+const privateAi: Course = {
+  slug: 'private-ai',
+  folder: 'private-ai',
+  title: 'Build Your Own Private AI',
+  short: 'Private AI',
+  tagline: 'Run your own AI on a server you control, for close to $0, and talk to it from your phone.',
+  summary:
+    'Rent a free cloud server (Oracle, AWS or Azure), install Ollama, download open-source models from Ollama and Hugging Face, connect agent harnesses like OpenClaw, Hermes, Claude Code and OpenCode, and chat with it on WhatsApp or Telegram. Beginner steps with Intermediate and Advanced callouts.',
+  level: 'Beginner → Advanced',
+  unit: 'Part',
+  kind: 'reading',
+  accent: 'from-signal via-violet to-growth',
+  poster: '/images/course-private-ai-poster.jpg',
+  outcomes: [
+    'Explain what open-source AI is and why a private AI is worth running',
+    'Sign up for a free cloud VM, set billing alerts and lock the server down',
+    'Install Ollama, choose models that fit your RAM and pull them from Hugging Face',
+    'Connect OpenClaw, Hermes, Claude Code, OpenCode and Paperclip to your own models',
+    'Chat with your AI from WhatsApp or Telegram, 24/7',
+    'Use copy-paste prompts to get your own AI to help at every step',
+  ],
+  whoFor:
+    'Founders, creators, operators and curious beginners who want their own AI without paying per message, plus intermediate and advanced builders who want the exact configs. No GPU and no prior server experience needed.',
+  downloads: [
+    { label: 'Download the full course (PDF)', href: '/downloads/build-your-own-private-ai.pdf', note: '49 pages' },
+    { label: 'Download the Word version (.docx)', href: '/downloads/build-your-own-private-ai.docx', note: 'Editable' },
+  ],
+  lessons: loadLessons('private-ai'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -182,7 +214,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

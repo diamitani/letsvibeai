@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, PlayCircle } from 'lucide-react';
+import { ArrowRight, Download, PlayCircle } from 'lucide-react';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { CourseProgressBar } from '@/components/LessonProgress';
 import { catalog, courseMinutes, getCourse, hoursLabel, posterSrc, videoSrc } from '@/lib/catalog';
@@ -50,7 +50,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </p>
           {first && (
             <Link href={`/courses/${course.slug}/${first.slug}`} className="btn-primary mt-8">
-              Start {course.unit.toLowerCase()}  {first.number || 1} <ArrowRight className="h-4 w-4" />
+              {course.kind === 'reading' && first.number === 0 ? 'Start here' : `Start ${course.unit.toLowerCase()} ${first.number || 1}`} <ArrowRight className="h-4 w-4" />
             </Link>
           )}
         </div>
@@ -96,6 +96,26 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </ol>
         </div>
         <aside className="space-y-8">
+          {course.downloads && course.downloads.length > 0 && (
+            <div>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-muted">Downloads</h2>
+              <ul className="mt-3 space-y-2">
+                {course.downloads.map((d) => (
+                  <li key={d.href}>
+                    <a
+                      href={d.href}
+                      download
+                      className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:border-signal hover:text-signal"
+                    >
+                      <Download className="h-4 w-4 shrink-0" />
+                      <span className="flex-1">{d.label}</span>
+                      {d.note && <span className="font-mono text-[11px] font-normal text-muted">{d.note}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-muted">You will learn to</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink/80">

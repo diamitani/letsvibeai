@@ -367,5 +367,14 @@
   "seconds": 395.2,
   "src": "/videos/library/featured/lvai-private-ai.mp4",
   "poster": "/videos/library/featured/lvai-private-ai.jpg"
+ },
+ {
+  "id": "livebuild-2026-12-07",
+  "category": "daily-build",
+  "title": "LiveBuildAI: AI is hitting three walls at once (Dec 7, 2026)",
+  "date": "2026-12-07",
+  "seconds": 55.6,
+  "src": "/videos/library/daily-build/livebuild-2026-12-07.mp4",
+  "poster": "/videos/library/daily-build/livebuild-2026-12-07.jpg"
  }
 ]

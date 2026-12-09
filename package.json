@@ -2,7 +2,7 @@
   "name": "letsvibeai",
   "version": "0.1.0",
   "private": true,
-  "description": "LetsVibeAI redesign \u2014 idea to shipped product, Next.js App Router.",
+  "description": "LetsVibeAI redesign — idea to shipped product, Next.js App Router.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,6 +14,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",
     "marked": "^14.1.4",
+    "motion": "^15.0.2",
     "next": "^15.5.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

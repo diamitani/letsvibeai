@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mail, Newspaper, Rss } from 'lucide-react';
 import type { NewsFeedItem, NewsSourceWithCount } from '@/lib/news-types';
+import { SegmentedControl } from '@/components/planes/SegmentedControl';
 import { ArticleCard, CuratedCard, SourceDirectory } from '@/components/NewsCards';
 
 const tabs = [
@@ -47,23 +48,19 @@ export function NewsFeed({
 
   return (
     <>
-      <div role="tablist" aria-label="Filter news" className="flex flex-wrap gap-2 border-b border-line pb-5">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            onClick={() => select(t.key)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
-              tab === t.key ? 'bg-navy text-white' : 'border border-line bg-white text-muted hover:text-ink'
-            }`}
-          >
-            <t.Icon className="h-3.5 w-3.5" aria-hidden />
-            {t.label}
-            <span className={`font-mono text-[11px] ${tab === t.key ? 'text-white/60' : 'text-muted/70'}`}>{counts[t.key]}</span>
-          </button>
-        ))}
+      <div className="border-b border-line pb-5">
+        <SegmentedControl
+          id="news-filter"
+          compact={false}
+          className="w-full max-w-full"
+          options={tabs.map((t) => ({
+            label: `${t.label} ${counts[t.key]}`,
+            value: t.key,
+            icon: <t.Icon className="h-3.5 w-3.5" aria-hidden />,
+          }))}
+          value={tab}
+          onChange={(v) => isTab(v) && select(v)}
+        />
       </div>
 
       {(tab === 'all' || tab === 'rss' || tab === 'newsletter') && (

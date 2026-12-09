@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </div>
         </Providers>
-              <script defer src="https://command-center-artispreneur2.vercel.app/beacon.js" data-site="letsvibeai"></script>
+              <script defer src="https://diamitani-ops.vercel.app/beacon.js" data-site="letsvibeai"></script>
     </body>
     </html>
   );

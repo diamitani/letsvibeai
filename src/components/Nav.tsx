@@ -32,14 +32,14 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
-      <div className="wrap flex h-16 items-center justify-between gap-4">
+      <div className="wrap flex h-16 items-center justify-between gap-2 xl:gap-4">
         <Logo dark={false} />
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0 lg:flex xl:gap-1" aria-label="Main">
           {nav.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${active(l.href) ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'} ${l.href === '/dashboard' ? 'hidden xl:inline-flex' : ''}`}
+              className={`rounded-full px-2 py-2 text-[13px] font-medium transition xl:px-3.5 xl:text-sm ${active(l.href) ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'} ${l.href === '/dashboard' ? 'hidden xl:inline-flex' : ''}`}
             >
               {l.label}
             </Link>
@@ -48,10 +48,10 @@ export function Nav() {
         <div className="flex items-center gap-2">
           {ready && !user && (
             <>
-              <button type="button" onClick={() => openAuth('signin')} className="hidden rounded-full px-3.5 py-2 text-sm font-semibold text-muted hover:text-ink sm:block">
+              <button type="button" onClick={() => openAuth('signin')} className="hidden rounded-full px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink sm:block xl:px-3.5">
                 Sign in
               </button>
-              <button type="button" onClick={() => openAuth('signup')} className="btn-primary !px-4 !py-2.5">
+              <button type="button" onClick={() => openAuth('signup')} className="btn-primary !px-3 !py-2.5 xl:!px-4">
                 Join free
               </button>
             </>

@@ -123,7 +123,7 @@ function Setup({ uid }: { uid: string | null }) {
 function LabOne({ uid }: { uid: string | null }) {
   const { state, update } = useLabState(uid);
   const doneCount = labOne.steps.filter((s) => state.missionDone[s.id]).length;
-  const toggle = (id: string) => update({ missionDone: { ...state.missionDone, [id]: !state.missionDone[id] } });
+  const toggle = (id: string) => update((prev) => ({ missionDone: { ...prev.missionDone, [id]: !prev.missionDone[id] } }));
   return (
     <section className="card p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -162,7 +162,7 @@ function LabOne({ uid }: { uid: string | null }) {
                 className="input mt-3 min-h-20 font-mono text-sm"
                 placeholder={s.placeholder}
                 value={work}
-                onChange={(e) => update({ missionWork: { ...state.missionWork, [s.id]: e.target.value } })}
+                onChange={(e) => update((prev) => ({ missionWork: { ...prev.missionWork, [s.id]: e.target.value } }))}
               />
             </li>
           );

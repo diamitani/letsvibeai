@@ -38,7 +38,7 @@ function ProgressCard({ course }: { course: SlimCourse }) {
 function Missions({ uid }: { uid: string | null }) {
   const { state, update } = useLabState(uid);
   const toggle = (id: string) =>
-    update({ missionDone: { ...state.missionDone, [id]: !state.missionDone[id] } });
+    update((prev) => ({ missionDone: { ...prev.missionDone, [id]: !prev.missionDone[id] } }));
   const doneCount = flagshipMissions.filter((m) => state.missionDone[m.id]).length;
   const upcoming = flagshipMissions.filter((m) => !state.missionDone[m.id]).slice(0, 3);
   const finished = flagshipMissions.filter((m) => state.missionDone[m.id]).slice(-2);

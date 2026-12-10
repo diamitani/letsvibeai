@@ -61,9 +61,10 @@ export function useLabState(uid: string | null) {
   }, [uid]);
 
   const update = useCallback(
-    (patch: Partial<LabState>) => {
-      const next = { ...read(uid), ...patch };
-      write(uid, next);
+    (patch: Partial<LabState> | ((prev: LabState) => Partial<LabState>)) => {
+      const prev = read(uid);
+      const p = typeof patch === 'function' ? patch(prev) : patch;
+      write(uid, { ...prev, ...p });
     },
     [uid],
   );

@@ -1,0 +1,2731 @@
+{
+  "checked": "2026-12-10",
+  "entries": [
+    {
+      "id": "tool-0001",
+      "name": "10Web",
+      "url": "https://10web.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0002",
+      "name": "123apps",
+      "url": "https://123apps.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0003",
+      "name": "AdCreative",
+      "url": "https://www.adcreative.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0004",
+      "name": "Adobe Firefly",
+      "url": "https://firefly.adobe.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0005",
+      "name": "Adobe Podcast",
+      "url": "https://podcast.adobe.com/",
+      "category": "Audio & podcasts",
+      "summary": "Record and edit audio in a browser, or clean up a spoken recording."
+    },
+    {
+      "id": "tool-0006",
+      "name": "Agent GPT",
+      "url": "https://agentgpt.reworkd.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0007",
+      "name": "AI Art Shop",
+      "url": "https://aiartshop.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0008",
+      "name": "AI Code Mentor",
+      "url": "https://code-mentor.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0009",
+      "name": "AInspiration",
+      "url": "https://ainspiration.netlify.app/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0010",
+      "name": "AIPRM",
+      "url": "https://www.aiprm.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0011",
+      "name": "AnswerThePublic",
+      "url": "https://answerthepublic.com/en",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0012",
+      "name": "Anthiago",
+      "url": "https://anthiago.com/transcript/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0013",
+      "name": "ARAGON",
+      "url": "https://www.aragon.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0014",
+      "name": "Arsturn",
+      "url": "https://www.arsturn.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0015",
+      "name": "Article Forge",
+      "url": "https://www.articleforge.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0016",
+      "name": "Audie.ai",
+      "url": "https://www.audie.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0017",
+      "name": "AutoDraw",
+      "url": "https://www.autodraw.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0018",
+      "name": "AUTORY",
+      "url": "https://autory.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0019",
+      "name": "Avoma",
+      "url": "https://www.avoma.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0020",
+      "name": "AWEBER",
+      "url": "https://www.aweber.com/easy-email.htm",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0021",
+      "name": "Axiom.ai",
+      "url": "https://axiom.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0022",
+      "name": "BannerBear",
+      "url": "https://www.bannerbear.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0023",
+      "name": "Bardeen",
+      "url": "https://www.bardeen.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0024",
+      "name": "Basmo",
+      "url": "https://basmo.app/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-0025",
+      "name": "BEATOVEN.AI",
+      "url": "https://www.beatoven.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0026",
+      "name": "BeMyEyes",
+      "url": "https://www.bemyeyes.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0027",
+      "name": "Benchmark Email",
+      "url": "https://www.benchmarkemail.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0028",
+      "name": "Bertha AI",
+      "url": "https://bertha.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0029",
+      "name": "BetterLegal",
+      "url": "https://betterlegal.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0030",
+      "name": "BHuman",
+      "url": "https://app.bhuman.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0031",
+      "name": "BIGVU",
+      "url": "https://bigvu.tv/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0032",
+      "name": "Bing Image Generator",
+      "url": "https://www.bing.com/images/create/ai-image-generator",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0033",
+      "name": "BlueWillow AI",
+      "url": "https://bluewillow.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0034",
+      "name": "Boomy",
+      "url": "https://boomy.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0035",
+      "name": "Botsonic",
+      "url": "https://botsonic.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-0036",
+      "name": "Brancher AI",
+      "url": "https://www.brancher.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0037",
+      "name": "Breeze.ai",
+      "url": "https://www.hubspot.com/products/artificial-intelligence/breeze-ai-assistant",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0038",
+      "name": "Browse AI",
+      "url": "https://www.browse.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0039",
+      "name": "Bubble",
+      "url": "https://bubble.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0040",
+      "name": "CALL ANNIE AI",
+      "url": "https://callannie.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-0041",
+      "name": "Camel AGI",
+      "url": "https://camelagi.thesamur.ai/conversation",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0042",
+      "name": "Capcut",
+      "url": "https://www.capcut.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0043",
+      "name": "Captions",
+      "url": "https://captions.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0044",
+      "name": "Cascadeur",
+      "url": "https://cascadeur.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0045",
+      "name": "Castmagic",
+      "url": "https://www.castmagic.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0046",
+      "name": "ChainGPT",
+      "url": "https://www.chaingpt.org/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0047",
+      "name": "Chat GPT Prompt Generator",
+      "url": "https://app.brancher.ai/e0aac9b1-5ee9-4401-9651-b44615fed004",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0048",
+      "name": "ChatBase",
+      "url": "https://www.chatbase.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0049",
+      "name": "ChatBot",
+      "url": "https://www.chatbot.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-0050",
+      "name": "Chatbot Arena",
+      "url": "https://arena.ai/",
+      "category": "AI assistants",
+      "summary": "Compare AI models in head-to-head tests and view the results on a leaderboard."
+    },
+    {
+      "id": "tool-0051",
+      "name": "ChatBotKit",
+      "url": "https://chatbotkit.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0052",
+      "name": "CHATDEV",
+      "url": "https://github.com/OpenBMB/ChatDev",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0053",
+      "name": "ChatFast",
+      "url": "https://www.chatfast.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0054",
+      "name": "Chatfuel",
+      "url": "https://chatfuel.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0055",
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-0056",
+      "name": "ChatNode",
+      "url": "https://www.chatnode.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0057",
+      "name": "ChatSonic",
+      "url": "https://writesonic.com/chat",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0058",
+      "name": "CHEATLAYER",
+      "url": "https://cheatlayer.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0059",
+      "name": "Cheatography",
+      "url": "https://cheatography.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0060",
+      "name": "Citation Machine",
+      "url": "https://www.citationmachine.net/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0061",
+      "name": "Claid AI",
+      "url": "https://claid.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0062",
+      "name": "Cleanvoice.ai",
+      "url": "https://cleanvoice.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0063",
+      "name": "ClickMajic",
+      "url": "https://clickmajic.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0064",
+      "name": "CloneAI",
+      "url": "https://apps.apple.com/us/app/cloneai-ai-video-generator/id6444766851",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0065",
+      "name": "Cloudinary",
+      "url": "https://cloudinary.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0066",
+      "name": "Coach Vox",
+      "url": "https://coachvox.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0067",
+      "name": "CodeGeeX",
+      "url": "https://huggingface.co/spaces/zai-org/CodeGeeX",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0068",
+      "name": "Cody",
+      "url": "https://meetcody.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0069",
+      "name": "Cogram",
+      "url": "https://cogram.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0070",
+      "name": "Cohere",
+      "url": "https://cohere.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0071",
+      "name": "Cohesive",
+      "url": "https://cohesive.so/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0072",
+      "name": "CoinRule",
+      "url": "https://coinrule.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0073",
+      "name": "Colossyan",
+      "url": "https://www.colossyan.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0074",
+      "name": "Compose AI",
+      "url": "https://www.compose.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0075",
+      "name": "Conch AI",
+      "url": "https://www.getconch.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0076",
+      "name": "ContactOut",
+      "url": "https://contactout.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0077",
+      "name": "ContentBot",
+      "url": "https://contentbot.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0078",
+      "name": "Contentdrips AI",
+      "url": "https://contentdrips.com/ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0079",
+      "name": "ContentStudio",
+      "url": "https://contentstudio.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0080",
+      "name": "Convai",
+      "url": "https://convai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0081",
+      "name": "Copy Shark",
+      "url": "https://www.copyshark.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0082",
+      "name": "CopyGenius",
+      "url": "https://copygenius.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0083",
+      "name": "CopyMonkey",
+      "url": "https://copymonkey.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0084",
+      "name": "CopySmith",
+      "url": "https://www.copysmith.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0085",
+      "name": "CopySpace.ai",
+      "url": "https://www.copyspace.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0086",
+      "name": "CourseAI",
+      "url": "https://courseai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0087",
+      "name": "Creaitor.ai",
+      "url": "https://www.creaitor.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0088",
+      "name": "Creatosaurus",
+      "url": "https://www.creatosaurus.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0089",
+      "name": "Crystal",
+      "url": "https://www.crystalknows.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0090",
+      "name": "Cutout.pro",
+      "url": "https://www.cutout.pro/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0091",
+      "name": "D-ID",
+      "url": "https://www.d-id.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0092",
+      "name": "D-Wave",
+      "url": "https://www.dwavequantum.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0093",
+      "name": "DALL·E 2",
+      "url": "https://openai.com/index/dall-e-2/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0094",
+      "name": "Dash AI",
+      "url": "https://www.dashworks.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0095",
+      "name": "Databass AI",
+      "url": "https://databass.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0096",
+      "name": "DataBot",
+      "url": "https://www.databot-app.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0097",
+      "name": "Decktopus",
+      "url": "https://www.decktopus.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0098",
+      "name": "Deep-Image.ai",
+      "url": "https://deep-image.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0099",
+      "name": "DeepBeat",
+      "url": "https://deepbeat.org/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0100",
+      "name": "Deforum",
+      "url": "https://apps.apple.com/us/app/deforum-ai-art/id6449461964",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0101",
+      "name": "Descript",
+      "url": "https://www.descript.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0102",
+      "name": "Descript Overdub",
+      "url": "https://www.descript.com/tools/voice-cloning",
+      "category": "Audio & podcasts",
+      "summary": "Use a voice clone to revise spoken audio by editing the script."
+    },
+    {
+      "id": "tool-0103",
+      "name": "DesignEvo",
+      "url": "https://www.designevo.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0104",
+      "name": "Designrr",
+      "url": "https://go2.designrr.io/wordgenie2",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0105",
+      "name": "Designs.ai",
+      "url": "https://designs.ai/en",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0106",
+      "name": "DiffusionBee",
+      "url": "https://diffusionbee.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0107",
+      "name": "DirectIQ",
+      "url": "https://directiq.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0108",
+      "name": "DocLime",
+      "url": "https://doclime.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0109",
+      "name": "DoNotPay",
+      "url": "https://donotpay.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0110",
+      "name": "DOTYETI",
+      "url": "https://dotyeti.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0111",
+      "name": "Dr. Gupta",
+      "url": "https://www.drgupta.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0112",
+      "name": "Drafter AI",
+      "url": "https://drafter.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0113",
+      "name": "Drawtify",
+      "url": "https://drawtify.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0114",
+      "name": "Durable",
+      "url": "https://durable.com/ai-website-builder",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0115",
+      "name": "DUX-SOUP",
+      "url": "https://www.dux-soup.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0116",
+      "name": "Easy-Peasy AI",
+      "url": "https://easy-peasy.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0117",
+      "name": "EBSYNTH",
+      "url": "https://ebsynth.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0118",
+      "name": "Elai.io",
+      "url": "https://elai.io/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0119",
+      "name": "Elicit",
+      "url": "https://elicit.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0120",
+      "name": "ElsaSpeak",
+      "url": "https://elsaspeak.com/en",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0121",
+      "name": "EmailWritr",
+      "url": "https://www.emailwritr.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0122",
+      "name": "Enhancv",
+      "url": "https://enhancv.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-0123",
+      "name": "Enterpix",
+      "url": "https://www.enterpix.app/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0124",
+      "name": "Exemplary.ai",
+      "url": "https://exemplary.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0125",
+      "name": "Expandi",
+      "url": "https://expandi.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0126",
+      "name": "FaceApp",
+      "url": "https://www.faceapp.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0127",
+      "name": "Fake You",
+      "url": "https://fakeyou.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0128",
+      "name": "FeedHive",
+      "url": "https://www.feedhive.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0129",
+      "name": "Fine Share",
+      "url": "https://www.fineshare.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0130",
+      "name": "Flair.ai",
+      "url": "https://flair.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0131",
+      "name": "FlexClip",
+      "url": "https://www.flexclip.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0132",
+      "name": "FlexClip TTS",
+      "url": "https://www.flexclip.com/tools/text-to-speech/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0133",
+      "name": "FLIKI",
+      "url": "https://fliki.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0134",
+      "name": "FLOCK SOCIAL",
+      "url": "https://flocksocial.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0135",
+      "name": "Flow XO",
+      "url": "https://flowxo.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-0136",
+      "name": "FlutterFlow",
+      "url": "https://flutterflow.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0137",
+      "name": "FontJoy",
+      "url": "https://fontjoy.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0138",
+      "name": "FOTOR",
+      "url": "https://www.fotor.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0139",
+      "name": "FoxyApps",
+      "url": "https://www.foxyapps.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0140",
+      "name": "Framer AI",
+      "url": "https://www.framer.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0141",
+      "name": "Frase",
+      "url": "https://www.frase.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0142",
+      "name": "FreeConvert.com",
+      "url": "https://www.freeconvert.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0143",
+      "name": "Freedom GPT",
+      "url": "https://www.freedomgpt.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0144",
+      "name": "Friday",
+      "url": "https://www.heyfriday.ai/home",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0145",
+      "name": "GeekBot",
+      "url": "https://geekbot.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0146",
+      "name": "Genial.ly",
+      "url": "https://genially.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0147",
+      "name": "Genmo AI",
+      "url": "https://www.genmo.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0148",
+      "name": "Gerwin AI",
+      "url": "https://gerwin.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0149",
+      "name": "GetGenie",
+      "url": "https://getgenie.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0150",
+      "name": "GetIMG.ai",
+      "url": "https://getimg.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0151",
+      "name": "GetResponse",
+      "url": "https://www.getresponse.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0152",
+      "name": "Ghostcut",
+      "url": "https://jollytoday.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0153",
+      "name": "Github Copilot",
+      "url": "https://github.com/features/copilot",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0154",
+      "name": "Glean AI",
+      "url": "https://www.glean.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0155",
+      "name": "Glide",
+      "url": "https://www.glideapps.com/research",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0156",
+      "name": "GodMode.Space",
+      "url": "https://godmode.space/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0157",
+      "name": "GPT Workspace",
+      "url": "https://gpt.space/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0158",
+      "name": "GPTdash",
+      "url": "https://gptdash.com/live/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0159",
+      "name": "Grammarly",
+      "url": "https://www.grammarly.com/",
+      "category": "Writing & editing",
+      "summary": "Get grammar and clarity suggestions while you write."
+    },
+    {
+      "id": "tool-0160",
+      "name": "Guesty AI",
+      "url": "https://www.guesty.com/start/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0161",
+      "name": "Guidde",
+      "url": "https://www.guidde.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0162",
+      "name": "GumRoad",
+      "url": "https://gumroad.com/discover",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0163",
+      "name": "Hairstyle AI",
+      "url": "https://www.hairstyleai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0164",
+      "name": "Harmonai",
+      "url": "https://www.harmonai.org/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0165",
+      "name": "Headlime",
+      "url": "https://headlime.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0166",
+      "name": "HeadShot Pro",
+      "url": "https://www.headshotpro.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0167",
+      "name": "HelpDesk",
+      "url": "https://www.helpdesk.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0168",
+      "name": "HeyGen",
+      "url": "https://app.heygen.com/guest",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0169",
+      "name": "Hocoos AI",
+      "url": "https://hocoos.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0170",
+      "name": "Hoppy Copy",
+      "url": "https://hoppycopy.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0171",
+      "name": "HotPot.ai",
+      "url": "https://hotpot.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0172",
+      "name": "HueMint",
+      "url": "https://huemint.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0173",
+      "name": "Humantic AI",
+      "url": "https://humantic.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0174",
+      "name": "Humata AI",
+      "url": "https://www.humata.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0175",
+      "name": "HypeFury",
+      "url": "https://hypefury.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0176",
+      "name": "IdeaBuddy",
+      "url": "https://ideabuddy.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0177",
+      "name": "Ideogram AI",
+      "url": "https://ideogram.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0178",
+      "name": "IDWise",
+      "url": "https://www.idwise.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0179",
+      "name": "Image Colorizer",
+      "url": "https://imagecolorizer.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0180",
+      "name": "IMGlarger",
+      "url": "https://imglarger.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0181",
+      "name": "Impresso",
+      "url": "https://impresso.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0182",
+      "name": "Interior AI",
+      "url": "https://interiorai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0183",
+      "name": "InVideo",
+      "url": "https://invideo.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0184",
+      "name": "Jason AI",
+      "url": "https://reply.io/jason-ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0185",
+      "name": "Jasper AI",
+      "url": "https://www.jasper.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0186",
+      "name": "JBoard",
+      "url": "https://jboard.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0187",
+      "name": "Jenni AI",
+      "url": "https://jenni.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0188",
+      "name": "JOTFORM",
+      "url": "https://www.jotform.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0189",
+      "name": "JVZOO",
+      "url": "https://www.jvzoo.com/products",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0190",
+      "name": "KafKai",
+      "url": "https://kafkai.com/en/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0191",
+      "name": "Kaiber",
+      "url": "https://kaiber.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0192",
+      "name": "Kamua",
+      "url": "https://kamua.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0193",
+      "name": "Kartiv",
+      "url": "https://www.kartiv.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0194",
+      "name": "Keeper.ai",
+      "url": "https://www.keeper.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0195",
+      "name": "KENJI",
+      "url": "https://kenji.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0196",
+      "name": "KeywordInsights",
+      "url": "https://www.keywordinsights.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0197",
+      "name": "Khroma",
+      "url": "https://www.khroma.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0198",
+      "name": "Kickresume",
+      "url": "https://www.kickresume.com/en/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-0199",
+      "name": "Kicksta",
+      "url": "https://kicksta.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0200",
+      "name": "KleapAI",
+      "url": "https://kleap.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0201",
+      "name": "KreadoAI",
+      "url": "https://www.kreadoai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0202",
+      "name": "Krisp",
+      "url": "https://krisp.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0203",
+      "name": "LALAL",
+      "url": "https://www.lalal.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0204",
+      "name": "Languate",
+      "url": "https://languate.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0205",
+      "name": "Learning Studio AI",
+      "url": "https://learningstudioai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0206",
+      "name": "Lensa",
+      "url": "https://lensa.app/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0207",
+      "name": "Linguix",
+      "url": "https://linguix.com/",
+      "category": "Writing & editing",
+      "summary": "Check grammar and rewrite sentences."
+    },
+    {
+      "id": "tool-0208",
+      "name": "LinkWhisper",
+      "url": "https://linkwhisper.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0209",
+      "name": "Listnr AI",
+      "url": "https://listnr.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0210",
+      "name": "LitGrades",
+      "url": "https://litgrades.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-0211",
+      "name": "LiveChat",
+      "url": "https://www.livechat.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0212",
+      "name": "LiveReacting",
+      "url": "https://www.livereacting.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0213",
+      "name": "Locofy",
+      "url": "https://www.locofy.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0214",
+      "name": "Longshot AI",
+      "url": "https://www.longshot.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0215",
+      "name": "LoopCV",
+      "url": "https://www.loopcv.pro/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-0216",
+      "name": "Loudly",
+      "url": "https://www.loudly.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0217",
+      "name": "Luma AI",
+      "url": "https://lumalabs.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0218",
+      "name": "Lumen5",
+      "url": "https://lumen5.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0219",
+      "name": "Magai",
+      "url": "https://magai.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0220",
+      "name": "Magical",
+      "url": "https://www.getmagical.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0221",
+      "name": "MagicForm",
+      "url": "https://www.magicform.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0222",
+      "name": "MagicSlides",
+      "url": "https://www.magicslides.app/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0223",
+      "name": "MailRush",
+      "url": "https://mailrush.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0224",
+      "name": "MAKE",
+      "url": "https://www.make.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0225",
+      "name": "MakeForms",
+      "url": "https://makeforms.io/",
+      "category": "Productivity & automation",
+      "summary": "Build forms without code and route submissions into workflows."
+    },
+    {
+      "id": "tool-0226",
+      "name": "ManyChat",
+      "url": "https://manychat.com/product/ai",
+      "category": "Marketing & sales",
+      "summary": "Automate and review responses to customer messages."
+    },
+    {
+      "id": "tool-0227",
+      "name": "MarketMuse",
+      "url": "https://www.siteimprove.com/marketmuse/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0228",
+      "name": "MarkoPolo",
+      "url": "https://app.markopolo.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0229",
+      "name": "MARKY",
+      "url": "https://www.mymarky.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0230",
+      "name": "Maverick",
+      "url": "https://www.trymaverick.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0231",
+      "name": "Media.io",
+      "url": "https://www.media.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0232",
+      "name": "MediaMister",
+      "url": "https://www.mediamister.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0233",
+      "name": "Meet Geek",
+      "url": "https://meetgeek.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0234",
+      "name": "MeetAlfred",
+      "url": "https://meetalfred.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0235",
+      "name": "Merlin",
+      "url": "https://www.getmerlin.in/",
+      "category": "AI assistants",
+      "summary": "Chat with several AI models, summarize web pages, and ask questions about files."
+    },
+    {
+      "id": "tool-0236",
+      "name": "Microlink",
+      "url": "https://microlink.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0237",
+      "name": "Microsoft Designer",
+      "url": "https://designer.microsoft.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0238",
+      "name": "Microsoft SwiftKey",
+      "url": "https://www.microsoft.com/en-us/swiftkey",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0239",
+      "name": "MindReader",
+      "url": "https://themindreader.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0240",
+      "name": "Mini Course Generator",
+      "url": "https://minicoursegenerator.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0241",
+      "name": "MiniGPT-4",
+      "url": "https://minigpt-4.github.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0242",
+      "name": "MIXO",
+      "url": "https://www.mixo.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0243",
+      "name": "Monic.ai",
+      "url": "https://monic.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0244",
+      "name": "Monica",
+      "url": "https://monica.im/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0245",
+      "name": "MoonValley AI",
+      "url": "https://www.moonvalley.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0246",
+      "name": "Moosend",
+      "url": "https://moosend.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0247",
+      "name": "Morningscore",
+      "url": "https://morningscore.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0248",
+      "name": "Mottle",
+      "url": "https://mottle.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0249",
+      "name": "Move.ai",
+      "url": "https://move.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0250",
+      "name": "Mubert",
+      "url": "https://mubert.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0251",
+      "name": "MURF AI",
+      "url": "https://murf.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0252",
+      "name": "Musico",
+      "url": "https://www.musi-co.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0253",
+      "name": "My Brand New Logo",
+      "url": "https://mybrandnewlogo.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0254",
+      "name": "MyHeritage",
+      "url": "https://www.myheritage.com/dna/up",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0255",
+      "name": "MyVocal.AI",
+      "url": "https://www.myvocal.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0256",
+      "name": "Namelix",
+      "url": "https://namelix.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0257",
+      "name": "NapoleonCat",
+      "url": "https://napoleoncat.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0258",
+      "name": "Neural.Love",
+      "url": "https://neural.love/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0259",
+      "name": "Neuroflash",
+      "url": "https://app.neuroflash.com/free",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0260",
+      "name": "Ninja Forms",
+      "url": "https://ninjaforms.com/",
+      "category": "Productivity & automation",
+      "summary": "Create forms for WordPress using a drag-and-drop editor."
+    },
+    {
+      "id": "tool-0261",
+      "name": "NOAH’S ARK",
+      "url": "https://noahsark.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0262",
+      "name": "Notion AI",
+      "url": "https://www.notion.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0263",
+      "name": "Noty.ai",
+      "url": "https://noty.cello.so/Q8cxmRnS0oK",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0264",
+      "name": "ObjectRemover",
+      "url": "https://objectremover.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0265",
+      "name": "OCOYA",
+      "url": "https://www.ocoya.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0266",
+      "name": "OctaneAI",
+      "url": "https://www.octaneai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0267",
+      "name": "Octopus CRM",
+      "url": "https://octopuscrm.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0268",
+      "name": "OnceUponABot",
+      "url": "https://onceuponabot.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0269",
+      "name": "OpenArt",
+      "url": "https://openart.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0270",
+      "name": "OpusClip",
+      "url": "https://www.opus.pro/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0271",
+      "name": "Otter.ai",
+      "url": "https://otter.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0272",
+      "name": "OutfitsAI",
+      "url": "https://outfitsai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0273",
+      "name": "Oxolo",
+      "url": "https://www.oxolo.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0274",
+      "name": "Pabbly",
+      "url": "https://www.pabbly.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0275",
+      "name": "Palette.fm",
+      "url": "https://palette.fm/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0276",
+      "name": "Pallyy",
+      "url": "https://pallyy.com/tools/tweet-generator",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0277",
+      "name": "Paperpal",
+      "url": "https://www.editage.com/paperpal",
+      "category": "Education & research",
+      "summary": "Get language suggestions for academic writing."
+    },
+    {
+      "id": "tool-0278",
+      "name": "ParagraphAI",
+      "url": "https://www.paragraphai.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0279",
+      "name": "Parsio",
+      "url": "https://parsio.io/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0280",
+      "name": "PatternedAI",
+      "url": "https://www.patterned.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0281",
+      "name": "Pebblely",
+      "url": "https://pebblely.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0282",
+      "name": "Personal.ai",
+      "url": "https://www.personal.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0283",
+      "name": "PFPmaker",
+      "url": "https://pfpmaker.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0284",
+      "name": "PhantomBuster",
+      "url": "https://phantombuster.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0285",
+      "name": "PhotoKit",
+      "url": "https://photokit.com/landing/coupon.html",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0286",
+      "name": "PhotoPea",
+      "url": "https://www.photopea.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0287",
+      "name": "Pictory",
+      "url": "https://pictory.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0288",
+      "name": "PicWish",
+      "url": "https://picwish.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0289",
+      "name": "PicWonderful",
+      "url": "https://www.picwonderful.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0290",
+      "name": "Pixelcut",
+      "url": "https://www.pixelcut.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0291",
+      "name": "Pixlr",
+      "url": "https://pixlr.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0292",
+      "name": "PixTeller",
+      "url": "https://pixteller.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0293",
+      "name": "Plag.ai",
+      "url": "https://www.plag.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0294",
+      "name": "Platform StabilityAI",
+      "url": "https://platform.stability.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0295",
+      "name": "PlazmaPunk",
+      "url": "https://www.plazmapunk.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0296",
+      "name": "Plixi",
+      "url": "https://plixi.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0297",
+      "name": "Poe",
+      "url": "https://poe.com/s/n5arSAJWquYE9PK3c6OP",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-0298",
+      "name": "PolitePost",
+      "url": "https://politepost.net/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0299",
+      "name": "Pollinations",
+      "url": "https://replicate.com/pollinations",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0300",
+      "name": "Poly AI",
+      "url": "https://poly.app/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0301",
+      "name": "Polycam",
+      "url": "https://poly.cam/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0302",
+      "name": "POSTLY",
+      "url": "https://postly.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0303",
+      "name": "PostWise",
+      "url": "https://postwise.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0304",
+      "name": "Predis.ai",
+      "url": "https://predis.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0305",
+      "name": "PrePost SEO",
+      "url": "https://www.prepostseo.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0306",
+      "name": "Printify",
+      "url": "https://printify.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0307",
+      "name": "Profile Picture AI",
+      "url": "https://www.profilepicture.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0308",
+      "name": "QR Code AI",
+      "url": "https://qrcode-ai.com/en-US",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0309",
+      "name": "Quickchat",
+      "url": "https://quickchat.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0310",
+      "name": "RADAAR",
+      "url": "https://www.radaar.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0311",
+      "name": "RASK",
+      "url": "https://www.rask.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0312",
+      "name": "Rationale",
+      "url": "https://rationale.jina.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0313",
+      "name": "Raycast",
+      "url": "https://www.raycast.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0314",
+      "name": "Read",
+      "url": "https://www.read.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0315",
+      "name": "Reface.ai",
+      "url": "https://reface.ai/unboring",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0316",
+      "name": "Refrens",
+      "url": "https://www.refrens.com/free-online-invoice-generator",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0317",
+      "name": "Regie.ai",
+      "url": "https://regie.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0318",
+      "name": "RELUME",
+      "url": "https://www.relume.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0319",
+      "name": "Rephrase.AI",
+      "url": "https://www.rephraseai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0320",
+      "name": "Rephrasely",
+      "url": "https://rephrasely.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0321",
+      "name": "Replicate",
+      "url": "https://replicate.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0322",
+      "name": "Replika",
+      "url": "https://replika.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0323",
+      "name": "Replit",
+      "url": "https://replit.com/products/agent",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0324",
+      "name": "Reply.io",
+      "url": "https://reply.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0325",
+      "name": "ResearchStudio",
+      "url": "https://researchstudio.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0326",
+      "name": "Resemble.ai",
+      "url": "https://www.resemble.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0327",
+      "name": "RestorePhotos.io",
+      "url": "https://www.restorephotos.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0328",
+      "name": "REV",
+      "url": "https://www.rev.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0329",
+      "name": "Rokoko",
+      "url": "https://www.rokoko.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0330",
+      "name": "RoseBud AI",
+      "url": "https://rosebud.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0331",
+      "name": "Rotor Videos",
+      "url": "https://rotorvideos.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0332",
+      "name": "Rytr",
+      "url": "https://rytr.me/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0333",
+      "name": "SalesFlare",
+      "url": "https://salesflare.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0334",
+      "name": "Samwell.ai",
+      "url": "https://www.samwell.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0335",
+      "name": "SaneBox",
+      "url": "https://www.sanebox.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0336",
+      "name": "Scalenut",
+      "url": "https://www.scalenut.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0337",
+      "name": "Scite",
+      "url": "https://scite.ai/",
+      "category": "Education & research",
+      "summary": "See how research papers are cited in other work."
+    },
+    {
+      "id": "tool-0338",
+      "name": "ScripAI",
+      "url": "https://scripai.com/ai-tools",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0339",
+      "name": "SDXL Turbo",
+      "url": "https://sdxlturbo.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0340",
+      "name": "SeaArt",
+      "url": "https://www.seaart.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0341",
+      "name": "Sembly.ai",
+      "url": "https://www.sembly.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0342",
+      "name": "SENDER AI",
+      "url": "https://www.sender.net/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0343",
+      "name": "SendSteps",
+      "url": "https://www.sendsteps.com/en/ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0344",
+      "name": "SEObility",
+      "url": "https://www.seobility.net/en/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0345",
+      "name": "Shade",
+      "url": "https://shade.inc/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0346",
+      "name": "Shakespeare",
+      "url": "https://www.shakespeare.ai/lp/start-for-free/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0347",
+      "name": "Shopify Sidekick",
+      "url": "https://www.shopify.com/sidekick",
+      "category": "Marketing & sales",
+      "summary": "Use AI features built into Shopify to help run an online store."
+    },
+    {
+      "id": "tool-0348",
+      "name": "ShortlyAI",
+      "url": "https://shortlyai.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-0349",
+      "name": "Simplified",
+      "url": "https://simplified.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0350",
+      "name": "SiteChecker",
+      "url": "https://sitechecker.pro/",
+      "category": "Marketing & sales",
+      "summary": "Check a website for search and technical issues."
+    },
+    {
+      "id": "tool-0351",
+      "name": "SiteGPT",
+      "url": "https://sitegpt.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0352",
+      "name": "SiteRight",
+      "url": "https://siteright.co/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0353",
+      "name": "SlidesGO",
+      "url": "https://slidesgo.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0354",
+      "name": "SmartLead",
+      "url": "https://www.smartlead.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0355",
+      "name": "Smartwriter.ai",
+      "url": "https://www.smartwriter.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0356",
+      "name": "Snack Prompt",
+      "url": "https://snackprompt.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0357",
+      "name": "Soaster",
+      "url": "https://soaster.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0358",
+      "name": "SocialBee",
+      "url": "https://socialbee.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0359",
+      "name": "SofaBrain",
+      "url": "https://sofabrain.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0360",
+      "name": "Songmastr",
+      "url": "https://www.songmastr.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0361",
+      "name": "Sonuker",
+      "url": "https://www.sonuker.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0362",
+      "name": "SpeakAI",
+      "url": "https://speakai.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0363",
+      "name": "Speechify",
+      "url": "https://speechify.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0364",
+      "name": "SpeedWrite",
+      "url": "https://speedwrite.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0365",
+      "name": "Standuply",
+      "url": "https://standuply.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0366",
+      "name": "StarryAI",
+      "url": "https://starryai.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0367",
+      "name": "Steve.AI",
+      "url": "https://www.steve.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0368",
+      "name": "StockIMG",
+      "url": "https://stockimg.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0369",
+      "name": "Story Lab AI",
+      "url": "https://storylab.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0370",
+      "name": "STRIPO.email",
+      "url": "https://stripo.email/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0371",
+      "name": "Sudowrite",
+      "url": "https://sudowrite.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0372",
+      "name": "Superflow",
+      "url": "https://usesuperflow.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0373",
+      "name": "SuperHuman",
+      "url": "https://superhuman.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0374",
+      "name": "SuperMeme AI",
+      "url": "https://supermeme.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0375",
+      "name": "Surfer AI",
+      "url": "https://surfer.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0376",
+      "name": "Swapface",
+      "url": "https://www.swapface.org/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0377",
+      "name": "Switchboard AI",
+      "url": "https://www.switchboard.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0378",
+      "name": "Syllaby.io",
+      "url": "https://syllaby.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0379",
+      "name": "Synthesia",
+      "url": "https://www.synthesia.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0380",
+      "name": "Tailor Brands",
+      "url": "https://www.tailorbrands.com/products/logo-maker",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0381",
+      "name": "TAJA AI",
+      "url": "https://www.taja.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0382",
+      "name": "Tango",
+      "url": "https://www.tango.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0383",
+      "name": "Taplio",
+      "url": "https://taplio.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0384",
+      "name": "Taskade",
+      "url": "https://www.taskade.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0385",
+      "name": "Teachermatic",
+      "url": "https://teachermatic.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0386",
+      "name": "Teleport HQ",
+      "url": "https://teleporthq.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0387",
+      "name": "Telescope",
+      "url": "https://telescope.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0388",
+      "name": "Text-Generator",
+      "url": "https://text-gen.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0389",
+      "name": "TexttoMusic.app",
+      "url": "https://texttomusic.app/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0390",
+      "name": "The Checker AI",
+      "url": "https://thechecker.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0391",
+      "name": "THE FORGE",
+      "url": "https://theforgeai.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0392",
+      "name": "Thing Translator",
+      "url": "https://experiments.withgoogle.com/thing-translator",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0393",
+      "name": "TileDesk",
+      "url": "https://tiledesk.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0394",
+      "name": "Timebolt",
+      "url": "https://www.timebolt.io/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0395",
+      "name": "TimelinesAI",
+      "url": "https://timelines.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0396",
+      "name": "Tinq.ai",
+      "url": "https://www.tinq.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0397",
+      "name": "tl;dv",
+      "url": "https://tldv.io/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0398",
+      "name": "Tolstoy",
+      "url": "https://www.gotolstoy.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0399",
+      "name": "TOOLSBUG IMAGE DOWNLOADER",
+      "url": "https://www.toolsbug.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0400",
+      "name": "Traq.ai",
+      "url": "https://www.traq.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0401",
+      "name": "TRINKA",
+      "url": "https://www.trinka.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0402",
+      "name": "TTSLabs",
+      "url": "https://ttslabs.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0403",
+      "name": "TuneReel",
+      "url": "https://tunereel.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0404",
+      "name": "TweetyAI",
+      "url": "https://tweetyai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0405",
+      "name": "Type.ai",
+      "url": "https://type.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0406",
+      "name": "TypeDesk",
+      "url": "https://www.typedesk.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0407",
+      "name": "Uberduck.ai",
+      "url": "https://www.uberduck.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0408",
+      "name": "Undetectable.ai",
+      "url": "https://undetectable.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0409",
+      "name": "Unicorn Platform",
+      "url": "https://unicornplatform.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0410",
+      "name": "Unreal Speech",
+      "url": "https://unrealspeech.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0411",
+      "name": "Upscayl",
+      "url": "https://upscayl.org/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0412",
+      "name": "VanceAI",
+      "url": "https://vanceai.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0413",
+      "name": "VCAT AI",
+      "url": "https://vcat.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0414",
+      "name": "Video2Recipe",
+      "url": "https://www.video2recipe.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0415",
+      "name": "VideoLeap",
+      "url": "https://www.videoleapapp.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0416",
+      "name": "vidIQ",
+      "url": "https://vidiq.com/aiwebtools/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0417",
+      "name": "Visla",
+      "url": "https://www.visla.us/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0418",
+      "name": "VJump",
+      "url": "https://vjump.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0419",
+      "name": "Voice Controlla",
+      "url": "https://voice.controlla.xyz/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0420",
+      "name": "VoiceAI",
+      "url": "https://voice.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0421",
+      "name": "Voiceflow",
+      "url": "https://www.voiceflow.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0422",
+      "name": "Voicemod",
+      "url": "https://www.voicemod.net/en/ai-voices/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0423",
+      "name": "Vyond",
+      "url": "https://www.vyond.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0424",
+      "name": "WarmBox",
+      "url": "https://www.warmbox.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0425",
+      "name": "WatermarkRemover.io",
+      "url": "https://www.watermarkremover.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0426",
+      "name": "Wayback Machine Downloader",
+      "url": "https://www.waybackmachinedownloader.com/en/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0427",
+      "name": "Weblium",
+      "url": "https://weblium.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0428",
+      "name": "Windsor.ai",
+      "url": "https://windsor.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0429",
+      "name": "Wisecut",
+      "url": "https://wisecut.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0430",
+      "name": "Wiza",
+      "url": "https://wiza.co/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0431",
+      "name": "Wolfram Alpha",
+      "url": "https://www.wolframalpha.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0432",
+      "name": "WonderChat",
+      "url": "https://wonderchat.io/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0433",
+      "name": "Wondercraft",
+      "url": "https://www.wondercraft.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0434",
+      "name": "WooSender",
+      "url": "https://woosender.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0435",
+      "name": "Word AI",
+      "url": "https://wordai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0436",
+      "name": "Word-Spinner",
+      "url": "https://word-spinner.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0437",
+      "name": "WordFixer Bot",
+      "url": "https://www.wordfixerbot.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0438",
+      "name": "Wordsmith",
+      "url": "https://www.wordsmith.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0439",
+      "name": "Wordtune",
+      "url": "https://www.wordtune.com/",
+      "category": "Writing & editing",
+      "summary": "Find alternative ways to phrase sentences and paragraphs."
+    },
+    {
+      "id": "tool-0440",
+      "name": "WOXO AI",
+      "url": "https://woxo.tech/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0441",
+      "name": "WriteCream",
+      "url": "https://www.writecream.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0442",
+      "name": "Writefull",
+      "url": "https://www.writefull.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0443",
+      "name": "Writely AI",
+      "url": "https://www.writelyai.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0444",
+      "name": "WriteSeed",
+      "url": "https://writeseed.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0445",
+      "name": "WriteSonic",
+      "url": "https://writesonic.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0446",
+      "name": "Xpressioncamera",
+      "url": "https://xpressioncamera.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0447",
+      "name": "Yaara",
+      "url": "https://yaara.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0448",
+      "name": "YesChat.ai",
+      "url": "https://www.yeschat.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0449",
+      "name": "You-TLDR",
+      "url": "https://you-tldr.com/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0450",
+      "name": "Zapier",
+      "url": "https://zapier.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-0451",
+      "name": "ZipChat",
+      "url": "https://www.zipchat.ai/",
+      "category": "Other tools"
+    },
+    {
+      "id": "tool-0452",
+      "name": "Zubtitle",
+      "url": "https://zubtitle.com/",
+      "category": "Video & animation"
+    }
+  ]
+}

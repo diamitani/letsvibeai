@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, LogOut, Menu, UserRound, X } from 'lucide-react';
+import { ChevronDown, FlaskConical, LogOut, Menu, UserRound, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { Logo } from './Brand';
 import { nav } from '@/lib/site';
@@ -39,7 +39,7 @@ export function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${active(l.href) ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'}`}
+              className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${active(l.href) ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'} ${l.href === '/dashboard' ? 'hidden xl:inline-flex' : ''}`}
             >
               {l.label}
             </Link>
@@ -74,6 +74,9 @@ export function Nav() {
                   <p className="truncate px-4 pb-2 pt-1 text-xs text-muted">{user.email}</p>
                   <Link href="/account" role="menuitem" className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium hover:bg-mist">
                     <UserRound className="h-4 w-4 text-signal" /> My learning
+                  </Link>
+                  <Link href="/lab" role="menuitem" className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium hover:bg-mist">
+                    <FlaskConical className="h-4 w-4 text-violet" /> My lab
                   </Link>
                   <button
                     type="button"

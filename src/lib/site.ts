@@ -25,6 +25,7 @@ export const site = {
 
 export const nav = [
   { label: 'Path', href: '/paths' },
+  { label: 'Dashboard', href: '/dashboard' },
   { label: 'Courses', href: '/courses' },
   { label: 'News', href: '/news' },
   { label: 'Videos', href: '/videos' },

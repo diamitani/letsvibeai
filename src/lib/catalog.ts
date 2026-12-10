@@ -192,6 +192,174 @@ const privateAi: Course = {
   lessons: loadLessons('private-ai'),
 };
 
+
+const antigravity: Course = {
+  slug: 'google-antigravity',
+  folder: 'google-antigravity',
+  title: 'Google Antigravity: Agent-First Building',
+  short: 'Antigravity',
+  tagline: 'Direct a team of AI agents that plan, write, run and verify real work.',
+  summary:
+    'Seven short lessons on Google\'s agentic development platform: install the App or CLI, know the four surfaces (App, CLI, IDE, SDK), direct your first agent through artifacts, run background agents in parallel, and ship with verification habits that scale.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-signal via-violet to-growth',
+  trailerSrc: '/videos/lessons/ag-00-intro.mp4',
+  poster: '/images/course-google-antigravity-poster.jpg',
+  outcomes: [
+    'Install Antigravity on Mac, Windows or Linux and sign in',
+    'Pick the right surface: App, CLI (agy), IDE or Python SDK',
+    'Direct agents through plans, diffs and verification artifacts',
+    'Run background agents in parallel and schedule routine tasks',
+    'Connect your tools with MCP servers, skills, rules and plugins',
+    'Ship agent work with habits that keep it reviewable and safe',
+  ],
+  whoFor:
+    'Builders, founders and operators who want AI agents doing real engineering work, from first install to parallel agent teams. No agent experience needed.',
+  lessons: loadLessons('google-antigravity'),
+};
+
+
+const claudeCode: Course = {
+  slug: 'claude-code-quickstart',
+  folder: 'claude-code',
+  title: 'Claude Code Quickstart: Install to First Ship',
+  short: 'CC Quickstart',
+  tagline: 'Turn your terminal into a development team you direct.',
+  summary:
+    'Seven short lessons on Anthropic\'s agentic coding tool: install on any system, run your first reviewed task, real workflows for bugs and refactors, cloud and parallel sessions, CLAUDE.md memory, MCP connections and safe team rollout.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-violet to-signal',
+  trailerSrc: '/videos/lessons/cc-00-intro.mp4',
+  poster: '/images/course-claude-code-poster.jpg',
+  outcomes: [
+    'Install Claude Code on Mac, Windows or Linux and sign in',
+    'Run the review loop: outcome, plan, diff, tests, accept',
+    'Fix bugs with regression tests and refactor across files safely',
+    'Use cloud sessions, parallel work and scheduled tasks',
+    'Set up CLAUDE.md memory, MCP connections and custom commands',
+    'Roll Claude Code out to a team with managed settings and guardrails',
+  ],
+  whoFor:
+    'Developers and technical builders starting with agentic coding, plus teams planning a safe rollout. Pairs with the Claude Code Mastery course for deeper skills.',
+  lessons: loadLessons('claude-code'),
+};
+
+
+const hermes: Course = {
+  slug: 'hermes-agent',
+  folder: 'hermes-agent',
+  title: 'Hermes: Your Self-Improving Agent',
+  short: 'Hermes',
+  tagline: 'An open-source agent that learns your work and texts you back.',
+  summary:
+    'Seven short lessons on Nous Research\'s Hermes Agent: install and first chat, the messaging gateway for Telegram, Discord, Slack and WhatsApp, the learning loop of skills and memory, 60+ tools, always-on hosting and good safety habits.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-growth to-growth',
+  trailerSrc: '/videos/lessons/hm-00-intro.mp4',
+  poster: '/images/course-hermes-agent-poster.jpg',
+  outcomes: [
+    'Install Hermes and hold your first working chat',
+    'Text your agent from Telegram, Discord, Slack or WhatsApp',
+    'Use the learning loop: skills from experience, memory across sessions',
+    'Turn on the Tool Gateway: web search, images, TTS, browser',
+    'Run Hermes always-on with routines on a schedule',
+    'Keep agents contained: access control, least privilege, backups',
+  ],
+  whoFor:
+    'Anyone who wants a personal AI agent they own, on their own hardware or a cheap server, reachable from the chat apps they already use.',
+  lessons: loadLessons('hermes-agent'),
+};
+
+
+const codexCourse: Course = {
+  slug: 'openai-codex',
+  folder: 'openai-codex',
+  title: 'OpenAI Codex: Terminal to Cloud Agent',
+  short: 'Codex',
+  tagline: 'OpenAI\'s coding agent: works your repo, shows its work, keeps you in charge.',
+  summary:
+    'Seven short lessons on OpenAI\'s Codex: install and first task, steering the interactive loop, AGENTS.md instructions, dedicated code review, automation with codex exec and MCP, and cloud tasks with pull requests.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-signal to-growth',
+  trailerSrc: '/videos/lessons/cx-00-intro.mp4',
+  poster: '/images/course-openai-codex-poster.jpg',
+  outcomes: [
+    'Install Codex and make your first reviewed change',
+    'Steer the interactive loop: models, permissions, sandbox',
+    'Write AGENTS.md instructions Codex follows every task',
+    'Run dedicated code review before you commit or open a PR',
+    'Automate repeat work with codex exec in scripts and CI',
+    'Run cloud tasks with shared environments and pull requests',
+  ],
+  whoFor:
+    'Developers and builders who want an agentic coding loop in the terminal and in the cloud, with review and permission controls they can defend to a team.',
+  lessons: loadLessons('openai-codex'),
+};
+
+
+const grok: Course = {
+  slug: 'grok',
+  folder: 'grok',
+  title: 'Grok: Build Your First Bot',
+  short: 'Grok',
+  tagline: 'Learn xAI\'s assistant, then build a small FAQ bot that knows its limits.',
+  summary:
+    'Seven short lessons on xAI\'s Grok: the real-time assistant, then a hands-on build of a local FAQ bot over sample notes, honest testing with answerable and unanswerable questions, Grok Build for teams, and a clear map of what is free and what can cost money.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-violet to-signal',
+  trailerSrc: '/videos/lessons/gk-00-intro.mp4',
+  poster: '/images/course-grok-poster.jpg',
+  outcomes: [
+    'Use Grok the assistant: real-time answers, voice, images, memory',
+    'Build a local FAQ bot over your own sample notes',
+    'Teach the bot to say when an answer is missing',
+    'Test both answerable and unanswerable questions',
+    'Know exactly what an API call costs and sends',
+    'Tell Grok Build apart from a script you write yourself',
+  ],
+  whoFor:
+    'Anyone who wants to go from chatting with AI to building a small, honest bot, with clear boundaries around cost, data and automation.',
+  lessons: loadLessons('grok'),
+};
+
+
+const aiStudio: Course = {
+  slug: 'google-ai-studio',
+  folder: 'google-ai-studio',
+  title: 'Google AI Studio: Prompt to Prototype',
+  short: 'AI Studio',
+  tagline: 'Turn a tuned prompt into a small working prototype, without deploying or spending.',
+  summary:
+    'Seven short lessons on Google AI Studio: the Playground and Google\'s latest models, building a small prototype over sample data, honest testing, how API keys and the free tier fit together, what to check before sharing, and the path from prototype to product.',
+  level: 'Beginner',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-growth to-signal',
+  trailerSrc: '/videos/lessons/as-00-intro.mp4',
+  poster: '/images/course-google-ai-studio-poster.jpg',
+  outcomes: [
+    'Explore and compare Google\'s latest models in the Playground',
+    'Tune prompts with audience, format and examples',
+    'Build a small working prototype over sample data',
+    'Test with in-scope and out-of-scope cases',
+    'Understand API keys, the free tier and billing',
+    'Check current sharing options and costs before publishing',
+  ],
+  whoFor:
+    'Builders who want to go from prompting to a working prototype, with a clear picture of what is free and what starts costing money.',
+  lessons: loadLessons('google-ai-studio'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -214,7 +382,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, grok, aiStudio, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

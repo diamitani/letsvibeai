@@ -52,7 +52,7 @@ export function ToolsDirectory({ tools, categories }: { tools: Tool[]; categorie
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={`Search ${tools.length} tools, like "resume", "podcast" or "logo"`}
+            placeholder="Search tools (try podcast)"
             className="input pl-11"
           />
         </label>
@@ -67,7 +67,7 @@ export function ToolsDirectory({ tools, categories }: { tools: Tool[]; categorie
       </div>
 
       <p className="mt-5 text-sm text-muted" aria-live="polite">
-        {results.length === 0 ? 'No tools match.' : `Showing ${shown.length} of ${results.length} tools`}
+        {results.length === 0 ? 'No tools match.' : `Showing ${shown.length} of ${results.length} ${results.length === 1 ? 'tool' : 'tools'}`}
       </p>
 
       {results.length === 0 ? (

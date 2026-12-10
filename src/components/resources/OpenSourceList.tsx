@@ -41,7 +41,7 @@ export function OpenSourceList({ categories, asOf }: { categories: RepoCategory[
         <label className="relative block">
           <span className="sr-only">Search repositories</span>
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search repos, like ollama or vector" className="input pl-11" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search repos (try Ollama)" className="input pl-11" />
         </label>
         <div className="mt-3 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
           <label className="text-sm text-muted">Category

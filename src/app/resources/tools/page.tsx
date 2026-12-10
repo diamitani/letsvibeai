@@ -10,12 +10,13 @@ export const metadata = pageMeta({
 
 export default function ToolsPage() {
   const categories = toolCategories();
+  const checked = new Date(toolsCheckedOn).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return (
     <div className="wrap py-14 sm:py-16">
       <p className="eyebrow text-signal">Resources</p>
       <h1 className="mt-3 text-display">AI tools directory</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        Search {allTools.length} AI tools by the job you need done. We checked the listed websites on {toolsCheckedOn}.
+        Search {allTools.length} AI tools by the job you need done. We checked the listed websites on {checked}.
       </p>
       <div className="mt-8">
         <ToolsDirectory tools={allTools} categories={categories} />

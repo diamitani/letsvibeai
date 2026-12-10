@@ -1,5 +1,168 @@
 [
   {
+    "id": "2026-12-10-openai-human-rights",
+    "type": "rss",
+    "source": "OpenAI News",
+    "title": "Honoring human rights defenders",
+    "url": "https://openai.com/index/honoring-human-rights-defenders",
+    "date": "2026-12-10",
+    "takeaway": "OpenAI profiles people who use its tools in human-rights work. Read it as examples of how practitioners work, not as proof that an AI system can replace human judgment.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-google-ai-content-credentials",
+    "type": "rss",
+    "source": "Google AI Blog",
+    "title": "New updates to SynthID Detector",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "date": "2026-12-10",
+    "takeaway": "Google added C2PA Content Credentials checks to SynthID Detector alongside watermark detection. Use both as evidence when checking where a file came from, and do not treat a missing result as proof that it is authentic.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-huggingface-nemotron-data",
+    "type": "rss",
+    "source": "Hugging Face Blog",
+    "title": "The Open Data Behind Nemotron Models",
+    "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+    "date": "2026-12-10",
+    "takeaway": "NVIDIA points readers to released datasets behind several Nemotron 3 and 3.5 models. Read the dataset cards before you adopt a model or reuse its training data.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-09-vercel-production-ai",
+    "type": "rss",
+    "source": "Vercel",
+    "title": "The State of Production AI in 2026",
+    "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+    "date": "2026-12-09",
+    "takeaway": "Vercel shares its view of how teams are running AI features in production. Compare that platform perspective with what you see in your own latency, failures, and usage.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-github-availability",
+    "type": "rss",
+    "source": "GitHub Blog",
+    "title": "GitHub availability report: November 2026",
+    "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+    "date": "2026-12-10",
+    "takeaway": "GitHub explains which services degraded in November and what it is doing to isolate failures. Use the report to decide what your team should still be able to do during a source-control outage.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-supabase-connected-logs",
+    "type": "rss",
+    "source": "Supabase Blog",
+    "title": "Connected Logs: find the root cause faster, with your agents",
+    "url": "https://supabase.com/blog/connected-logs-find-the-root-cause-faster",
+    "date": "2026-12-10",
+    "takeaway": "Supabase explains how to connect logs so teams and their agents can investigate issues with more context. Decide which logs are useful and which fields need to stay out of an agent's view.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-cloudflare-git-scale",
+    "type": "rss",
+    "source": "Cloudflare Blog",
+    "title": "What we learned from scaling Git to 40 million repos in 3 months",
+    "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+    "date": "2026-12-10",
+    "takeaway": "Cloudflare describes engineering lessons from scaling Git repositories. It's a useful read if your app creates a repository or similar storage unit for each project.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-03-linear-documents",
+    "type": "rss",
+    "source": "Linear Changelog",
+    "title": "Linear Documents",
+    "url": "https://linear.app/changelog/2026-12-03-linear-documents",
+    "date": "2026-12-03",
+    "takeaway": "Linear announced Documents in its changelog. Consider whether keeping project writing in your issue tracker would reduce handoffs or leave people looking in two places.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-09-simonw-local-llms",
+    "type": "rss",
+    "source": "Simon Willison",
+    "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+    "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+    "date": "2026-12-09",
+    "takeaway": "This Datasette walkthrough shows how to use local models to analyze data and build small apps. Try it with a sample dataset before comparing the workflow to a hosted model.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-hackernews-attention",
+    "type": "rss",
+    "source": "Hacker News (150+ points)",
+    "title": "Attention really is all you need",
+    "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+    "date": "2026-12-10",
+    "takeaway": "Nick Alexander argues for giving people fewer reasons to break their concentration. The essay reached our list through Hacker News; its product-design prompt is to decide which notifications are worth an interruption.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-techcrunch-ai-saved-skills",
+    "type": "rss",
+    "source": "TechCrunch AI",
+    "title": "Gemini in Chrome can now automatically apply saved AI skills",
+    "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+    "date": "2026-12-10",
+    "takeaway": "TechCrunch reports that Gemini in Chrome can automatically apply saved AI skills. If your own product has reusable workflows, consider how it will show people which workflow ran and how to change it.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-verge-ai-transcription",
+    "type": "rss",
+    "source": "The Verge AI",
+    "title": "Google’s new Gemini transcription models are built right into the app",
+    "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+    "date": "2026-12-10",
+    "takeaway": "The Verge covers Google's Gemini transcription choices in its app. Test transcription with the accents and recording conditions your users actually encounter before using a feature like this in a workflow.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-10-latent-space-inside-lovable",
+    "type": "newsletter",
+    "source": "Latent Space",
+    "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+    "url": "https://latent.space/p/lovable/",
+    "date": "2026-12-10",
+    "takeaway": "Latent Space and Syntax talk with the Lovable team about building an AI app builder. Listen for what the team chose to own rather than handing every step over to the model.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-09-pragmatic-engineer-railway",
+    "type": "newsletter",
+    "source": "The Pragmatic Engineer",
+    "title": "Building a bare-metal cloud provider with 48 people: Railway",
+    "url": "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider",
+    "date": "2026-12-09",
+    "takeaway": "The Pragmatic Engineer looks at how Railway built its bare-metal cloud. The piece can help you think through when to own infrastructure and when to buy it.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-08-bens-bites-whamageddon-map",
+    "type": "newsletter",
+    "source": "Ben's Bites",
+    "title": "I dunno why I make some things",
+    "url": "https://www.bensbites.com/p/i-dunno-why-i-make-some-things",
+    "date": "2026-12-08",
+    "takeaway": "Ben Tossell shares a playful map project for Whamageddon. A small idea with a visible finish line makes a good test of a new building tool.",
+    "tags": []
+  },
+  {
+    "id": "2026-12-08-deepmind-targeted-edits",
+    "type": "rss",
+    "source": "Google DeepMind",
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "date": "2026-12-08",
+    "takeaway": "DeepMind shows how its image model can target an individual object for editing. Try one change on a real draft, then inspect what changed outside the selected area before you use the result.",
+    "tags": [
+      "Images",
+      "Editing"
+    ]
+  },
+  {
     "id": "2026-11-29-taaft-knuth-error-report-moratorium",
     "type": "newsletter",
     "source": "There's An AI For That",

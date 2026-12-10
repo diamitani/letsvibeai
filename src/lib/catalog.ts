@@ -148,7 +148,7 @@ const cowork: Course = {
   kind: 'video',
   accent: 'from-growth via-signal to-violet',
   trailerId: 'cw-00-trailer',
-  poster: '/images/course-frontier-platforms-poster.jpg',
+  poster: '/images/course-claude-cowork-poster.jpg',
   outcomes: [
     'Know what Cowork is and when to use it instead of chat',
     'Set up projects that remember your files and instructions',

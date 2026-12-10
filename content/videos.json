@@ -148,5 +148,23 @@
   },
   "cc-02-your-first-task": {
     "seconds": 91
+  },
+  "hm-01-install-and-setup": {
+    "seconds": 82.5
+  },
+  "hm-02-talk-from-anywhere": {
+    "seconds": 78.7
+  },
+  "hm-03-the-learning-loop": {
+    "seconds": 74.7
+  },
+  "hm-04-tools-and-gateway": {
+    "seconds": 73.5
+  },
+  "hm-05-always-on": {
+    "seconds": 74.3
+  },
+  "hm-06-good-habits": {
+    "seconds": 86.9
   }
 }

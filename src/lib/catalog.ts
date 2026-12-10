@@ -304,6 +304,34 @@ const codexCourse: Course = {
   lessons: loadLessons('openai-codex'),
 };
 
+
+const grok: Course = {
+  slug: 'grok',
+  folder: 'grok',
+  title: 'Grok: Build Your First Bot',
+  short: 'Grok',
+  tagline: 'Learn xAI\'s assistant, then build a small FAQ bot that knows its limits.',
+  summary:
+    'Seven short lessons on xAI\'s Grok: the real-time assistant, then a hands-on build of a local FAQ bot over sample notes, honest testing with answerable and unanswerable questions, Grok Build for teams, and a clear map of what is free and what can cost money.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-violet to-signal',
+  trailerSrc: '/videos/lessons/gk-00-intro.mp4',
+  poster: '/images/course-grok-poster.jpg',
+  outcomes: [
+    'Use Grok the assistant: real-time answers, voice, images, memory',
+    'Build a local FAQ bot over your own sample notes',
+    'Teach the bot to say when an answer is missing',
+    'Test both answerable and unanswerable questions',
+    'Know exactly what an API call costs and sends',
+    'Tell Grok Build apart from a script you write yourself',
+  ],
+  whoFor:
+    'Anyone who wants to go from chatting with AI to building a small, honest bot, with clear boundaries around cost, data and automation.',
+  lessons: loadLessons('grok'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -326,7 +354,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, grok, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

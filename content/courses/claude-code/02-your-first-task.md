@@ -9,7 +9,7 @@ The core skill is the review loop: you describe an outcome, Claude Code plans an
 
 1. **Describe the outcome:** "Fix the off-by-one error in the pagination helper and add a test" beats step-by-step instructions.
 2. **Watch it work:** Claude Code reads the relevant files, edits them, and runs commands like your test suite.
-3. **Review the diff:** every change is visible before you accept it. In the editor extensions you get inline diffs; in the terminal, a clear summary of edits.
+3. **Review the diff:** with the default setup, every change is visible before you accept it. In the editor extensions you get inline diffs; in the terminal, a clear summary of edits. Permission settings can relax this so changes apply without asking, so leave the defaults on while you learn. Lesson 6 covers the guardrails.
 4. **Steer in plain language:** "Use the existing formatDate helper" or "keep this function pure" redirects the next step instantly.
 
 ## Trust the tests, not the vibes

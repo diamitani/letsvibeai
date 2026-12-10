@@ -184,5 +184,23 @@
   },
   "as-06-access-and-next-steps": {
     "seconds": 81.5
+  },
+  "cx-04-review-before-you-ship": {
+    "seconds": 78.3
+  },
+  "cx-03-agents-md": {
+    "seconds": 95.6
+  },
+  "cx-01-install-and-first-task": {
+    "seconds": 90.5
+  },
+  "cx-02-steer-the-agent": {
+    "seconds": 97.1
+  },
+  "cx-05-automate-and-connect": {
+    "seconds": 89.8
+  },
+  "cx-06-cloud-and-teams": {
+    "seconds": 86.0
   }
 }

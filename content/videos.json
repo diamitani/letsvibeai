@@ -130,5 +130,20 @@
   },
   "ag-06-ship-with-confidence": {
     "seconds": 97.2
+  },
+  "cc-01-install-and-sign-in": {
+    "seconds": 86.7
+  },
+  "cc-03-real-workflows": {
+    "seconds": 80.9
+  },
+  "cc-04-bigger-jobs": {
+    "seconds": 68.5
+  },
+  "cc-05-make-it-yours": {
+    "seconds": 72.3
+  },
+  "cc-06-teams-and-rollout": {
+    "seconds": 96.9
   }
 }

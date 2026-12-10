@@ -1,4 +1,5 @@
 import library from '../../../content/video-library.json';
+import { TrackedVideo } from '@/components/TrackedVideo';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -51,16 +52,7 @@ export default function VideosPage() {
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((v) => (
                 <figure key={v.id} className="card overflow-hidden">
-                  <video
-                    className="aspect-video w-full bg-navy-900"
-                    controls
-                    playsInline
-                    preload="none"
-                    poster={v.poster}
-                    title={v.title}
-                  >
-                    <source src={v.src} type="video/mp4" />
-                  </video>
+                  <TrackedVideo id={v.id} title={v.title} src={v.src} poster={v.poster} section={sec.key} />
                   <figcaption className="p-4">
                     <p className="font-semibold text-ink">{v.title}</p>
                     <p className="mt-1 font-mono text-[11px] text-muted">{fmt(v.seconds)}</p>

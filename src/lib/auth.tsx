@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@/lib/analytics';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { supabase, supabaseConfigured } from './supabase';
 import { clearLocalProgress, syncProgress } from './progress';
@@ -65,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const openAuth = useCallback((mode: AuthMode = 'signup', reason?: string) => setModal({ open: true, mode, reason }), []);
+  const openAuth = useCallback((mode: AuthMode = 'signup', reason?: string) => { if (mode === 'signup') track('cta_click', { cta: 'signup_modal', reason }); setModal({ open: true, mode, reason }); }, []);
   const closeAuth = useCallback(() => setModal((m) => ({ ...m, open: false })), []);
 
   const signUp = useCallback(async (name: string, email: string, password: string) => {
@@ -76,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       options: { data: { full_name: name } },
     });
     if (error) return error.message;
+    track('signup', { method: 'email' });
     if (data.user && !data.session) return 'CHECK_EMAIL';
   }, []);
 

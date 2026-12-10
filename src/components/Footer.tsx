@@ -62,7 +62,10 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="wrap flex flex-col gap-2 py-6 text-xs text-white/40 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} LetsVibeAI · The AI Skills Institution. Learn. Build. Grow.</span>
-          <span>Made in Chicago.</span>
+          <span className="flex gap-4">
+            <a href="/privacy" className="hover:text-white">Privacy</a>
+            <span>Made in Chicago.</span>
+          </span>
         </div>
       </div>
     </footer>

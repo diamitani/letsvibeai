@@ -6,7 +6,7 @@
     "seconds": 122.7
   },
   "cm-02-context-files": {
-    "seconds": 103.0
+    "seconds": 103
   },
   "cm-03-prompts-production": {
     "seconds": 80.5
@@ -75,7 +75,7 @@
     "seconds": 119.9
   },
   "vc-04-web-app-architecture": {
-    "seconds": 135.0
+    "seconds": 135
   },
   "vc-05-the-toolbox": {
     "seconds": 116.9
@@ -115,5 +115,20 @@
   },
   "ag-01-get-antigravity": {
     "seconds": 75.5
+  },
+  "ag-02-four-surfaces": {
+    "seconds": 84.6
+  },
+  "ag-03-direct-your-first-agent": {
+    "seconds": 90.5
+  },
+  "ag-04-parallel-work": {
+    "seconds": 81.9
+  },
+  "ag-05-make-it-yours": {
+    "seconds": 88.3
+  },
+  "ag-06-ship-with-confidence": {
+    "seconds": 97.2
   }
 }

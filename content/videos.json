@@ -94,5 +94,26 @@
   },
   "vc-10-ship-it": {
     "seconds": 123.7
+  },
+  "ag-00-intro": {
+    "seconds": 49.5
+  },
+  "cc-00-intro": {
+    "seconds": 46.7
+  },
+  "hm-00-intro": {
+    "seconds": 47.8
+  },
+  "cx-00-intro": {
+    "seconds": 53.6
+  },
+  "gk-00-intro": {
+    "seconds": 48.4
+  },
+  "as-00-intro": {
+    "seconds": 42.8
+  },
+  "ag-01-get-antigravity": {
+    "seconds": 75.5
   }
 }

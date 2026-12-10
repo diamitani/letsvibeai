@@ -62,10 +62,16 @@ export function NewsFeed({
   return (
     <>
       <div className="border-b border-line pb-5">
+        <label className="flex flex-wrap items-center gap-2 text-sm font-medium sm:hidden">
+          Stories
+          <select value={tab} onChange={(e) => { if (isTab(e.target.value)) select(e.target.value); }} className="rounded-lg border border-line bg-white px-3 py-2">
+            {tabs.map((t) => <option key={t.key} value={t.key}>{t.label} ({counts[t.key]})</option>)}
+          </select>
+        </label>
         <SegmentedControl
           id="news-filter"
           compact={false}
-          className="w-full max-w-full"
+          className="hidden w-full max-w-full sm:flex"
           options={tabs.map((t) => ({
             label: `${t.label} ${counts[t.key]}`,
             value: t.key,

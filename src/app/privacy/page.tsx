@@ -9,7 +9,7 @@ export const metadata = pageMeta({
 const sections = [
   {
     title: 'What we collect',
-    body: 'We collect anonymous usage analytics: the pages you visit, where you came from, and interactions such as button clicks and video plays. If you create an account, we store your name, email and course progress so your learning is saved across devices.',
+    body: 'We collect usage analytics: the pages you visit, where you came from, and interactions such as button clicks and video plays. Analytics tools use cookies or a random identifier to count visits; we do not use them to identify you personally. If you create an account, we store your name, email and course progress so your learning is saved across devices.',
   },
   {
     title: 'Analytics tools',

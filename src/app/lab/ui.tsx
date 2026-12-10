@@ -44,7 +44,7 @@ function Setup({ uid }: { uid: string | null }) {
           </span>
           <div className="flex-1">
             <p className="font-semibold">Pick a model</p>
-            <p className="mt-0.5 text-sm text-muted">The brain your agent will use when you connect it in the tool courses. Plans and prices change, so check the provider's current details before you start.</p>
+            <p className="mt-0.5 text-sm text-muted">The brain your agent will use when you connect it in the tool courses. Plans and prices change, so check the provider&rsquo;s current details before you start.</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {MODELS.map((m) => (
                 <button

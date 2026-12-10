@@ -1,9 +1,9 @@
 ---
 title: Get Antigravity running
-description: Download, install and sign in on any operating system.
+description: Download, install and sign in on macOS, Windows or Linux.
 ---
 
-Antigravity is free to start with a personal Google account, and it runs on macOS (13 or later), Windows (10 or 11, 64-bit), Linux (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+) and Googlebook OS, where it comes pre-installed.
+Antigravity is free to start with a personal Google account, and it runs on macOS (13 or later), Windows (10 or 11, 64-bit), Linux (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+) .
 
 ## Install the desktop App
 

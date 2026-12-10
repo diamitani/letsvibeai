@@ -148,7 +148,7 @@ const cowork: Course = {
   kind: 'video',
   accent: 'from-growth via-signal to-violet',
   trailerId: 'cw-00-trailer',
-  poster: '/images/course-frontier-platforms-poster.jpg',
+  poster: '/images/course-claude-cowork-poster.jpg',
   outcomes: [
     'Know what Cowork is and when to use it instead of chat',
     'Set up projects that remember your files and instructions',
@@ -217,7 +217,7 @@ const antigravity: Course = {
   ],
   whoFor:
     'Builders, founders and operators who want AI agents doing real engineering work, from first install to parallel agent teams. No agent experience needed.',
-  lessons: loadLessons('google-antigravity'),
+  lessons: loadLessons('google-antigravity', (s) => (s.startsWith('00') ? 'ag-00-intro' : `ag-${s}`)),
 };
 
 
@@ -245,7 +245,7 @@ const claudeCode: Course = {
   ],
   whoFor:
     'Developers and technical builders starting with agentic coding, plus teams planning a safe rollout. Pairs with the Claude Code Mastery course for deeper skills.',
-  lessons: loadLessons('claude-code'),
+  lessons: loadLessons('claude-code', (s) => (s.startsWith('00') ? 'cc-00-intro' : `cc-${s}`)),
 };
 
 
@@ -273,7 +273,7 @@ const hermes: Course = {
   ],
   whoFor:
     'Anyone who wants a personal AI agent they own, on their own hardware or a cheap server, reachable from the chat apps they already use.',
-  lessons: loadLessons('hermes-agent'),
+  lessons: loadLessons('hermes-agent', (s) => (s.startsWith('00') ? 'hm-00-intro' : `hm-${s}`)),
 };
 
 
@@ -301,7 +301,7 @@ const codexCourse: Course = {
   ],
   whoFor:
     'Developers and builders who want an agentic coding loop in the terminal and in the cloud, with review and permission controls they can defend to a team.',
-  lessons: loadLessons('openai-codex'),
+  lessons: loadLessons('openai-codex', (s) => (s.startsWith('00') ? 'cx-00-intro' : `cx-${s}`)),
 };
 
 
@@ -329,7 +329,7 @@ const grok: Course = {
   ],
   whoFor:
     'Anyone who wants to go from chatting with AI to building a small, honest bot, with clear boundaries around cost, data and automation.',
-  lessons: loadLessons('grok'),
+  lessons: loadLessons('grok', (s) => (s.startsWith('00') ? 'gk-00-intro' : `gk-${s}`)),
 };
 
 
@@ -357,7 +357,7 @@ const aiStudio: Course = {
   ],
   whoFor:
     'Builders who want to go from prompting to a working prototype, with a clear picture of what is free and what starts costing money.',
-  lessons: loadLessons('google-ai-studio'),
+  lessons: loadLessons('google-ai-studio', (s) => (s.startsWith('00') ? 'as-00-intro' : `as-${s}`)),
 };
 
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];

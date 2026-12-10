@@ -3,7 +3,7 @@ title: The learning loop
 description: Skills from experience and memory that deepens.
 ---
 
-Hermes is the only agent with a built-in learning loop: it does not just remember, it improves.
+Hermes has a built-in learning loop: it does not just remember, it improves.
 
 ## Skills from experience
 

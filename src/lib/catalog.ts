@@ -192,6 +192,34 @@ const privateAi: Course = {
   lessons: loadLessons('private-ai'),
 };
 
+
+const antigravity: Course = {
+  slug: 'google-antigravity',
+  folder: 'google-antigravity',
+  title: 'Google Antigravity: Agent-First Building',
+  short: 'Antigravity',
+  tagline: 'Direct a team of AI agents that plan, write, run and verify real work.',
+  summary:
+    'Seven short lessons on Google\'s agentic development platform: install the App or CLI, know the four surfaces (App, CLI, IDE, SDK), direct your first agent through artifacts, run background agents in parallel, and ship with verification habits that scale.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-signal via-violet to-growth',
+  trailerSrc: '/videos/lessons/ag-00-intro.mp4',
+  poster: '/images/course-google-antigravity-poster.jpg',
+  outcomes: [
+    'Install Antigravity on Mac, Windows or Linux and sign in',
+    'Pick the right surface: App, CLI (agy), IDE or Python SDK',
+    'Direct agents through plans, diffs and verification artifacts',
+    'Run background agents in parallel and schedule routine tasks',
+    'Connect your tools with MCP servers, skills, rules and plugins',
+    'Ship agent work with habits that keep it reviewable and safe',
+  ],
+  whoFor:
+    'Builders, founders and operators who want AI agents doing real engineering work, from first install to parallel agent teams. No agent experience needed.',
+  lessons: loadLessons('google-antigravity'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -214,7 +242,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

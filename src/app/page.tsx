@@ -59,7 +59,7 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
-            {['No experience needed', 'Every course is free', 'Ship your first project in Module 1'].map((t) => (
+            {['No experience needed', 'Every course is free', 'Finish with a real app, shipped'].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-growth" /> {t}
               </li>

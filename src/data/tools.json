@@ -8,10 +8,46 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-c960fe8460c4bc",
+      "name": "11x",
+      "url": "https://www.11x.ai/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0002",
       "name": "123apps",
       "url": "https://123apps.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-4ac0042cacef5d",
+      "name": "2short.ai",
+      "url": "https://2short.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-092d814d1cc4f8",
+      "name": "3Play Media",
+      "url": "https://www.3playmedia.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-7f7271ef44bd2c",
+      "name": "5ire",
+      "url": "https://5ire.app/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-6d86cd548c0df7",
+      "name": "Acapela Group",
+      "url": "https://www.acapela-group.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-5563e5df660f3f",
+      "name": "Accio",
+      "url": "https://www.accio.com/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0003",
@@ -33,10 +69,34 @@
       "summary": "Record and edit audio in a browser, or clean up a spoken recording."
     },
     {
+      "id": "tool-47ba533283bab5",
+      "name": "Aftershoot",
+      "url": "https://aftershoot.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0006",
       "name": "Agent GPT",
       "url": "https://agentgpt.reworkd.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-febdf5cf6376a4",
+      "name": "AgentOps",
+      "url": "https://www.agentops.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a902614af32e55",
+      "name": "Agility Writer",
+      "url": "https://agilitywriter.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-a3ba1a97f24044",
+      "name": "Ahrefs",
+      "url": "https://ahrefs.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0007",
@@ -45,10 +105,64 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-b3ba3448cdbd71",
+      "name": "AI Box",
+      "url": "https://www.aibox.ai/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0008",
       "name": "AI Code Mentor",
       "url": "https://code-mentor.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-61ecf5ccf7fbb8",
+      "name": "AI HomeDesign",
+      "url": "https://aihomedesign.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-7690e9651a0b50",
+      "name": "AI Tutor Pro",
+      "url": "https://www.aitutorpro.ca/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-f82275c92b39c5",
+      "name": "Ai-Media",
+      "url": "https://www.ai-media.tv/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-bb7ac5299cd266",
+      "name": "AI2sql",
+      "url": "https://ai2sql.io/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-05db1114782ebc",
+      "name": "AIApply",
+      "url": "https://aiapply.co/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-8d33dac904e374",
+      "name": "Aidbase",
+      "url": "https://www.aidbase.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-15cd85fdd0a91f",
+      "name": "Aider",
+      "url": "https://aider.chat/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a10671dfb86dd5",
+      "name": "Aiko",
+      "url": "https://sindresorhus.com/aiko",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0009",
@@ -57,10 +171,100 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-fb3023b636eb17",
+      "name": "AiPPT",
+      "url": "https://www.aippt.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0010",
       "name": "AIPRM",
       "url": "https://www.aiprm.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-6e99742ffe63e7",
+      "name": "AirBrush",
+      "url": "https://airbrush.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-0dcf13b6a4016c",
+      "name": "AISEO",
+      "url": "https://aiseo.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-32e20327b1ecc7",
+      "name": "AITOPIA",
+      "url": "https://aitopia.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-64d402e035d594",
+      "name": "AIVA",
+      "url": "https://www.aiva.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-aca4a265f04f8b",
+      "name": "AIZolo",
+      "url": "https://aizolo.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-43e854b9e3331e",
+      "name": "Ajelix",
+      "url": "https://ajelix.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-7296fbb4d9fb88",
+      "name": "Akkio",
+      "url": "https://www.akkio.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-956e29af9a33d6",
+      "name": "Albert",
+      "url": "https://albert.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-54030cd6db0d50",
+      "name": "Alloy",
+      "url": "https://alloy.app/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-684bb1171e341f",
+      "name": "Altered",
+      "url": "https://www.altered.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-1be135e96b98ce",
+      "name": "Amazon Bedrock",
+      "url": "https://aws.amazon.com/bedrock/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-b239d4372de345",
+      "name": "AMBOSS",
+      "url": "https://www.amboss.com/us",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-aa4604f7bfa26e",
+      "name": "Anara",
+      "url": "https://anara.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-751758dc9a702c",
+      "name": "Andi",
+      "url": "https://andisearch.com/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0011",
@@ -75,10 +279,64 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-57ebec70ddabb0",
+      "name": "Any.do",
+      "url": "https://www.any.do/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-75754bb35bc7da",
+      "name": "Anything",
+      "url": "https://www.createanything.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-b00a6b9616797d",
+      "name": "AnythingLLM",
+      "url": "https://anythingllm.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a3abded68ec108",
+      "name": "Appian",
+      "url": "https://appian.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-74c9d00d009723",
+      "name": "Applitools",
+      "url": "https://applitools.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0fbb5c59019782",
+      "name": "ApplyPass",
+      "url": "https://www.applypass.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-8c78f9f89a9b96",
+      "name": "Aqua Voice",
+      "url": "https://aquavoice.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0013",
       "name": "ARAGON",
       "url": "https://www.aragon.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-52c62a89cad54a",
+      "name": "Arcade",
+      "url": "https://www.arcade.dev/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-9883d830510ba8",
+      "name": "ARCHITEChTURES",
+      "url": "https://architechtures.com/en",
+      "category": "Design & images"
     },
     {
       "id": "tool-0014",
@@ -87,16 +345,88 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-d50b7b8ec4c665",
+      "name": "Artbreeder",
+      "url": "https://www.artbreeder.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-be980fdcb0fa05",
+      "name": "Artflow",
+      "url": "https://app.artflow.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-26a1fb374b2cc5",
+      "name": "Article Fiesta",
+      "url": "https://articlefiesta.com/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0015",
       "name": "Article Forge",
       "url": "https://www.articleforge.com/",
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-409ebabf353a79",
+      "name": "Articulate 360",
+      "url": "https://www.articulate.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-7592bd11d7b240",
+      "name": "Artisan",
+      "url": "https://www.artisan.co/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-e5b40c7fcd19cf",
+      "name": "Asana",
+      "url": "https://asana.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-45715ca8b8d916",
+      "name": "Ask-Chat.ai",
+      "url": "https://ask-chat.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-ac303e13b2836f",
+      "name": "AssemblyAI",
+      "url": "https://www.assemblyai.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-1daa39a2844558",
+      "name": "Async (formerly Podcastle)",
+      "url": "https://async.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-65f96b562d69c0",
+      "name": "Atlas",
+      "url": "https://recruitwithatlas.com/",
+      "category": "Jobs & hiring"
+    },
+    {
       "id": "tool-0016",
       "name": "Audie.ai",
       "url": "https://www.audie.ai/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-cf64e8f783ea48",
+      "name": "Audimee",
+      "url": "https://audimee.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-74c9658cfff6de",
+      "name": "AudioShake",
+      "url": "https://www.audioshake.ai/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0017",
@@ -109,6 +439,18 @@
       "name": "AUTORY",
       "url": "https://autory.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-e0247ccbadb0e3",
+      "name": "AutoShorts.ai",
+      "url": "https://autoshorts.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-eab476228eb178",
+      "name": "Avature",
+      "url": "https://www.avature.net/",
+      "category": "Jobs & hiring"
     },
     {
       "id": "tool-0019",
@@ -129,6 +471,24 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-dd247ea59e1405",
+      "name": "Axolotl",
+      "url": "https://axolotl.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-3358d91dd40003",
+      "name": "B12",
+      "url": "https://www.b12.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-f52a6d73065e78",
+      "name": "Banani",
+      "url": "https://www.banani.co/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0022",
       "name": "BannerBear",
       "url": "https://www.bannerbear.com/",
@@ -147,10 +507,28 @@
       "category": "Education & research"
     },
     {
+      "id": "tool-214ac8d90e32a3",
+      "name": "BeamJobs",
+      "url": "https://www.beamjobs.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-e62a466fb7198c",
+      "name": "Bearly AI",
+      "url": "https://bearly.ai/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0025",
       "name": "BEATOVEN.AI",
       "url": "https://www.beatoven.ai/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-7c1d6171b63340",
+      "name": "Bedtimestory.ai",
+      "url": "https://www.bedtimestory.ai/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0026",
@@ -183,6 +561,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-59044c25ef9b82",
+      "name": "Bigjpg",
+      "url": "https://bigjpg.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0031",
       "name": "BIGVU",
       "url": "https://bigvu.tv/",
@@ -195,16 +579,82 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-855ffcc4acf7e6",
+      "name": "Bito",
+      "url": "https://bito.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-91f82af61fdd4c",
+      "name": "Blogify",
+      "url": "https://blogify.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-a5be667b7f2587",
+      "name": "BlogSEO AI",
+      "url": "https://www.blogseo.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-b3c06c2532e525",
+      "name": "Bluedot",
+      "url": "https://www.bluedothq.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0033",
       "name": "BlueWillow AI",
       "url": "https://bluewillow.ai/",
       "category": "Other tools"
     },
     {
+      "id": "tool-34ea67d75a31b4",
+      "name": "Bolt",
+      "url": "https://bolt.new/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-906cb0f935aee4",
+      "name": "BoltAI",
+      "url": "https://boltai.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-e0c0d59a437112",
+      "name": "Booke AI",
+      "url": "https://booke.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-7d29c6747ae8db",
+      "name": "Bookwiz",
+      "url": "https://bookwiz.io/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0034",
       "name": "Boomy",
       "url": "https://boomy.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-b89c1e08ae581a",
+      "name": "BotPenguin",
+      "url": "https://botpenguin.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-c9fed23aafd932",
+      "name": "Botpress",
+      "url": "https://botpress.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-2dfddb1fbba477",
+      "name": "Botsify",
+      "url": "https://botsify.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0035",
@@ -219,10 +669,40 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-570d2cca47e950",
+      "name": "Brand24",
+      "url": "https://brand24.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-6e5bbef0308bba",
+      "name": "Brandmark",
+      "url": "https://brandmark.io/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0037",
       "name": "Breeze.ai",
       "url": "https://www.hubspot.com/products/artificial-intelligence/breeze-ai-assistant",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-a8bf287076481d",
+      "name": "Bria",
+      "url": "https://bria.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-d041dadf158e9f",
+      "name": "Bricks",
+      "url": "https://www.thebricks.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-86626ab954a54d",
+      "name": "Brisk Teaching",
+      "url": "https://www.briskteaching.com/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0038",
@@ -231,10 +711,52 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-a47528cb050c6e",
+      "name": "BrowserOS",
+      "url": "https://www.browseros.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-625cfbc75e77c4",
+      "name": "Bryq",
+      "url": "https://www.bryq.com/",
+      "category": "Jobs & hiring"
+    },
+    {
       "id": "tool-0039",
       "name": "Bubble",
       "url": "https://bubble.io/",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-61043c6f4308c2",
+      "name": "Bubbles",
+      "url": "https://www.usebubbles.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-752212f8a55728",
+      "name": "Buddy.ai",
+      "url": "https://buddy.ai/en/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-252a44f4df4635",
+      "name": "Builder.io",
+      "url": "https://www.builder.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-324e36b4358724",
+      "name": "BuildShip",
+      "url": "https://buildship.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-678953964196f1",
+      "name": "Calendly",
+      "url": "https://calendly.com/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0040",
@@ -249,9 +771,27 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-5d369da859f313",
+      "name": "Camtasia",
+      "url": "https://www.techsmith.com/camtasia/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-a1cb6d9ffb1e4f",
+      "name": "Capacity",
+      "url": "https://capacity.so/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0042",
       "name": "Capcut",
       "url": "https://www.capcut.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-4c82a0805ceca5",
+      "name": "CaptionHub",
+      "url": "https://www.captionhub.com/",
       "category": "Video & animation"
     },
     {
@@ -261,10 +801,34 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-14ec49d9859367",
+      "name": "Cartesia",
+      "url": "https://www.cartesia.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
       "id": "tool-0044",
       "name": "Cascadeur",
       "url": "https://cascadeur.com/",
       "category": "Video & animation"
+    },
+    {
+      "id": "tool-20023f31dade3b",
+      "name": "Caspa",
+      "url": "https://www.caspa.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-a38a617573c186",
+      "name": "Caspio",
+      "url": "https://www.caspio.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-5e313739c7f440",
+      "name": "Cassidy",
+      "url": "https://www.cassidyai.com/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0045",
@@ -276,12 +840,6 @@
       "id": "tool-0046",
       "name": "ChainGPT",
       "url": "https://www.chaingpt.org/",
-      "category": "Other tools"
-    },
-    {
-      "id": "tool-0047",
-      "name": "Chat GPT Prompt Generator",
-      "url": "https://app.brancher.ai/e0aac9b1-5ee9-4401-9651-b44615fed004",
       "category": "Other tools"
     },
     {
@@ -302,6 +860,12 @@
       "url": "https://arena.ai/",
       "category": "AI assistants",
       "summary": "Compare AI models in head-to-head tests and view the results on a leaderboard."
+    },
+    {
+      "id": "tool-1dd9867e11a465",
+      "name": "ChatbotApp",
+      "url": "https://chatbotapp.ai/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0051",
@@ -328,9 +892,21 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-52fc6386f1c16c",
+      "name": "ChatGOT",
+      "url": "https://www.chatgot.io/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0055",
       "name": "ChatGPT",
       "url": "https://chatgpt.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-cbf9a25788c7a7",
+      "name": "ChatHub",
+      "url": "https://chathub.gg/",
       "category": "AI assistants"
     },
     {
@@ -340,10 +916,16 @@
       "category": "Other tools"
     },
     {
-      "id": "tool-0057",
-      "name": "ChatSonic",
-      "url": "https://writesonic.com/chat",
-      "category": "Marketing & sales"
+      "id": "tool-8eca619f52038b",
+      "name": "ChatPlayground",
+      "url": "https://www.chatplayground.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-3d975a0a236f00",
+      "name": "ChatWise",
+      "url": "https://chatwise.app/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0058",
@@ -352,10 +934,40 @@
       "category": "Other tools"
     },
     {
-      "id": "tool-0059",
-      "name": "Cheatography",
-      "url": "https://cheatography.com/",
-      "category": "Other tools"
+      "id": "tool-6b017d8646ef93",
+      "name": "Checksub",
+      "url": "https://www.checksub.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-d418723867ddfc",
+      "name": "Choppity",
+      "url": "https://www.choppity.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-095d2c9fb3f127",
+      "name": "Chroma",
+      "url": "https://www.trychroma.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-aaf7c2d7c6999c",
+      "name": "Chronicle",
+      "url": "https://chroniclehq.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-beaf12372d84a4",
+      "name": "Circleback",
+      "url": "https://circleback.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-1985eb6c1a0482",
+      "name": "CircleCI",
+      "url": "https://circleci.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0060",
@@ -370,10 +982,28 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-6e6aef8dd3b856",
+      "name": "Clappia",
+      "url": "https://www.clappia.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0062",
       "name": "Cleanvoice.ai",
       "url": "https://cleanvoice.ai/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-3560c01504ce05",
+      "name": "Clearscope",
+      "url": "https://www.clearscope.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-cca5c27b62fbe8",
+      "name": "CleverType",
+      "url": "https://www.clevertype.co/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0063",
@@ -382,15 +1012,39 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-83e921a5d72392",
+      "name": "ClickUp",
+      "url": "https://clickup.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-78c111bf205abb",
+      "name": "Cline",
+      "url": "https://cline.bot/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0064",
       "name": "CloneAI",
       "url": "https://apps.apple.com/us/app/cloneai-ai-video-generator/id6444766851",
       "category": "Video & animation"
     },
     {
+      "id": "tool-aad0744c925f8e",
+      "name": "ClosersCopy",
+      "url": "https://www.closerscopy.com/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0065",
       "name": "Cloudinary",
       "url": "https://cloudinary.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-569278e707bb0d",
+      "name": "Clueso",
+      "url": "https://www.clueso.io/",
       "category": "Video & animation"
     },
     {
@@ -400,16 +1054,70 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-6271d7e4a3e6b5",
+      "name": "Coached",
+      "url": "https://coached.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-9a0d8f057d2f52",
+      "name": "Coassemble",
+      "url": "https://coassemble.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-d9cc37c9e29537",
+      "name": "Coda",
+      "url": "https://coda.io/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-33181c7583c8c1",
+      "name": "CodeAnt AI",
+      "url": "https://codeant.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a2597ed34a1668",
+      "name": "Codeflash",
+      "url": "https://www.codeflash.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0067",
       "name": "CodeGeeX",
       "url": "https://huggingface.co/spaces/zai-org/CodeGeeX",
       "category": "Other tools"
     },
     {
+      "id": "tool-6454ba15cb926c",
+      "name": "CodeGPT",
+      "url": "https://www.codegpt.co/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-120dc90aa67cb7",
+      "name": "Coder",
+      "url": "https://coder.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-7116a5ca057bd2",
+      "name": "CodeRabbit",
+      "url": "https://www.coderabbit.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0068",
       "name": "Cody",
       "url": "https://meetcody.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-ccf48a632ef659",
+      "name": "CoGrader",
+      "url": "https://cograder.com/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0069",
@@ -448,10 +1156,34 @@
       "category": "Writing & editing"
     },
     {
+      "id": "tool-09d81313c033e7",
+      "name": "Composio",
+      "url": "https://composio.dev/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0075",
       "name": "Conch AI",
       "url": "https://www.getconch.ai/",
       "category": "Writing & editing"
+    },
+    {
+      "id": "tool-e457ff382ed60b",
+      "name": "Confident AI",
+      "url": "https://www.confident-ai.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-74ced8fa922af7",
+      "name": "Conker",
+      "url": "https://www.conker.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-fe57959a74cfaf",
+      "name": "Consensus",
+      "url": "https://consensus.app/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0076",
@@ -472,6 +1204,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-69b87c81ce8b3e",
+      "name": "ContentIn",
+      "url": "https://contentin.io/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0079",
       "name": "ContentStudio",
       "url": "https://contentstudio.io/",
@@ -482,6 +1220,12 @@
       "name": "Convai",
       "url": "https://convai.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-ed26b11674017b",
+      "name": "Conversica",
+      "url": "https://www.conversica.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0081",
@@ -520,10 +1264,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-b2bc7517288768",
+      "name": "Coval",
+      "url": "https://www.coval.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-c57ee39bb48021",
+      "name": "Cover Letter Copilot",
+      "url": "https://coverlettercopilot.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-28670eec4627ff",
+      "name": "Coverdoc.ai",
+      "url": "https://coverdoc.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
       "id": "tool-0087",
       "name": "Creaitor.ai",
       "url": "https://www.creaitor.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-c3b8a9ca3b301a",
+      "name": "Creatify",
+      "url": "https://creatify.ai/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0088",
@@ -535,6 +1303,18 @@
       "id": "tool-0089",
       "name": "Crystal",
       "url": "https://www.crystalknows.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-bbba856f6f3385",
+      "name": "Cursor",
+      "url": "https://cursor.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-56e2f9bc00e927",
+      "name": "CustomGPT.ai",
+      "url": "https://customgpt.ai/",
       "category": "Marketing & sales"
     },
     {
@@ -562,6 +1342,12 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-8d95026ae76d19",
+      "name": "Dante AI",
+      "url": "https://www.dante-ai.com/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0094",
       "name": "Dash AI",
       "url": "https://www.dashworks.ai/",
@@ -580,10 +1366,40 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-7fc80138d7684e",
+      "name": "Databricks Genie",
+      "url": "https://www.databricks.com/product/genie/agents",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-ae8d4e839fad66",
+      "name": "DataSquirrel",
+      "url": "https://datasquirrel.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-1ebe7c0a1f68df",
+      "name": "Daytona",
+      "url": "https://www.daytona.io/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0097",
       "name": "Decktopus",
       "url": "https://www.decktopus.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-f9f5f09cb8326b",
+      "name": "DecorAI",
+      "url": "https://decorai.io/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-68eebf02f82e13",
+      "name": "Deep Dream Generator",
+      "url": "https://deepdreamgenerator.com/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0098",
@@ -598,16 +1414,52 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-c1cbddbf5c8456",
+      "name": "DeepDub",
+      "url": "https://deepdub.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-b2dde8d2b4d70b",
+      "name": "DeepEval",
+      "url": "https://github.com/confident-ai/deepeval",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-85f857ea039b57",
+      "name": "Deepgram",
+      "url": "https://deepgram.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-e1377c0e8383e8",
+      "name": "DeepL Write",
+      "url": "https://www.deepl.com/en/write",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-245cb40b37437b",
+      "name": "DeepMotion",
+      "url": "https://www.deepmotion.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-5a11621d2c5d34",
+      "name": "DeepSource",
+      "url": "https://deepsource.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0100",
       "name": "Deforum",
       "url": "https://apps.apple.com/us/app/deforum-ai-art/id6449461964",
       "category": "Other tools"
     },
     {
-      "id": "tool-0101",
-      "name": "Descript",
-      "url": "https://www.descript.com/",
-      "category": "Audio & podcasts"
+      "id": "tool-7fd6dcaa598d93",
+      "name": "Describely",
+      "url": "https://describely.ai/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0102",
@@ -635,10 +1487,46 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-b11bc350cfe3f4",
+      "name": "Dext",
+      "url": "https://dext.com/us",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-8772feb6e7b170",
+      "name": "Dezgo",
+      "url": "https://dezgo.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-a747d69dd93f59",
+      "name": "Dialpad",
+      "url": "https://www.dialpad.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-6c4eb814df8589",
+      "name": "Diffit",
+      "url": "https://web.diffit.me/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0106",
       "name": "DiffusionBee",
       "url": "https://diffusionbee.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-eb274cb892747a",
+      "name": "Dify",
+      "url": "https://dify.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-c2e1ec639b0147",
+      "name": "Digits",
+      "url": "https://digits.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0107",
@@ -647,16 +1535,52 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-04fce27008bc01",
+      "name": "Do Anything",
+      "url": "https://www.doanything.com/landing",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0108",
       "name": "DocLime",
       "url": "https://doclime.com/",
       "category": "Other tools"
     },
     {
+      "id": "tool-1d64c9ec496591",
+      "name": "DocsGPT",
+      "url": "https://www.docsgpt.cloud/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-ff62f98e305ef7",
+      "name": "DocTranslator",
+      "url": "https://doctranslator.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-7bd1910e8b5bfe",
+      "name": "Dola",
+      "url": "https://www.dola.com/chat/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-03ad87574391a6",
+      "name": "Domo AI",
+      "url": "https://www.domoai.app/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0109",
       "name": "DoNotPay",
       "url": "https://donotpay.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-039f6e7fd53325",
+      "name": "Dorik",
+      "url": "https://dorik.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0110",
@@ -683,10 +1607,52 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-387a58cb9ef971",
+      "name": "Dream by WOMBO",
+      "url": "https://dream.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-5b45a1c3c19059",
+      "name": "DryRun Security",
+      "url": "https://www.dryrun.security/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0c577e7367ef18",
+      "name": "DSPy",
+      "url": "https://dspy.ai/current/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-8690083e3f205e",
+      "name": "Dualite",
+      "url": "https://dualite.dev/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-98e98f87f9e3a5",
+      "name": "Duck.ai",
+      "url": "https://duck.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-69e43a7fa4f24f",
+      "name": "Dume.ai",
+      "url": "https://www.dume.ai/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0114",
       "name": "Durable",
       "url": "https://durable.com/ai-website-builder",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-e86872397ab0ae",
+      "name": "Dust",
+      "url": "https://dust.tt/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0115",
@@ -695,10 +1661,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-3164f60d426272",
+      "name": "Dyad",
+      "url": "https://www.dyad.sh/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-34e76d9648a256",
+      "name": "Dzine",
+      "url": "https://www.dzine.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-7623d5417d4df8",
+      "name": "E2B",
+      "url": "https://e2b.dev/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0116",
       "name": "Easy-Peasy AI",
       "url": "https://easy-peasy.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-64517d071fbd32",
+      "name": "EasyGen",
+      "url": "https://easygen.io/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0117",
@@ -707,10 +1697,52 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-bc2ca1e9e47494",
+      "name": "Eddie AI",
+      "url": "https://www.heyeddie.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-69516e2deec9ca",
+      "name": "Eduaide.Ai",
+      "url": "https://www.eduaide.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-8af45b1d0ceddc",
+      "name": "Education Copilot",
+      "url": "https://educationcopilot.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-3dfbcc513d29a8",
+      "name": "Eightfold",
+      "url": "https://eightfold.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-7fc426e4b5ffac",
+      "name": "Eklipse",
+      "url": "https://eklipse.gg/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0118",
       "name": "Elai.io",
       "url": "https://elai.io/",
       "category": "Video & animation"
+    },
+    {
+      "id": "tool-bb9ae104efb997",
+      "name": "Elephas",
+      "url": "https://elephas.app/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-f3ba8bdb017661",
+      "name": "Elfsight AI Chatbot",
+      "url": "https://elfsight.com/ai-chatbot-widget/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0119",
@@ -723,6 +1755,12 @@
       "name": "ElsaSpeak",
       "url": "https://elsaspeak.com/en",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-98888d8f090099",
+      "name": "Ema",
+      "url": "https://www.ema.ai/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0121",
@@ -743,6 +1781,30 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-62a87148e45ecf",
+      "name": "Equals",
+      "url": "https://equals.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-d5c555053c87a5",
+      "name": "Euria",
+      "url": "https://euria.infomaniak.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-02426bf69450aa",
+      "name": "Evidently AI",
+      "url": "https://www.evidentlyai.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-9092b6bd84f09c",
+      "name": "Exactly.ai",
+      "url": "https://exactly.ai/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0124",
       "name": "Exemplary.ai",
       "url": "https://exemplary.ai/",
@@ -755,10 +1817,28 @@
       "category": "Marketing & sales"
     },
     {
-      "id": "tool-0126",
-      "name": "FaceApp",
-      "url": "https://www.faceapp.com/",
-      "category": "Design & images"
+      "id": "tool-59b5739469e8c4",
+      "name": "Extinde",
+      "url": "https://extinde.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-50e64621eacd40",
+      "name": "Fabi.ai",
+      "url": "https://www.fabi.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-5dd329c951cf76",
+      "name": "Fabric",
+      "url": "https://fabric.so/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-d541ce1d1f6fc8",
+      "name": "Factory",
+      "url": "https://factory.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0127",
@@ -767,16 +1847,70 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-d3ae446d670315",
+      "name": "fal",
+      "url": "https://fal.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-66d9957284ca3e",
+      "name": "Fastbots",
+      "url": "https://fastbots.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-70201f8d16eb64",
+      "name": "Featherless",
+      "url": "https://featherless.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0128",
       "name": "FeedHive",
       "url": "https://www.feedhive.com/",
       "category": "Other tools"
     },
     {
+      "id": "tool-ea2fd2640852db",
+      "name": "Felo",
+      "url": "https://felo.ai/search",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-9819f12c4e3f31",
+      "name": "Figma Weave",
+      "url": "https://weave.figma.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-f3e1e3710aa896",
+      "name": "FilterPixel",
+      "url": "https://filterpixel.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-7233b08f472bd3",
+      "name": "Final Round AI",
+      "url": "https://www.finalroundai.com/",
+      "category": "Jobs & hiring"
+    },
+    {
       "id": "tool-0129",
       "name": "Fine Share",
       "url": "https://www.fineshare.com/",
       "category": "Video & animation"
+    },
+    {
+      "id": "tool-16b5582430666a",
+      "name": "Firefly",
+      "url": "https://www.firefly.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-07f61fe6dbcefc",
+      "name": "Fireworks AI",
+      "url": "https://fireworks.ai/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0130",
@@ -791,16 +1925,16 @@
       "category": "Video & animation"
     },
     {
-      "id": "tool-0132",
-      "name": "FlexClip TTS",
-      "url": "https://www.flexclip.com/tools/text-to-speech/",
-      "category": "Audio & podcasts"
-    },
-    {
       "id": "tool-0133",
       "name": "FLIKI",
       "url": "https://fliki.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-759f1f8accaaf7",
+      "name": "Flixier",
+      "url": "https://flixier.com/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0134",
@@ -809,10 +1943,28 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-281cf81c42ee43",
+      "name": "FLORA",
+      "url": "https://flora.ai/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0135",
       "name": "Flow XO",
       "url": "https://flowxo.com/",
       "category": "AI assistants"
+    },
+    {
+      "id": "tool-3947bfd437385e",
+      "name": "FlowSavvy",
+      "url": "https://flowsavvy.app/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-e8a048d8935c26",
+      "name": "Flowstep",
+      "url": "https://flowstep.ai/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0136",
@@ -825,6 +1977,12 @@
       "name": "FontJoy",
       "url": "https://fontjoy.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-14c0e920b25e3b",
+      "name": "Formulas HQ",
+      "url": "https://formulashq.com/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0138",
@@ -875,6 +2033,24 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-df40a2b768e243",
+      "name": "Gemini Live",
+      "url": "https://gemini.google/overview/gemini-live/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-987bb8db1ac497",
+      "name": "Gencraft",
+      "url": "https://gencraft.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-7eba2d14d41180",
+      "name": "Genei",
+      "url": "https://www.genei.io/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0146",
       "name": "Genial.ly",
       "url": "https://genially.com/",
@@ -885,6 +2061,12 @@
       "name": "Genmo AI",
       "url": "https://www.genmo.ai/",
       "category": "Video & animation"
+    },
+    {
+      "id": "tool-5405a8b15f2fbb",
+      "name": "GenRoom",
+      "url": "https://genroom.io/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0148",
@@ -923,6 +2105,24 @@
       "category": "Build & code"
     },
     {
+      "id": "tool-4f73b591a27351",
+      "name": "Gizmo",
+      "url": "https://gizmo.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-d1997db21389e9",
+      "name": "Gladia",
+      "url": "https://www.gladia.io/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-2c301899595f41",
+      "name": "Glarity",
+      "url": "https://glarity.app/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0154",
       "name": "Glean AI",
       "url": "https://www.glean.ai/",
@@ -935,10 +2135,58 @@
       "category": "Build & code"
     },
     {
+      "id": "tool-9cd0c41d46babd",
+      "name": "Gling",
+      "url": "https://www.gling.ai/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0156",
       "name": "GodMode.Space",
       "url": "https://godmode.space/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-65df8c3b404c78",
+      "name": "GoLinks",
+      "url": "https://www.golinks.io/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-7c7575da12f573",
+      "name": "Goodcall",
+      "url": "https://www.goodcall.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-73ec6ea6fce3b8",
+      "name": "GoodSpace AI",
+      "url": "https://goodspace.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-87419c69c1e0f5",
+      "name": "GoodTime",
+      "url": "https://goodtime.io/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-d30d1aa717d06a",
+      "name": "Google AI Mode",
+      "url": "https://search.google/ways-to-search/ai-mode/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-d02258794b1724",
+      "name": "Google AI Studio",
+      "url": "https://aistudio.google.com/welcome",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-8782e21ebeda89",
+      "name": "Goose",
+      "url": "https://github.com/aaif-goose/goose",
+      "category": "Build & code"
     },
     {
       "id": "tool-0157",
@@ -947,10 +2195,28 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-38aa7196f89993",
+      "name": "GPTBots",
+      "url": "https://www.gptbots.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0158",
       "name": "GPTdash",
       "url": "https://gptdash.com/live/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-2a656ac18fe6b4",
+      "name": "GPTZero",
+      "url": "https://gptzero.me/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-921b4f09a7686a",
+      "name": "Gradio",
+      "url": "https://gradio.app/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0159",
@@ -958,6 +2224,36 @@
       "url": "https://www.grammarly.com/",
       "category": "Writing & editing",
       "summary": "Get grammar and clarity suggestions while you write."
+    },
+    {
+      "id": "tool-815cf02d7caba7",
+      "name": "Granola",
+      "url": "https://www.granola.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-3860406d04ed59",
+      "name": "Graphy",
+      "url": "https://graphy.app/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-782b1d578aac55",
+      "name": "GravityWrite",
+      "url": "https://gravitywrite.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-cd560a68164e02",
+      "name": "Grok",
+      "url": "https://grok.com/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-7a536c4a7b6faf",
+      "name": "Groq",
+      "url": "https://groq.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0160",
@@ -972,10 +2268,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-35c2a462a7edf5",
+      "name": "Gumloop",
+      "url": "https://www.gumloop.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0162",
       "name": "GumRoad",
       "url": "https://gumroad.com/discover",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-ca8869c36c0214",
+      "name": "HackerEarth",
+      "url": "https://www.hackerearth.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-5edb0d0b07d2f5",
+      "name": "Hailuo AI",
+      "url": "https://hailuoai.video/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-8252bae725f43b",
+      "name": "Haiper",
+      "url": "https://haiper.ai/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0163",
@@ -990,6 +2310,30 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-928c3c9bbaabfc",
+      "name": "Harness",
+      "url": "https://www.harness.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-829006fb0b9534",
+      "name": "HARPA AI",
+      "url": "https://harpa.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-553013d0990a50",
+      "name": "Harri",
+      "url": "https://harri.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-695499c767b562",
+      "name": "Haystack",
+      "url": "https://haystack.deepset.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0165",
       "name": "Headlime",
       "url": "https://headlime.com/",
@@ -1002,10 +2346,28 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-89734c5269ce5e",
+      "name": "Hebbia",
+      "url": "https://www.hebbia.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-988302039cbbc5",
+      "name": "Hedy AI",
+      "url": "https://www.hedy.ai/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0167",
       "name": "HelpDesk",
       "url": "https://www.helpdesk.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-12ec478459f682",
+      "name": "Heuristica",
+      "url": "https://www.heuristi.ca/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0168",
@@ -1014,9 +2376,63 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-6e739e854f6023",
+      "name": "Heylama",
+      "url": "https://www.heylama.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-52ee7f61802c0d",
+      "name": "HiddenLayer",
+      "url": "https://www.hiddenlayer.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-5b69e9bf956625",
+      "name": "Highlight AI",
+      "url": "https://highlightai.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-6b8beafe7b6181",
+      "name": "Hirebee",
+      "url": "https://hirebee.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-253242771d8f4b",
+      "name": "hireEZ",
+      "url": "https://hireez.com/ez-agent/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-85d6fc869426fb",
+      "name": "HitPaw",
+      "url": "https://www.hitpaw.com/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0169",
       "name": "Hocoos AI",
       "url": "https://hocoos.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-88828bac1d17cc",
+      "name": "HomeVisualizer",
+      "url": "https://www.homevisualizer.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-c9801e37f84137",
+      "name": "HoneyBook",
+      "url": "https://www.honeybook.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-ed3898ddd270d3",
+      "name": "HoneyHive",
+      "url": "https://www.honeyhive.ai/",
       "category": "Build & code"
     },
     {
@@ -1038,6 +2454,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-f7a17e2ff6e18b",
+      "name": "HuggingChat",
+      "url": "https://huggingface.co/chat/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0173",
       "name": "Humantic AI",
       "url": "https://humantic.ai/",
@@ -1050,10 +2472,64 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-edf183c5934d0b",
+      "name": "Hume AI",
+      "url": "https://www.hume.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-2460d20a2a9517",
+      "name": "Huntr",
+      "url": "https://huntr.co/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-52bc5e58f9034c",
+      "name": "Huru",
+      "url": "https://huru.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
       "id": "tool-0175",
       "name": "HypeFury",
       "url": "https://hypefury.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-db4191f471969b",
+      "name": "Hyperbolic",
+      "url": "https://www.hyperbolic.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-309dd98fbc2d32",
+      "name": "Hyperbrowser",
+      "url": "https://www.hyperbrowser.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-3f9873f073fd16",
+      "name": "HyperWrite",
+      "url": "https://www.hyperwriteai.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-f66f2915184ae9",
+      "name": "Hypotenuse AI",
+      "url": "https://www.hypotenuse.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-f49dbaed789de1",
+      "name": "IBM watsonx Orchestrate",
+      "url": "https://www.ibm.com/products/watsonx-orchestrate",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-0195fce546b4d7",
+      "name": "iCIMS",
+      "url": "https://www.icims.com/",
+      "category": "Jobs & hiring"
     },
     {
       "id": "tool-0176",
@@ -1080,6 +2556,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-ad67bcacdf3c1d",
+      "name": "Img.Upscaler",
+      "url": "https://imgupscaler.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0180",
       "name": "IMGlarger",
       "url": "https://imglarger.com/",
@@ -1092,10 +2574,52 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-56e20fedc58008",
+      "name": "Inbox Zero",
+      "url": "https://www.getinboxzero.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-5f131738f76a66",
+      "name": "Inference.net",
+      "url": "https://inference.net/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-be19b5637e0fe0",
+      "name": "Inngest",
+      "url": "https://www.inngest.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-e13ede7d69cb73",
+      "name": "InShot",
+      "url": "https://inshot.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0770af140d52a1",
+      "name": "Insmind",
+      "url": "https://www.insmind.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0182",
       "name": "Interior AI",
       "url": "https://interiorai.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-c9b04a01624876",
+      "name": "Interview Prep AI",
+      "url": "https://interviewprep-ai.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-2fbae607e4cfd3",
+      "name": "Interviews by AI",
+      "url": "https://interviewsby.ai/",
+      "category": "Jobs & hiring"
     },
     {
       "id": "tool-0183",
@@ -1104,10 +2628,16 @@
       "category": "Other tools"
     },
     {
-      "id": "tool-0184",
-      "name": "Jason AI",
-      "url": "https://reply.io/jason-ai/",
-      "category": "Other tools"
+      "id": "tool-4c9ef45c73c097",
+      "name": "Iris.ai",
+      "url": "https://iris.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-dae8bafab40eb5",
+      "name": "Jan",
+      "url": "https://www.jan.ai/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0185",
@@ -1128,10 +2658,52 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-9f951f6eb4ce46",
+      "name": "Jestor",
+      "url": "https://www.jestor.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-70fd507368100d",
+      "name": "Jetpack AI",
+      "url": "https://jetpack.com/ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-7561def3a0fd7f",
+      "name": "Jobma",
+      "url": "https://www.jobma.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-fe7b6f0061dd23",
+      "name": "Jobright",
+      "url": "https://jobright.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
       "id": "tool-0188",
       "name": "JOTFORM",
       "url": "https://www.jotform.com/",
       "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-506aa5c0c768f1",
+      "name": "JSON2Video",
+      "url": "https://json2video.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-213c98e75d49d7",
+      "name": "Juicebox",
+      "url": "https://juicebox.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-d15909430a1fa1",
+      "name": "Junia AI",
+      "url": "https://www.junia.ai/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0189",
@@ -1140,10 +2712,28 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-c9b0b51659dd50",
+      "name": "K8sGPT",
+      "url": "https://k8sgpt.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-b988bb0da6738f",
+      "name": "Kaedim",
+      "url": "https://www.kaedim3d.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0190",
       "name": "KafKai",
       "url": "https://kafkai.com/en/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-19c6675a7235ad",
+      "name": "Kagi Translate",
+      "url": "https://translate.kagi.com/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0191",
@@ -1156,6 +2746,12 @@
       "name": "Kamua",
       "url": "https://kamua.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-f6d4a0573ea145",
+      "name": "Karat",
+      "url": "https://karat.com/",
+      "category": "Jobs & hiring"
     },
     {
       "id": "tool-0193",
@@ -1200,10 +2796,64 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-f9a5b2c4aedaf5",
+      "name": "Kilo",
+      "url": "https://kilo.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-508397a13d008f",
+      "name": "Kittl",
+      "url": "https://www.kittl.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-af4da47e1e41d9",
+      "name": "Kive",
+      "url": "https://kive.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-fb14d730a3d5b0",
+      "name": "Klap",
+      "url": "https://klap.app/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0200",
       "name": "KleapAI",
       "url": "https://kleap.co/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-d6b1fe59ca966b",
+      "name": "Kling AI",
+      "url": "https://kling.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-94d6a7fda128ef",
+      "name": "Knowt",
+      "url": "https://knowt.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-80b18cca46f719",
+      "name": "Kombai",
+      "url": "https://kombai.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-22c11a64948ffe",
+      "name": "Kore.ai",
+      "url": "https://kore.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-f218b53ccac781",
+      "name": "Krea",
+      "url": "https://www.krea.ai/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0201",
@@ -1218,10 +2868,100 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-67fffef8aae314",
+      "name": "Kuika",
+      "url": "https://www.kuika.com/en",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-9628563b2bcfaa",
+      "name": "Kula",
+      "url": "https://www.kula.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-72ad922220baf1",
+      "name": "Label Studio",
+      "url": "https://labelstud.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-752365839f05b2",
+      "name": "Lakera",
+      "url": "https://www.lakera.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0203",
       "name": "LALAL",
       "url": "https://www.lalal.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-2870c2ee911fed",
+      "name": "Lamatic",
+      "url": "https://lamatic.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-3df179f1574704",
+      "name": "LanceDB",
+      "url": "https://www.lancedb.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-95a73c7756ef4c",
+      "name": "Landbot",
+      "url": "https://landbot.io/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-3be030dfcb8fa6",
+      "name": "LANDR",
+      "url": "https://www.landr.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-51eba4ceb38199",
+      "name": "Langdock",
+      "url": "https://langdock.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-4ee61fd271fc43",
+      "name": "Langflow",
+      "url": "https://www.langflow.org/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-487a1944397268",
+      "name": "Langfuse",
+      "url": "https://langfuse.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-f9fcf8f3298802",
+      "name": "Langotalk",
+      "url": "https://www.langotalk.org/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-061b575112f43e",
+      "name": "LangSmith",
+      "url": "https://www.langchain.com/langsmith/observability",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-2cafdcec2cca75",
+      "name": "Langua",
+      "url": "https://languatalk.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-9b0e8351b8b9ad",
+      "name": "LanguageTool",
+      "url": "https://languagetool.org/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0204",
@@ -1230,10 +2970,46 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-936bed9aabd4f3",
+      "name": "Lara Translate",
+      "url": "https://laratranslate.com/translate",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-5a7ccdc3b02cce",
+      "name": "Lavender",
+      "url": "https://lavender.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-35414105784795",
+      "name": "LazyApply",
+      "url": "https://lazyapply.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-de3490d175a2e4",
+      "name": "Leadpages",
+      "url": "https://leadpages.com/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0205",
       "name": "Learning Studio AI",
       "url": "https://learningstudioai.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-40ed3b13cdf8ec",
+      "name": "Leexi",
+      "url": "https://www.leexi.ai/en/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-618fcffd105ae1",
+      "name": "Lemlist",
+      "url": "https://www.lemlist.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0206",
@@ -1242,11 +3018,59 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-3670ae6d1a6d6d",
+      "name": "Let's Enhance",
+      "url": "https://letsenhance.io/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-9668a0750358f5",
+      "name": "Lex",
+      "url": "https://lex.page/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-cd614028883bb2",
+      "name": "LibreChat",
+      "url": "https://www.librechat.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-b6682ca37cf4b3",
+      "name": "Lightning AI",
+      "url": "https://lightning.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-7481632fc5b22e",
+      "name": "Lightrun",
+      "url": "https://lightrun.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-500d01579598f3",
+      "name": "Limbiks",
+      "url": "https://www.limbiks.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-78d4731fc82807",
+      "name": "Liner",
+      "url": "https://liner.com/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0207",
       "name": "Linguix",
       "url": "https://linguix.com/",
       "category": "Writing & editing",
       "summary": "Check grammar and rewrite sentences."
+    },
+    {
+      "id": "tool-95e3fe8c305482",
+      "name": "Lingvist",
+      "url": "https://lingvist.com/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0208",
@@ -1273,10 +3097,28 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-a107a637064878",
+      "name": "LiveChatAI",
+      "url": "https://livechatai.com/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0212",
       "name": "LiveReacting",
       "url": "https://www.livereacting.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-932b9e6bf4079a",
+      "name": "LlamaIndex",
+      "url": "https://www.llamaindex.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-8016f37324331c",
+      "name": "LocalAI",
+      "url": "https://localai.io/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0213",
@@ -1285,10 +3127,46 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-f8739966791cd9",
+      "name": "Logo Diffusion",
+      "url": "https://logodiffusion.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-b030be426172b8",
+      "name": "LogoAI",
+      "url": "https://www.logoai.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-80d3cd178ccc6d",
+      "name": "LogoMakr",
+      "url": "https://logomakr.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-56909bacaea0fd",
+      "name": "Logomaster.ai",
+      "url": "https://logomaster.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-73b4a342b0c734",
+      "name": "Logopony",
+      "url": "https://www.logopony.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0214",
       "name": "Longshot AI",
       "url": "https://www.longshot.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-91160c299f9d4e",
+      "name": "LookX",
+      "url": "https://www.lookx.ai/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0215",
@@ -1315,10 +3193,58 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-e7fe92bba8985b",
+      "name": "Lummi",
+      "url": "https://www.lummi.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-cae161eec390d7",
+      "name": "Lumo",
+      "url": "https://lumo.proton.me/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-6aaebe34c5d4f7",
+      "name": "Lyzr",
+      "url": "https://www.lyzr.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-e025d9dca5ff0f",
+      "name": "Macaron",
+      "url": "https://macaron.im/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-f98740fa16873b",
+      "name": "Machined",
+      "url": "https://machined.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-32f6a06e884ec7",
+      "name": "Madgicx",
+      "url": "https://madgicx.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-374ad9a0cd5efe",
+      "name": "Maestra",
+      "url": "https://maestra.ai/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0219",
       "name": "Magai",
       "url": "https://magai.co/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-989c1bdb89c236",
+      "name": "Magic Studio",
+      "url": "https://magicstudio.com/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0220",
@@ -1333,10 +3259,28 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-fab0d70f80fd09",
+      "name": "MagicPath",
+      "url": "https://www.magicpath.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-f6d75ac51daea0",
+      "name": "MagicPost",
+      "url": "https://magicpost.in/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0222",
       "name": "MagicSlides",
       "url": "https://www.magicslides.app/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-0d3e3795172708",
+      "name": "Mailchimp",
+      "url": "https://mailchimp.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0223",
@@ -1358,11 +3302,53 @@
       "summary": "Build forms without code and route submissions into workflows."
     },
     {
+      "id": "tool-05eee45e225238",
+      "name": "Maket",
+      "url": "https://www.maket.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-f117eda6358da6",
+      "name": "MakeUGC",
+      "url": "https://makeugc.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-b2e7d7521a8252",
+      "name": "Makko",
+      "url": "https://www.makko.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-75f0b960e8d602",
+      "name": "Mammouth",
+      "url": "https://mammouth.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-3174330a4ca47d",
+      "name": "Manus",
+      "url": "https://manus.im/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0226",
       "name": "ManyChat",
       "url": "https://manychat.com/product/ai",
       "category": "Marketing & sales",
       "summary": "Automate and review responses to customer messages."
+    },
+    {
+      "id": "tool-ca06c64d7c6c68",
+      "name": "Mapify",
+      "url": "https://mapify.so/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-1cb5d404e9b3ae",
+      "name": "Marblism",
+      "url": "https://www.marblism.com/",
+      "category": "Marketing & sales"
     },
     {
       "id": "tool-0227",
@@ -1383,10 +3369,58 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-a940239951ef5d",
+      "name": "Marqo",
+      "url": "https://www.marqo.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-12606d02bc3427",
+      "name": "Martin",
+      "url": "https://www.trymartin.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-dfd66af67669bf",
+      "name": "Masterpiece X",
+      "url": "https://masterpiecex.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-46b7c42d1131dc",
+      "name": "Mastra",
+      "url": "https://mastra.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-469e95f4b071b9",
+      "name": "Mathful",
+      "url": "https://mathful.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-6ba05eeb93c885",
+      "name": "MathGPT.ai",
+      "url": "https://www.mathgpt.ai/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0230",
       "name": "Maverick",
       "url": "https://www.trymaverick.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-b9bee61231a242",
+      "name": "MaxAI",
+      "url": "https://www.maxai.co/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-390d30d7e97495",
+      "name": "Maxim AI",
+      "url": "https://www.getmaxim.ai/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0231",
@@ -1413,11 +3447,41 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-c9675457e16e59",
+      "name": "Melius",
+      "url": "https://www.melius.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-c37a081272f5fb",
+      "name": "Mem",
+      "url": "https://mem.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-243460c53304d0",
+      "name": "Merchynt",
+      "url": "https://www.merchynt.com/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0235",
       "name": "Merlin",
       "url": "https://www.getmerlin.in/",
       "category": "AI assistants",
       "summary": "Chat with several AI models, summarize web pages, and ask questions about files."
+    },
+    {
+      "id": "tool-8ae0b46c0c25d3",
+      "name": "Metaview",
+      "url": "https://www.metaview.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-0733ff29f86944",
+      "name": "Meticulous",
+      "url": "https://www.meticulous.ai/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0236",
@@ -1426,22 +3490,40 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-8464b249ed367e",
+      "name": "Microsoft Copilot",
+      "url": "https://copilot.com/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0237",
       "name": "Microsoft Designer",
       "url": "https://designer.microsoft.com/",
       "category": "Design & images"
     },
     {
-      "id": "tool-0238",
-      "name": "Microsoft SwiftKey",
-      "url": "https://www.microsoft.com/en-us/swiftkey",
-      "category": "Other tools"
+      "id": "tool-c9d642ed0b8e86",
+      "name": "Miko",
+      "url": "https://miko.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-c81aecaf52bb14",
+      "name": "Mindpal",
+      "url": "https://mindpal.space/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0239",
       "name": "MindReader",
       "url": "https://themindreader.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-a066df0370b87c",
+      "name": "MindStudio",
+      "url": "https://www.mindstudio.ai/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0240",
@@ -1456,10 +3538,70 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-aa1786bb902586",
+      "name": "Mistral AI",
+      "url": "https://mistral.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0242",
       "name": "MIXO",
       "url": "https://www.mixo.io/",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-c63de36c1d30c2",
+      "name": "MLflow",
+      "url": "https://mlflow.org/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-2cda80ee2fdee9",
+      "name": "mnml.ai",
+      "url": "https://mnml.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-815aec3c087961",
+      "name": "Mobincube",
+      "url": "https://www.mobincube.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-589d7dcb9a0486",
+      "name": "Modor",
+      "url": "https://modor.io/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-9162de4f128637",
+      "name": "Moises",
+      "url": "https://moises.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-fb7a16d773659d",
+      "name": "Mokker",
+      "url": "https://mokker.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-570f5e1efb5964",
+      "name": "Momentic",
+      "url": "https://momentic.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-f744e10ddeb5d0",
+      "name": "Monday CRM",
+      "url": "https://mondaycrm.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-9e5109a0eb1af5",
+      "name": "monday.com",
+      "url": "https://monday.com/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0243",
@@ -1474,6 +3616,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-e7e94934fdf5ae",
+      "name": "Moonbeam",
+      "url": "https://www.gomoonbeam.com/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0245",
       "name": "MoonValley AI",
       "url": "https://www.moonvalley.com/",
@@ -1486,10 +3634,40 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-fef97be030b4aa",
+      "name": "Mootion",
+      "url": "https://www.mootion.com/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0247",
       "name": "Morningscore",
       "url": "https://morningscore.io/",
       "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-2f6c43c598512a",
+      "name": "Morph Studio",
+      "url": "https://www.morphstudio.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-1a79e85eb49b41",
+      "name": "Morphic",
+      "url": "https://www.morphic.sh/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-26204c8f24c331",
+      "name": "Motiff",
+      "url": "https://www.motiff.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-1e92e66c201508",
+      "name": "Motion",
+      "url": "https://www.usemotion.com/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0248",
@@ -1504,9 +3682,21 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-0875260f3fb338",
+      "name": "Msty",
+      "url": "https://msty.ai/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0250",
       "name": "Mubert",
       "url": "https://mubert.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-a3153e764ffaeb",
+      "name": "Mureka",
+      "url": "https://www.mureka.ai/",
       "category": "Audio & podcasts"
     },
     {
@@ -1514,6 +3704,12 @@
       "name": "MURF AI",
       "url": "https://murf.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-75c7a25778f7e0",
+      "name": "Musicful",
+      "url": "https://www.musicful.ai/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0252",
@@ -1534,10 +3730,22 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-32eeeca8608232",
+      "name": "Mymind",
+      "url": "https://mymind.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0255",
       "name": "MyVocal.AI",
       "url": "https://www.myvocal.ai/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-5506ef5e4e0a9e",
+      "name": "n8n",
+      "url": "https://n8n.io/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0256",
@@ -1546,10 +3754,40 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-967e50af6da8a7",
+      "name": "Nanonets",
+      "url": "https://nanonets.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-405b828c3f22b0",
+      "name": "Napkin AI",
+      "url": "https://www.napkin.ai/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0257",
       "name": "NapoleonCat",
       "url": "https://napoleoncat.com/",
       "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-7077c6c672d874",
+      "name": "Narakeet",
+      "url": "https://www.narakeet.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-f3d056d01df79d",
+      "name": "NaturalReader",
+      "url": "https://www.naturalreaders.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-586baf66276875",
+      "name": "Neural Frames",
+      "url": "https://www.neuralframes.com/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0258",
@@ -1577,6 +3815,18 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-62106fce0b0ace",
+      "name": "Nosto",
+      "url": "https://www.nosto.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-4a0b2f61867749",
+      "name": "NoteGPT",
+      "url": "https://notegpt.io/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0262",
       "name": "Notion AI",
       "url": "https://www.notion.com/",
@@ -1587,6 +3837,48 @@
       "name": "Noty.ai",
       "url": "https://noty.cello.so/Q8cxmRnS0oK",
       "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-c2f1502c643a47",
+      "name": "Novelcrafter",
+      "url": "https://www.novelcrafter.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-a5ade688c2faa0",
+      "name": "NovelistAI",
+      "url": "https://novelistai.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-103d0fbce07303",
+      "name": "Novita AI",
+      "url": "https://novita.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-06858d4551e6a4",
+      "name": "Numa",
+      "url": "https://numa.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-1f404466b57112",
+      "name": "Nureply",
+      "url": "https://www.nureply.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-c4f8dcbabbe944",
+      "name": "NVIDIA NIM",
+      "url": "https://build.nvidia.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-8854d0970283f6",
+      "name": "NxtJob.ai",
+      "url": "https://nxtjob.ai/",
+      "category": "Jobs & hiring"
     },
     {
       "id": "tool-0264",
@@ -1613,16 +3905,64 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-ed3b830dfaf2e9",
+      "name": "Ohai",
+      "url": "https://www.ohai.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-1d9fc6d9882416",
+      "name": "Ollama",
+      "url": "https://ollama.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0268",
       "name": "OnceUponABot",
       "url": "https://onceuponabot.com/",
       "category": "Other tools"
     },
     {
+      "id": "tool-b96c73200cd41e",
+      "name": "Onlook",
+      "url": "https://www.onlook.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0269",
       "name": "OpenArt",
       "url": "https://openart.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-a80910fb45445b",
+      "name": "OpenClaw",
+      "url": "https://openclaw.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-d4108b708f7228",
+      "name": "OpenCode",
+      "url": "https://opencode.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-74008387aa60bb",
+      "name": "OpenHands",
+      "url": "https://www.openhands.dev/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a2317c81368c9e",
+      "name": "OpenLIT",
+      "url": "https://openlit.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-2e135a4c0e6bf3",
+      "name": "OpenRead",
+      "url": "https://www.openread.academy/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0270",
@@ -1643,6 +3983,18 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-32e33019f1df43",
+      "name": "Outreach",
+      "url": "https://www.outreach.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-0c0735617c2b9b",
+      "name": "OutSystems",
+      "url": "https://www.outsystems.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0273",
       "name": "Oxolo",
       "url": "https://www.oxolo.com/",
@@ -1655,6 +4007,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-475ef44981b051",
+      "name": "Pairaphrase",
+      "url": "https://www.pairaphrase.com/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0275",
       "name": "Palette.fm",
       "url": "https://palette.fm/",
@@ -1665,6 +4023,12 @@
       "name": "Pallyy",
       "url": "https://pallyy.com/tools/tweet-generator",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-ed72983bd00f48",
+      "name": "Papago",
+      "url": "https://papago.naver.com/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0277",
@@ -1680,6 +4044,18 @@
       "category": "Writing & editing"
     },
     {
+      "id": "tool-b171b54bd0846d",
+      "name": "ParaphrasingTool.ai",
+      "url": "https://paraphrasingtool.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-0bba434bf9160e",
+      "name": "Parseur",
+      "url": "https://parseur.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0279",
       "name": "Parsio",
       "url": "https://parsio.io/",
@@ -1692,16 +4068,40 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-c538e0c217b10b",
+      "name": "PDF Pals",
+      "url": "https://pdfpals.com/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0281",
       "name": "Pebblely",
       "url": "https://pebblely.com/",
       "category": "Other tools"
     },
     {
+      "id": "tool-219f8b91fd5f91",
+      "name": "Peec AI",
+      "url": "https://peec.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-1c90595170a25a",
+      "name": "Pencil",
+      "url": "https://trypencil.com/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0282",
       "name": "Personal.ai",
       "url": "https://www.personal.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-b02d9b133dff44",
+      "name": "Petal",
+      "url": "https://www.petal.org/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0283",
@@ -1716,15 +4116,21 @@
       "category": "Other tools"
     },
     {
-      "id": "tool-0285",
-      "name": "PhotoKit",
-      "url": "https://photokit.com/landing/coupon.html",
+      "id": "tool-0c5b493607e62b",
+      "name": "Phot.AI",
+      "url": "https://www.phot.ai/",
       "category": "Design & images"
     },
     {
       "id": "tool-0286",
       "name": "PhotoPea",
       "url": "https://www.photopea.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-559b4eecbf5ccd",
+      "name": "Photoroom",
+      "url": "https://www.photoroom.com/",
       "category": "Design & images"
     },
     {
@@ -1746,9 +4152,69 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-299c4aed41aa31",
+      "name": "Pieces",
+      "url": "https://pieces.app/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-08b5d92b75ffac",
+      "name": "Pika",
+      "url": "https://pika.art/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-e9110079df1a55",
+      "name": "Pikzels",
+      "url": "https://pikzels.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-dd446456166595",
+      "name": "Pin",
+      "url": "https://www.pin.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-9b9eaf7142c0d3",
+      "name": "Pinpoint",
+      "url": "https://www.pinpointhq.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-42144207f1ccdb",
+      "name": "Pipecat",
+      "url": "https://www.pipecat.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-80ccb3ac80680a",
+      "name": "Pipefy",
+      "url": "https://www.pipefy.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-1e8981c9b614d8",
+      "name": "Pitch N Hire",
+      "url": "https://www.pitchnhire.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-ae95f6fa039fe2",
+      "name": "Pixee",
+      "url": "https://www.pixee.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0290",
       "name": "Pixelcut",
       "url": "https://www.pixelcut.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-ba6cafc5245fbc",
+      "name": "Pixian.AI",
+      "url": "https://pixian.ai/",
       "category": "Design & images"
     },
     {
@@ -1764,16 +4230,40 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-1e1a60f49cfdcd",
+      "name": "PixVerse",
+      "url": "https://pixverse.ai/en",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0293",
       "name": "Plag.ai",
       "url": "https://www.plag.ai/",
       "category": "Other tools"
     },
     {
+      "id": "tool-f37b4ce3e5a704",
+      "name": "Plask",
+      "url": "https://plask.ai/en-US",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0294",
       "name": "Platform StabilityAI",
       "url": "https://platform.stability.ai/",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-6f3df6a92d7c93",
+      "name": "Plaud",
+      "url": "https://www.plaud.ai/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-7ce8e275c12c33",
+      "name": "Playground",
+      "url": "https://playgroundai.com/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0295",
@@ -1788,9 +4278,39 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-88423cd884032a",
+      "name": "PlugThis",
+      "url": "https://plugthis.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a132a1b74c5d05",
+      "name": "Plus AI",
+      "url": "https://plusai.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-de38b1516f2d17",
+      "name": "Podsqueeze",
+      "url": "https://podsqueeze.com/",
+      "category": "Audio & podcasts"
+    },
+    {
       "id": "tool-0297",
       "name": "Poe",
       "url": "https://poe.com/s/n5arSAJWquYE9PK3c6OP",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-7434ce00f99182",
+      "name": "Poised",
+      "url": "https://poised.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-b85a6f49705c43",
+      "name": "Poke",
+      "url": "https://poke.com/",
       "category": "AI assistants"
     },
     {
@@ -1798,12 +4318,6 @@
       "name": "PolitePost",
       "url": "https://politepost.net/",
       "category": "Writing & editing"
-    },
-    {
-      "id": "tool-0299",
-      "name": "Pollinations",
-      "url": "https://replicate.com/pollinations",
-      "category": "Other tools"
     },
     {
       "id": "tool-0300",
@@ -1818,9 +4332,33 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-11d4f69f316f34",
+      "name": "PopAi",
+      "url": "https://www.popai.pro/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-b396437922bf3b",
+      "name": "Portkey",
+      "url": "https://portkey.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-90b3bf63a9e59d",
+      "name": "Pory",
+      "url": "https://pory.io/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0302",
       "name": "POSTLY",
       "url": "https://postly.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-9ed054b33d63a2",
+      "name": "Postscript",
+      "url": "https://postscript.io/",
       "category": "Marketing & sales"
     },
     {
@@ -1828,6 +4366,12 @@
       "name": "PostWise",
       "url": "https://postwise.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-1836dcbfbff1cd",
+      "name": "Praktika",
+      "url": "https://praktika.ai/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0304",
@@ -1842,10 +4386,22 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-bd3efe5e752122",
+      "name": "Presentations.AI",
+      "url": "https://www.presentations.ai/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0306",
       "name": "Printify",
       "url": "https://printify.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-9abca955a0a552",
+      "name": "Private LLM",
+      "url": "https://privatellm.app/en",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0307",
@@ -1854,10 +4410,64 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-28c8a12b4481df",
+      "name": "Profound",
+      "url": "https://www.tryprofound.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-7620d101b36369",
+      "name": "Promptfoo",
+      "url": "https://www.promptfoo.dev/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-1a91fbd077f86b",
+      "name": "PromptLayer",
+      "url": "https://www.promptlayer.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-37caaafb0736d2",
+      "name": "ProPhotos",
+      "url": "https://prophotos.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-6b0fdab392fbdd",
+      "name": "Pydantic AI",
+      "url": "https://pydantic.dev/docs/ai/overview/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-550ad02f70160b",
+      "name": "Qolaba",
+      "url": "https://www.qolaba.ai/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0308",
       "name": "QR Code AI",
       "url": "https://qrcode-ai.com/en-US",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-2b5b505bc0be94",
+      "name": "Quadratic",
+      "url": "https://www.quadratichq.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-214cde2d0f728f",
+      "name": "Questgen",
+      "url": "https://www.questgen.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-924a693d1b6431",
+      "name": "Question.AI",
+      "url": "https://www.questionai.com/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0309",
@@ -1866,10 +4476,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-09cae3137150b7",
+      "name": "Quizbot",
+      "url": "https://quizbot.ai/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-15ac015133aed6",
+      "name": "Quo (formerly OpenPhone)",
+      "url": "https://www.quo.com/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0310",
       "name": "RADAAR",
       "url": "https://www.radaar.io/",
       "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-6fe6705e3c9527",
+      "name": "Rank Math Content AI",
+      "url": "https://rankmath.com/content-ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-97be222f1bce08",
+      "name": "RapidNative",
+      "url": "https://www.rapidnative.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0311",
@@ -1884,6 +4518,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-07c94f64148896",
+      "name": "Ray",
+      "url": "https://www.ray.io/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0313",
       "name": "Raycast",
       "url": "https://www.raycast.com/",
@@ -1896,10 +4536,58 @@
       "category": "Productivity & automation"
     },
     {
+      "id": "tool-24dd186b9b0ee5",
+      "name": "ReadSpeaker",
+      "url": "https://www.readspeaker.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-1c227ac1c0ce2f",
+      "name": "Recooty",
+      "url": "https://recooty.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-1f5d0a73df8df7",
+      "name": "Recraft",
+      "url": "https://www.recraft.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-6d124653e0d211",
+      "name": "Recroo AI",
+      "url": "https://recroo.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-a2e92e50bc0d36",
+      "name": "Recruitbot",
+      "url": "https://recruitbot.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-3a145fd8cccf40",
+      "name": "Recruiterflow",
+      "url": "https://recruiterflow.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-f19748bec7c53f",
+      "name": "Reducto",
+      "url": "https://reducto.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0315",
       "name": "Reface.ai",
       "url": "https://reface.ai/unboring",
       "category": "Design & images"
+    },
+    {
+      "id": "tool-cb0d8ff4f2499f",
+      "name": "Refact.ai",
+      "url": "https://refact.ai/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0316",
@@ -1914,10 +4602,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-48bb877409f95a",
+      "name": "Reimagine Home",
+      "url": "https://www.reimaginehome.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-ff20f00519bcd4",
+      "name": "Relevance AI",
+      "url": "https://relevanceai.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0318",
       "name": "RELUME",
       "url": "https://www.relume.ai/",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-e70c23d124b5a8",
+      "name": "Removal.AI",
+      "url": "https://removal.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-2f4e9c36bb91af",
+      "name": "Renderforest",
+      "url": "https://www.renderforest.com/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0319",
@@ -1956,6 +4668,24 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-87043a48f49322",
+      "name": "Reputation",
+      "url": "https://reputation.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-fb48c1598a6833",
+      "name": "Requesty",
+      "url": "https://www.requesty.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-2ac1790d3e027e",
+      "name": "Research Rabbit",
+      "url": "https://www.researchrabbit.ai/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0325",
       "name": "ResearchStudio",
       "url": "https://researchstudio.ai/",
@@ -1968,10 +4698,46 @@
       "category": "Audio & podcasts"
     },
     {
+      "id": "tool-51fc7e813c7d21",
+      "name": "Resolve AI",
+      "url": "https://resolve.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-036506099dd344",
+      "name": "Respond.io",
+      "url": "https://respond.io/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0327",
       "name": "RestorePhotos.io",
       "url": "https://www.restorephotos.io/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-d8051f2414489a",
+      "name": "Resumod",
+      "url": "https://resumod.co/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-9577600b1a57b6",
+      "name": "ResyMatch",
+      "url": "https://cultivatedculture.com/resume-scanner/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-584828d5177d4f",
+      "name": "Retell AI",
+      "url": "https://www.retellai.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-b7c8559e4eb6ff",
+      "name": "Retool",
+      "url": "https://retool.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0328",
@@ -1980,10 +4746,46 @@
       "category": "Audio & podcasts"
     },
     {
+      "id": "tool-b753dfe749117d",
+      "name": "Revisely",
+      "url": "https://www.revisely.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-c747ced7eec9c7",
+      "name": "Ribbon",
+      "url": "https://www.ribbon.ai/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-fb1358349544d5",
+      "name": "RightBlogger",
+      "url": "https://rightblogger.com/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-de45970ea5ae98",
+      "name": "RippleMatch",
+      "url": "https://ripplematch.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-7f5a091bf26e74",
+      "name": "Rivet",
+      "url": "https://rivet.ironcladapp.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0329",
       "name": "Rokoko",
       "url": "https://www.rokoko.com/",
       "category": "Video & animation"
+    },
+    {
+      "id": "tool-765bf79bbad059",
+      "name": "RoomGPT",
+      "url": "https://www.roomgpt.io/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0330",
@@ -1992,10 +4794,46 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-1f41112ed5c4e7",
+      "name": "Rosie",
+      "url": "https://heyrosie.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-97e7ae3f6d3990",
+      "name": "Rossum",
+      "url": "https://rossum.ai/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0331",
       "name": "Rotor Videos",
       "url": "https://rotorvideos.com/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-62e55a5c2d0794",
+      "name": "Rows",
+      "url": "https://rows.com/product",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-89e526df115a9b",
+      "name": "Runable",
+      "url": "https://runable.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-b5a578b0056a01",
+      "name": "RunPod",
+      "url": "https://www.runpod.io/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-155a2580d03ac0",
+      "name": "RWS Language Weaver",
+      "url": "https://www.rws.com/language-weaver/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0332",
@@ -2010,6 +4848,18 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-e6d60af1b25bc4",
+      "name": "Salesloft",
+      "url": "https://www.salesloft.com/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-1a8cae4c64fa8c",
+      "name": "Samsung Galaxy AI",
+      "url": "https://www.samsung.com/us/galaxy-ai/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0334",
       "name": "Samwell.ai",
       "url": "https://www.samwell.ai/",
@@ -2022,10 +4872,22 @@
       "category": "Productivity & automation"
     },
     {
+      "id": "tool-07988b08822af9",
+      "name": "Scale AI",
+      "url": "https://scale.com/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0336",
       "name": "Scalenut",
       "url": "https://www.scalenut.com/",
       "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-2ec88d16a81a3b",
+      "name": "Scira",
+      "url": "https://scira.ai/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0337",
@@ -2035,10 +4897,22 @@
       "summary": "See how research papers are cited in other work."
     },
     {
+      "id": "tool-a5c7dbf1e00da9",
+      "name": "Scribbl",
+      "url": "https://scribbl.co/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0338",
       "name": "ScripAI",
       "url": "https://scripai.com/ai-tools",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-9514f76cd0cffc",
+      "name": "ScriptReader.ai",
+      "url": "https://scriptreader.ai/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0339",
@@ -2053,16 +4927,40 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-09a8b208437f93",
+      "name": "Secta Labs",
+      "url": "https://secta.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-5bb3d01201f0cc",
+      "name": "Semantic Scholar",
+      "url": "https://www.semanticscholar.org/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0341",
       "name": "Sembly.ai",
       "url": "https://www.sembly.ai/",
       "category": "Productivity & automation"
     },
     {
+      "id": "tool-e5277db834ecc4",
+      "name": "Semgrep",
+      "url": "https://semgrep.dev/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0342",
       "name": "SENDER AI",
       "url": "https://www.sender.net/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-bae7965da67e4e",
+      "name": "Sendspark",
+      "url": "https://www.sendspark.com/",
+      "category": "Audio & podcasts"
     },
     {
       "id": "tool-0343",
@@ -2074,6 +4972,12 @@
       "id": "tool-0344",
       "name": "SEObility",
       "url": "https://www.seobility.net/en/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-8d7499f7cdc40a",
+      "name": "SEOWriting.ai",
+      "url": "https://seowriting.ai/",
       "category": "Marketing & sales"
     },
     {
@@ -2089,6 +4993,24 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-04498f4aedd47b",
+      "name": "Shakker AI",
+      "url": "https://www.shakker.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-5d622c44dfc1a8",
+      "name": "SheetGod",
+      "url": "https://www.boloforms.com/sheetgod/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-9288c59fc15cc6",
+      "name": "Shell GPT",
+      "url": "https://github.com/TheR1D/shell_gpt",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0347",
       "name": "Shopify Sidekick",
       "url": "https://www.shopify.com/sidekick",
@@ -2102,10 +5024,34 @@
       "category": "AI assistants"
     },
     {
+      "id": "tool-101b3c138029c8",
+      "name": "Siena AI",
+      "url": "https://www.siena.cx/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-40fd74b70f772f",
+      "name": "Sierra",
+      "url": "https://sierra.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-34c2329f3f8bec",
+      "name": "Simon Says",
+      "url": "https://www.simonsaysai.com/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0349",
       "name": "Simplified",
       "url": "https://simplified.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-72cc90099dc00e",
+      "name": "SimSimi",
+      "url": "https://simsimi.com/",
+      "category": "AI assistants"
     },
     {
       "id": "tool-0350",
@@ -2127,10 +5073,34 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-fa5c5f56889b3d",
+      "name": "SkillSyncer",
+      "url": "https://skillsyncer.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-e3ec4c72822ebb",
+      "name": "Slidebean",
+      "url": "https://slidebean.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0353",
       "name": "SlidesGO",
       "url": "https://slidesgo.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-1bf40c44086367",
+      "name": "SlideSpeak",
+      "url": "https://slidespeak.co/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-502bddb6cdf389",
+      "name": "Sloyd",
+      "url": "https://www.sloyd.ai/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0354",
@@ -2139,16 +5109,52 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-0b6b0c1e5c9ae6",
+      "name": "Smartly",
+      "url": "https://www.smartly.io/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-a82afb9ba2e522",
+      "name": "Smartsheet",
+      "url": "https://www.smartsheet.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0355",
       "name": "Smartwriter.ai",
       "url": "https://www.smartwriter.ai/",
       "category": "Other tools"
     },
     {
+      "id": "tool-0cbfb9bbd286d5",
+      "name": "Smith.ai",
+      "url": "https://smith.ai/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-22b8eed99ede21",
+      "name": "SMMRY",
+      "url": "https://smmry.com/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0356",
       "name": "Snack Prompt",
       "url": "https://snackprompt.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-2cfa53571e117b",
+      "name": "Snorkel AI",
+      "url": "https://snorkel.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-17babe7f787baa",
+      "name": "Snyk",
+      "url": "https://snyk.io/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0357",
@@ -2163,10 +5169,28 @@
       "category": "Marketing & sales"
     },
     {
+      "id": "tool-6651d056a9f357",
+      "name": "Socratic Mind",
+      "url": "https://socraticmind.com/",
+      "category": "Education & research"
+    },
+    {
       "id": "tool-0359",
       "name": "SofaBrain",
       "url": "https://sofabrain.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-ae6e5d8fd7f68f",
+      "name": "Softgen",
+      "url": "https://softgen.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-957b4ac4321f6c",
+      "name": "Solvely",
+      "url": "https://solvely.ai/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0360",
@@ -2175,10 +5199,58 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-53475b5bf20310",
+      "name": "Sonible",
+      "url": "https://www.sonible.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-fb82b4567fd1ec",
+      "name": "Sonix",
+      "url": "https://sonix.ai/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0361",
       "name": "Sonuker",
       "url": "https://www.sonuker.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-b71d19f54728c8",
+      "name": "Soundraw",
+      "url": "https://soundraw.io/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-72de092ff2c3ad",
+      "name": "Soundverse",
+      "url": "https://www.soundverse.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-19743d37915d5b",
+      "name": "Sourcegraph",
+      "url": "https://sourcegraph.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-39eed8e8bf1501",
+      "name": "Sourcely",
+      "url": "https://www.sourcely.net/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-266d4348740606",
+      "name": "SourceWhale",
+      "url": "https://sourcewhale.com/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-4285b7edc1956a",
+      "name": "Speak",
+      "url": "https://www.speak.com/",
+      "category": "Education & research"
     },
     {
       "id": "tool-0362",
@@ -2193,10 +5265,46 @@
       "category": "Audio & podcasts"
     },
     {
+      "id": "tool-e5ca3c52180e07",
+      "name": "Speechmatics",
+      "url": "https://www.speechmatics.com/",
+      "category": "Audio & podcasts"
+    },
+    {
       "id": "tool-0364",
       "name": "SpeedWrite",
       "url": "https://speedwrite.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-0336289a6d7a21",
+      "name": "Spikes Studio",
+      "url": "https://www.spikes.studio/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0df63b1ee3049d",
+      "name": "Squibler",
+      "url": "https://www.squibler.io/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-6dc8d631b783af",
+      "name": "ssemble",
+      "url": "https://www.ssemble.com/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0c2d824225ddc3",
+      "name": "Stackby",
+      "url": "https://stackby.com/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-a4bfdbd7f6832b",
+      "name": "StackGen",
+      "url": "https://stackgen.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0365",
@@ -2209,6 +5317,12 @@
       "name": "StarryAI",
       "url": "https://starryai.com/",
       "category": "Design & images"
+    },
+    {
+      "id": "tool-a4644e73c2dd75",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0367",
@@ -2229,16 +5343,70 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-5a9234e777f90f",
+      "name": "Story Spark",
+      "url": "https://storyspark.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-8cdd33e6c1bda5",
+      "name": "StreamLadder",
+      "url": "https://www.streamladder.com/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0370",
       "name": "STRIPO.email",
       "url": "https://stripo.email/",
       "category": "Other tools"
     },
     {
+      "id": "tool-b6d00155f32d24",
+      "name": "StudioShot",
+      "url": "https://www.studioshot.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-a3bebc2fe85708",
+      "name": "StudyFetch",
+      "url": "https://www.studyfetch.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-71f8f15eaca8d4",
+      "name": "Styldod",
+      "url": "https://www.styldod.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-431579ac961017",
+      "name": "Submagic",
+      "url": "https://www.submagic.co/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-6470fd00935610",
+      "name": "SubtitleBee",
+      "url": "https://subtitlebee.com/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0371",
       "name": "Sudowrite",
       "url": "https://sudowrite.com/",
       "category": "Writing & editing"
+    },
+    {
+      "id": "tool-47d3b5bc85d5fc",
+      "name": "Suno",
+      "url": "https://suno.com/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-99123c3aebe43b",
+      "name": "Superapp",
+      "url": "https://superapp.dev/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0372",
@@ -2259,22 +5427,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-dcbb12b6774266",
+      "name": "Supermemory",
+      "url": "https://supermemory.ai/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0375",
       "name": "Surfer AI",
       "url": "https://surfer.ai/",
       "category": "Other tools"
     },
     {
-      "id": "tool-0376",
-      "name": "Swapface",
-      "url": "https://www.swapface.org/",
-      "category": "Design & images"
-    },
-    {
       "id": "tool-0377",
       "name": "Switchboard AI",
       "url": "https://www.switchboard.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-4f0f5963aa4a88",
+      "name": "Swooped",
+      "url": "https://swooped.co/",
+      "category": "Jobs & hiring"
+    },
+    {
+      "id": "tool-1f0368dc533b47",
+      "name": "Sybill",
+      "url": "https://www.sybill.ai/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0378",
@@ -2287,6 +5467,12 @@
       "name": "Synthesia",
       "url": "https://www.synthesia.io/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-4ba87ccce42bf6",
+      "name": "Synthesys",
+      "url": "https://synthesys.io/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0380",
@@ -2319,6 +5505,18 @@
       "category": "Build & code"
     },
     {
+      "id": "tool-d04c19468c9ff0",
+      "name": "Tattoos AI",
+      "url": "https://www.tattoosai.com/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-e7b15a8058139f",
+      "name": "Tavus",
+      "url": "https://www.tavus.io/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0385",
       "name": "Teachermatic",
       "url": "https://teachermatic.com/",
@@ -2335,6 +5533,12 @@
       "name": "Telescope",
       "url": "https://telescope.co/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-0158abb66a79bb",
+      "name": "TensorZero",
+      "url": "https://www.tensorzero.com/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0388",
@@ -2359,6 +5563,12 @@
       "name": "THE FORGE",
       "url": "https://theforgeai.com/",
       "category": "Build & code"
+    },
+    {
+      "id": "tool-dd2e581e7d7ca9",
+      "name": "The New Black",
+      "url": "https://thenewblack.ai/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0392",
@@ -2397,6 +5607,12 @@
       "category": "Productivity & automation"
     },
     {
+      "id": "tool-e512e355fe7a02",
+      "name": "Together AI",
+      "url": "https://www.together.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0398",
       "name": "Tolstoy",
       "url": "https://www.gotolstoy.com/",
@@ -2409,10 +5625,34 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-fa8ee2f0bc54c1",
+      "name": "Topaz Video AI",
+      "url": "https://www.topazlabs.com/topaz-video",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-0f660da8ef5eca",
+      "name": "Topview",
+      "url": "https://www.topview.ai/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-ecc82390246074",
+      "name": "Translate.video",
+      "url": "https://www.translate.video/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0400",
       "name": "Traq.ai",
       "url": "https://www.traq.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-23b2ced502ed35",
+      "name": "Trigger.dev",
+      "url": "https://trigger.dev/",
+      "category": "Build & code"
     },
     {
       "id": "tool-0401",
@@ -2421,10 +5661,28 @@
       "category": "Writing & editing"
     },
     {
+      "id": "tool-5d635b74af9d29",
+      "name": "Trint",
+      "url": "https://trint.com/",
+      "category": "Productivity & automation"
+    },
+    {
+      "id": "tool-d1881345ab5976",
+      "name": "Try It On AI",
+      "url": "https://tryitonai.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0402",
       "name": "TTSLabs",
       "url": "https://ttslabs.ai/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-0eb4ad541d0252",
+      "name": "Tugan.ai",
+      "url": "https://tugan.ai/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0403",
@@ -2433,10 +5691,34 @@
       "category": "Audio & podcasts"
     },
     {
+      "id": "tool-7171265089bb3b",
+      "name": "Tutor AI",
+      "url": "https://tutorai.me/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-4ed4a63e40b798",
+      "name": "Twee",
+      "url": "https://twee.com/",
+      "category": "Education & research"
+    },
+    {
+      "id": "tool-3ee471ba4c4ff4",
+      "name": "Tweet Hunter",
+      "url": "https://tweethunter.io/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0404",
       "name": "TweetyAI",
       "url": "https://tweetyai.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-4f4d7da74d10a7",
+      "name": "Twin",
+      "url": "https://twin.so/",
+      "category": "Productivity & automation"
     },
     {
       "id": "tool-0405",
@@ -2445,15 +5727,39 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-1722f567d8a65a",
+      "name": "Typecast",
+      "url": "https://typecast.ai/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0406",
       "name": "TypeDesk",
       "url": "https://www.typedesk.com/",
       "category": "Other tools"
     },
     {
+      "id": "tool-da49759faabe54",
+      "name": "Typeface",
+      "url": "https://www.typeface.ai/",
+      "category": "Writing & editing"
+    },
+    {
+      "id": "tool-4112e1a8b61eae",
+      "name": "TypingMind",
+      "url": "https://www.typingmind.com/",
+      "category": "AI assistants"
+    },
+    {
       "id": "tool-0407",
       "name": "Uberduck.ai",
       "url": "https://www.uberduck.ai/",
+      "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-4712dd8ae1e738",
+      "name": "Udio",
+      "url": "https://www.udio.com/",
       "category": "Audio & podcasts"
     },
     {
@@ -2487,10 +5793,28 @@
       "category": "Design & images"
     },
     {
+      "id": "tool-c07d60159d5011",
+      "name": "Vapi",
+      "url": "https://vapi.ai/",
+      "category": "Marketing & sales"
+    },
+    {
       "id": "tool-0413",
       "name": "VCAT AI",
       "url": "https://vcat.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-2c8bd6aaa2e716",
+      "name": "Vectorart.ai",
+      "url": "https://vectorart.ai/",
+      "category": "Design & images"
+    },
+    {
+      "id": "tool-ec94ef22582c96",
+      "name": "Vectorizer.AI",
+      "url": "https://vectorizer.ai/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0414",
@@ -2511,9 +5835,21 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-5a3f6fe66925a1",
+      "name": "Vidnoz",
+      "url": "https://www.vidnoz.com/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0417",
       "name": "Visla",
       "url": "https://www.visla.us/",
+      "category": "Video & animation"
+    },
+    {
+      "id": "tool-d76bbd290d4847",
+      "name": "Vizard",
+      "url": "https://vizard.ai/",
       "category": "Video & animation"
     },
     {
@@ -2529,6 +5865,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-b497e0533aa8c5",
+      "name": "Voice Swap",
+      "url": "https://www.voice-swap.ai/",
+      "category": "Video & animation"
+    },
+    {
       "id": "tool-0420",
       "name": "VoiceAI",
       "url": "https://voice.ai/",
@@ -2541,10 +5883,28 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-4755c7ec4b9fef",
+      "name": "Voicemaker",
+      "url": "https://voicemaker.in/",
+      "category": "Audio & podcasts"
+    },
+    {
       "id": "tool-0422",
       "name": "Voicemod",
       "url": "https://www.voicemod.net/en/ai-voices/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-6c000f1129ae30",
+      "name": "Voila",
+      "url": "https://www.getvoila.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-38db1e2be15a34",
+      "name": "Vozo",
+      "url": "https://www.vozo.ai/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0423",
@@ -2553,16 +5913,22 @@
       "category": "Video & animation"
     },
     {
+      "id": "tool-546016b89d5765",
+      "name": "Waifulabs",
+      "url": "https://waifulabs.com/",
+      "category": "Design & images"
+    },
+    {
       "id": "tool-0424",
       "name": "WarmBox",
       "url": "https://www.warmbox.ai/",
       "category": "Marketing & sales"
     },
     {
-      "id": "tool-0425",
-      "name": "WatermarkRemover.io",
-      "url": "https://www.watermarkremover.io/",
-      "category": "Other tools"
+      "id": "tool-ce11907f958640",
+      "name": "Wavel AI",
+      "url": "https://wavel.ai/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0426",
@@ -2577,6 +5943,24 @@
       "category": "Build & code"
     },
     {
+      "id": "tool-e1b0f79759eca0",
+      "name": "Webwave",
+      "url": "https://webwave.me/",
+      "category": "Marketing & sales"
+    },
+    {
+      "id": "tool-1fe6846f81069e",
+      "name": "Wegic",
+      "url": "https://wegic.ai/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-9e972400174ab7",
+      "name": "What The Diff",
+      "url": "https://whatthediff.ai/",
+      "category": "Build & code"
+    },
+    {
       "id": "tool-0428",
       "name": "Windsor.ai",
       "url": "https://windsor.ai/",
@@ -2587,6 +5971,12 @@
       "name": "Wisecut",
       "url": "https://wisecut.ai/",
       "category": "Video & animation"
+    },
+    {
+      "id": "tool-e30205625400ec",
+      "name": "Wispr Flow",
+      "url": "https://wisprflow.ai/",
+      "category": "Audio & podcasts"
     },
     {
       "id": "tool-0430",
@@ -2611,6 +6001,12 @@
       "name": "Wondercraft",
       "url": "https://www.wondercraft.ai/",
       "category": "Audio & podcasts"
+    },
+    {
+      "id": "tool-42b1e314e8a9d8",
+      "name": "Wondershare Virbo",
+      "url": "https://virbo.wondershare.com/",
+      "category": "Video & animation"
     },
     {
       "id": "tool-0434",
@@ -2650,6 +6046,12 @@
       "summary": "Find alternative ways to phrase sentences and paragraphs."
     },
     {
+      "id": "tool-0eb06b4463e158",
+      "name": "Workato",
+      "url": "https://www.workato.com/",
+      "category": "Productivity & automation"
+    },
+    {
       "id": "tool-0440",
       "name": "WOXO AI",
       "url": "https://woxo.tech/",
@@ -2674,6 +6076,12 @@
       "category": "Other tools"
     },
     {
+      "id": "tool-b162df5a10207e",
+      "name": "Writer",
+      "url": "https://writer.com/",
+      "category": "Writing & editing"
+    },
+    {
       "id": "tool-0444",
       "name": "WriteSeed",
       "url": "https://writeseed.com/",
@@ -2684,6 +6092,18 @@
       "name": "WriteSonic",
       "url": "https://writesonic.com/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-5e7149226599ad",
+      "name": "Writingmate",
+      "url": "https://writingmate.ai/",
+      "category": "AI assistants"
+    },
+    {
+      "id": "tool-2ddb73006e99ce",
+      "name": "Writio",
+      "url": "https://writio.com/",
+      "category": "Writing & editing"
     },
     {
       "id": "tool-0446",
@@ -2720,6 +6140,18 @@
       "name": "ZipChat",
       "url": "https://www.zipchat.ai/",
       "category": "Other tools"
+    },
+    {
+      "id": "tool-b3ea850362299d",
+      "name": "Zoho Creator",
+      "url": "https://www.zoho.com/creator/",
+      "category": "Build & code"
+    },
+    {
+      "id": "tool-904651b52ad062",
+      "name": "Zoviz",
+      "url": "https://zoviz.com/",
+      "category": "Design & images"
     },
     {
       "id": "tool-0452",

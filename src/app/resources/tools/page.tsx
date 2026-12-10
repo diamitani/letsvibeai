@@ -24,6 +24,9 @@ export default function ToolsPage() {
       <p className="mt-12 max-w-2xl text-xs leading-5 text-muted">
         Some tools are left out because we couldn&rsquo;t confirm their website. Check prices and features on the tool&rsquo;s own site before you buy.
       </p>
+      <p className="mt-3 max-w-2xl text-xs leading-5 text-muted">
+        Discovery includes the <a className="underline" href="https://123ofnet.com/directory/">123ofnet AI tools directory</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We checked links on product sites, removed duplicates, and grouped the tools for this directory.
+      </p>
     </div>
   );
 }

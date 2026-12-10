@@ -9,7 +9,7 @@ Grok is available at grok.com, inside the X app, and in its own mobile apps. You
 
 ## What makes it different
 
-Grok's signature is real-time context: it can pull current information from X and the web into its answers, so questions about what is happening right now get answers grounded in now, not in last year's training data. It also talks: voice mode offers several distinct voices for hands-free conversation. And it creates: you can generate and edit images from a sentence, and hand it files and photos to analyze.
+When Grok searches X or the web, it can bring current sources into an answer. Open any links it cites and check what the sources actually say. It also talks: voice mode offers several distinct voices for hands-free conversation. And it creates: you can generate and edit images from a sentence, and hand it files and photos to analyze.
 
 ## Memory and bots
 
@@ -21,4 +21,4 @@ Use Grok where freshness matters: news, trends, public sentiment, anything with 
 
 ## Mission
 
-Open Grok on whichever surface you prefer and ask it one question about something that happened this week. Note how its answer cites or reflects current sources.
+Open Grok on whichever surface you prefer and ask it one question about something that happened this week. If it cites a source, check whether that source backs up the answer. If it doesn't cite one, look for an independent source.

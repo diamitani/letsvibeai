@@ -75,7 +75,7 @@
     {
      "repo": "OpenHands/OpenHands",
      "url": "https://github.com/OpenHands/OpenHands",
-     "description": "🙌 OpenHands: AI-Driven Development",
+     "description": "OpenHands: AI-Driven Development",
      "stars": 95303,
      "license": "MIT",
      "language": "TypeScript",
@@ -431,7 +431,7 @@
     {
      "repo": "huggingface/smolagents",
      "url": "https://github.com/huggingface/smolagents",
-     "description": "🤗 smolagents: a barebones library for agents that think in code.",
+     "description": "smolagents: a barebones library for agents that think in code.",
      "stars": 30755,
      "license": "Apache-2.0",
      "language": "Python",
@@ -477,7 +477,7 @@
     {
      "repo": "PrefectHQ/fastmcp",
      "url": "https://github.com/PrefectHQ/fastmcp",
-     "description": "🚀 The fast, Pythonic way to build MCP servers and clients.",
+     "description": "The fast, Pythonic way to build MCP servers and clients.",
      "stars": 28937,
      "license": "Apache-2.0",
      "language": "Python",
@@ -625,7 +625,7 @@
     {
      "repo": "huggingface/transformers",
      "url": "https://github.com/huggingface/transformers",
-     "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+     "description": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
      "stars": 169770,
      "license": "Apache-2.0",
      "language": "Python",
@@ -913,7 +913,7 @@
     {
      "repo": "langfuse/langfuse",
      "url": "https://github.com/langfuse/langfuse",
-     "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+     "description": "Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
      "stars": 38472,
      "license": null,
      "language": "TypeScript",
@@ -930,7 +930,7 @@
     {
      "repo": "promptfoo/promptfoo",
      "url": "https://github.com/promptfoo/promptfoo",
-     "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
+     "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic.",
      "stars": 28237,
      "license": "MIT",
      "language": "TypeScript",
@@ -981,7 +981,7 @@
     {
      "repo": "Helicone/helicone",
      "url": "https://github.com/Helicone/helicone",
-     "description": "🧊 Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23 🍓",
+     "description": "Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23",
      "stars": 6314,
      "license": "Apache-2.0",
      "language": "TypeScript",

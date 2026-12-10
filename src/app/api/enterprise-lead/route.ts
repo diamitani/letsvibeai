@@ -19,8 +19,13 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
+  // Insert-only path: the public anon key plus a SECURITY DEFINER function
+  // (submit_enterprise_lead) that can only insert into enterprise_leads.
+  // No service-role key is required or used anywhere on this site.
+  const anonKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) {
     return NextResponse.json({ ok: false, error: 'unconfigured' }, { status: 503 });
   }
 
@@ -52,21 +57,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'invalid' }, { status: 400 });
   }
 
-  const res = await fetch(`${url}/rest/v1/enterprise_leads`, {
+  const res = await fetch(`${url}/rest/v1/rpc/submit_enterprise_lead`, {
     method: 'POST',
     headers: {
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
+      apikey: anonKey,
+      Authorization: `Bearer ${anonKey}`,
       'Content-Type': 'application/json',
       Prefer: 'return=minimal',
     },
     body: JSON.stringify({
-      name,
-      email,
-      company,
-      team_size: teamSize,
-      interest,
-      message,
+      p_name: name,
+      p_email: email,
+      p_company: company,
+      p_team_size: teamSize,
+      p_interest: interest,
+      p_message: message,
     }),
   });
 

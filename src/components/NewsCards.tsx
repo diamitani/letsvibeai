@@ -22,7 +22,7 @@ export function SourceBadge({ type, source }: { type: 'article' | 'rss' | 'newsl
 
 export function CuratedCard({ item }: { item: CuratedItem }) {
   return (
-    <article className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
+    <article id={item.id} className="card group flex h-full scroll-mt-24 flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
         <SourceBadge type={item.type} source={item.source} />
         <time dateTime={item.date} className="shrink-0 font-mono text-[11px] text-muted">
@@ -121,7 +121,7 @@ export function SourceCard({ source }: { source: NewsSourceWithCount }) {
           <span className="font-medium text-muted">Subscribe on their site</span>
         )}
         {source.storyCount > 0 && (
-          <Link href={`/news?type=${source.kind}`} className="text-muted hover:text-ink hover:underline">
+          <Link href={`/news?type=${source.kind}&source=${encodeURIComponent(source.id)}`} className="text-muted hover:text-ink hover:underline">
             See our picks
           </Link>
         )}

@@ -18,8 +18,8 @@ function Setup({ uid }: { uid: string | null }) {
   return (
     <section className="card p-6 sm:p-8">
       <p className="eyebrow text-violet">One-time setup</p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight">Set up your agent</h2>
-      <p className="mt-1 text-sm text-muted">Your agent guides every lab. Four steps, each explained as you go.</p>
+      <h2 className="mt-2 text-2xl font-bold tracking-tight">Plan your agent setup</h2>
+      <p className="mt-1 text-sm text-muted">Four steps, each explained as you go. This is a guided exercise: no agent runs here. When you connect real tools in the tool courses, this plan is your checklist.</p>
 
       <div className="mt-6 space-y-6">
         <div className="flex gap-4">
@@ -44,7 +44,7 @@ function Setup({ uid }: { uid: string | null }) {
           </span>
           <div className="flex-1">
             <p className="font-semibold">Pick a model</p>
-            <p className="mt-0.5 text-sm text-muted">The brain behind your agent. All of these have a free or low-cost way to start.</p>
+            <p className="mt-0.5 text-sm text-muted">The brain your agent will use when you connect it in the tool courses. Plans and prices change, so check the provider's current details before you start.</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {MODELS.map((m) => (
                 <button
@@ -68,7 +68,7 @@ function Setup({ uid }: { uid: string | null }) {
             <p className="font-semibold">Get your API key, keep it yours</p>
             <p className="mt-0.5 text-sm text-muted">
               Your key is yours: the lab never asks for it, sees it or stores it. You paste it straight into your own
-              tools when a course calls for it. Check each step when done:
+              tools when a course calls for it. A spend limit keeps early experiments cheap. Check each step when done:
             </p>
             <div className="mt-2 space-y-2">
               {KEY_CHECKS.map((label, i) => (
@@ -192,7 +192,7 @@ export function LabClient() {
       <p className="eyebrow text-violet">My lab</p>
       <h1 className="mt-3 text-display">Learn by building, with your own agent</h1>
       <p className="mt-3 max-w-2xl text-muted">
-        Set up your agent once, then work through guided labs. Everything you write here is saved to your own learner
+        Plan your agent setup once, then work through guided labs. Everything you write here is saved to your own learner
         record in this browser{user ? ' under your account' : ''}; nothing runs, deploys or leaves your device.
         {!configured && ' Cloud sync arrives with the learner-record milestone.'}
       </p>

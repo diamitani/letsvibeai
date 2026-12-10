@@ -85,11 +85,11 @@ function LabCard({ uid }: { uid: string | null }) {
           {(state.agentName || 'L')[0].toUpperCase()}
         </span>
         <div className="flex-1">
-          <h2 className="text-lg font-bold tracking-tight">Your lab agent{state.agentName ? `: ${state.agentName}` : ''}</h2>
+          <h2 className="text-lg font-bold tracking-tight">Your agent plan{state.agentName ? `: ${state.agentName}` : ''}</h2>
           <p className="mt-0.5 text-sm text-muted">
             {setupDone === 4
-              ? 'Setup complete. Your first lab is ready.'
-              : `Setup ${setupDone} of 4 steps done · finish setup to start Lab 1`}
+              ? 'Plan complete. Your first guided lab is ready.'
+              : `Plan ${setupDone} of 4 steps done · finish the plan to start Lab 1`}
           </p>
         </div>
         <div className="hidden gap-1 sm:flex">

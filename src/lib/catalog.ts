@@ -261,7 +261,8 @@ const hermes: Course = {
   unit: 'Lesson',
   kind: 'reading',
   accent: 'from-growth to-growth',
-  poster: '/images/course-private-ai-poster.jpg',
+  trailerSrc: '/videos/lessons/hm-00-intro.mp4',
+  poster: '/images/course-hermes-agent-poster.jpg',
   outcomes: [
     'Install Hermes and hold your first working chat',
     'Text your agent from Telegram, Discord, Slack or WhatsApp',

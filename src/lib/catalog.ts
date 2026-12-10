@@ -233,7 +233,8 @@ const claudeCode: Course = {
   unit: 'Lesson',
   kind: 'reading',
   accent: 'from-violet to-signal',
-  poster: '/images/course-claude-mastery-poster.jpg',
+  trailerSrc: '/videos/lessons/cc-00-intro.mp4',
+  poster: '/images/course-claude-code-poster.jpg',
   outcomes: [
     'Install Claude Code on Mac, Windows or Linux and sign in',
     'Run the review loop: outcome, plan, diff, tests, accept',
@@ -245,6 +246,33 @@ const claudeCode: Course = {
   whoFor:
     'Developers and technical builders starting with agentic coding, plus teams planning a safe rollout. Pairs with the Claude Code Mastery course for deeper skills.',
   lessons: loadLessons('claude-code'),
+};
+
+
+const hermes: Course = {
+  slug: 'hermes-agent',
+  folder: 'hermes-agent',
+  title: 'Hermes: Your Self-Improving Agent',
+  short: 'Hermes',
+  tagline: 'An open-source agent that learns your work and texts you back.',
+  summary:
+    'Seven short lessons on Nous Research\'s Hermes Agent: install and first chat, the messaging gateway for Telegram, Discord, Slack and WhatsApp, the learning loop of skills and memory, 60+ tools, always-on hosting and good safety habits.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-growth to-growth',
+  poster: '/images/course-private-ai-poster.jpg',
+  outcomes: [
+    'Install Hermes and hold your first working chat',
+    'Text your agent from Telegram, Discord, Slack or WhatsApp',
+    'Use the learning loop: skills from experience, memory across sessions',
+    'Turn on the Tool Gateway: web search, images, TTS, browser',
+    'Run Hermes always-on with routines on a schedule',
+    'Keep agents contained: access control, least privilege, backups',
+  ],
+  whoFor:
+    'Anyone who wants a personal AI agent they own, on their own hardware or a cheap server, reachable from the chat apps they already use.',
+  lessons: loadLessons('hermes-agent'),
 };
 
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
@@ -269,7 +297,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

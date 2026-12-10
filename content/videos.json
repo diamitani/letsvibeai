@@ -202,5 +202,23 @@
   },
   "cx-06-cloud-and-teams": {
     "seconds": 86.0
+  },
+  "gk-01-meet-grok": {
+    "seconds": 99.8
+  },
+  "gk-02-the-project": {
+    "seconds": 105.9
+  },
+  "gk-03-build-the-bot": {
+    "seconds": 108.0
+  },
+  "gk-04-test-it-honestly": {
+    "seconds": 92.6
+  },
+  "gk-05-grok-build": {
+    "seconds": 91.9
+  },
+  "gk-06-access-and-next-steps": {
+    "seconds": 91.2
   }
 }

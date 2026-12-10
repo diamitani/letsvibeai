@@ -39,7 +39,7 @@ export function Nav() {
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${active(l.href) ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'}`}
+              className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${active(l.href) ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'} ${l.href === '/dashboard' ? 'hidden xl:inline-flex' : ''}`}
             >
               {l.label}
             </Link>

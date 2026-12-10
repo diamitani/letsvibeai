@@ -29,8 +29,10 @@ export const nav = [
   { label: 'News', href: '/news' },
   { label: 'Videos', href: '/videos' },
   { label: 'Library', href: '/library' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Workshops', href: '/workshops' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Enterprise', href: '/enterprise' },
   { label: 'Pricing', href: '/pricing' },
 ];
 

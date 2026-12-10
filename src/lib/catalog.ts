@@ -332,6 +332,34 @@ const grok: Course = {
   lessons: loadLessons('grok'),
 };
 
+
+const aiStudio: Course = {
+  slug: 'google-ai-studio',
+  folder: 'google-ai-studio',
+  title: 'Google AI Studio: Prompt to Prototype',
+  short: 'AI Studio',
+  tagline: 'Turn a tuned prompt into a small working prototype, without deploying or spending.',
+  summary:
+    'Seven short lessons on Google AI Studio: the Playground and Google\'s latest models, building a small prototype over sample data, honest testing, how API keys and the free tier fit together, what to check before sharing, and the path from prototype to product.',
+  level: 'Beginner',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-growth to-signal',
+  trailerSrc: '/videos/lessons/as-00-intro.mp4',
+  poster: '/images/course-google-ai-studio-poster.jpg',
+  outcomes: [
+    'Explore and compare Google\'s latest models in the Playground',
+    'Tune prompts with audience, format and examples',
+    'Build a small working prototype over sample data',
+    'Test with in-scope and out-of-scope cases',
+    'Understand API keys, the free tier and billing',
+    'Check current sharing options and costs before publishing',
+  ],
+  whoFor:
+    'Builders who want to go from prompting to a working prototype, with a clear picture of what is free and what starts costing money.',
+  lessons: loadLessons('google-ai-studio'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -354,7 +382,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, grok, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, grok, aiStudio, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

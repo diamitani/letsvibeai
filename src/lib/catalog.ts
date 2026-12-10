@@ -276,6 +276,34 @@ const hermes: Course = {
   lessons: loadLessons('hermes-agent'),
 };
 
+
+const codexCourse: Course = {
+  slug: 'openai-codex',
+  folder: 'openai-codex',
+  title: 'OpenAI Codex: Terminal to Cloud Agent',
+  short: 'Codex',
+  tagline: 'OpenAI\'s coding agent: works your repo, shows its work, keeps you in charge.',
+  summary:
+    'Seven short lessons on OpenAI\'s Codex: install and first task, steering the interactive loop, AGENTS.md instructions, dedicated code review, automation with codex exec and MCP, and cloud tasks with pull requests.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-signal to-growth',
+  trailerSrc: '/videos/lessons/cx-00-intro.mp4',
+  poster: '/images/course-openai-codex-poster.jpg',
+  outcomes: [
+    'Install Codex and make your first reviewed change',
+    'Steer the interactive loop: models, permissions, sandbox',
+    'Write AGENTS.md instructions Codex follows every task',
+    'Run dedicated code review before you commit or open a PR',
+    'Automate repeat work with codex exec in scripts and CI',
+    'Run cloud tasks with shared environments and pull requests',
+  ],
+  whoFor:
+    'Developers and builders who want an agentic coding loop in the terminal and in the cloud, with review and permission controls they can defend to a team.',
+  lessons: loadLessons('openai-codex'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -298,7 +326,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

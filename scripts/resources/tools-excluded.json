@@ -1,0 +1,1160 @@
+{
+ "dead": [
+  {
+   "name": "Chat IQ",
+   "url": "https://chatiq.ai/",
+   "category": "LLM / Chatbot",
+   "problem": "ssl"
+  },
+  {
+   "name": "Chatbot Arena",
+   "url": "https://chat.lmsys.org/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Merlin",
+   "url": "https://app.getmerlin.in/plans",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "AtOnce",
+   "url": "https://atonce.com/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "CopyMatic",
+   "url": "https://copymatic.ai/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "DocuAsk",
+   "url": "https://www.docu-ask.com/invited/clipdj4gp0000mi08zyjcwkce",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "JustCluck.com",
+   "url": "https://justcluck.com/business-tools/",
+   "category": "Marketing / SEO",
+   "problem": "timeout"
+  },
+  {
+   "name": "EPageStore.AI",
+   "url": "https://epagestore.ai/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Conch AI",
+   "url": "https://getconch.ai/sign-",
+   "category": "Education",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "GoCharlie AI",
+   "url": "https://gocharlie.ai/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "INK",
+   "url": "https://inkforall.com/",
+   "category": "Marketing / SEO",
+   "problem": "timeout"
+  },
+  {
+   "name": "MakeMyTale",
+   "url": "https://makemytale.com/",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "Neuraltext",
+   "url": "https://www.neuraltext.com/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "PaperPal",
+   "url": "https://paperpal.com/homev2",
+   "category": "Creative Tools",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "TEXTA",
+   "url": "https://texta.ai/home",
+   "category": "Marketing / SEO",
+   "problem": "HTTP 402"
+  },
+  {
+   "name": "Podium",
+   "url": "https://hello.podium.page/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "3Dfy.ai",
+   "url": "https://3dfy.ai/",
+   "category": "LLM / Chatbot",
+   "problem": "timeout"
+  },
+  {
+   "name": "Artsi",
+   "url": "https://artsi.ai/ref/aiwebtools/",
+   "category": "Marketing / SEO",
+   "problem": "timeout"
+  },
+  {
+   "name": "Background.lol",
+   "url": "https://www.background.lol/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Bakeree",
+   "url": "https://bakeree.io/ipfs-plans/?mibextid=Zxz2cZ",
+   "category": "Creative Tools",
+   "problem": "timeout"
+  },
+  {
+   "name": "AugXLabs",
+   "url": "https://www.augxlabs.com/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Match by Color.io",
+   "url": "https://match.color.io/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "ddmm AI",
+   "url": "http://ddmm.ai/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Genmo AI",
+   "url": "https://alpha.genmo.ai/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Pipio",
+   "url": "https://pipio.ai/",
+   "category": "Video / Image",
+   "problem": "ssl"
+  },
+  {
+   "name": "AudioNotes",
+   "url": "https://dashboard.audionotes.us/?gr_pk=VQ1w&gr_uid=5q8A",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Platform StabilityAI",
+   "url": "https://platform.stability.ai/sandbox",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Wonder AI Art Studio",
+   "url": "https://apps.apple.com/us/app/wonder-ai-art-generator/id1621278575",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "ZoomScape.AI",
+   "url": "https://zoomscape.ai/",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "RemBG.pics",
+   "url": "https://www.rembg.pics/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "ObjectRemover",
+   "url": "https://objectremover.com/image-cleaner",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "BeatBot",
+   "url": "https://beatbot.fm/",
+   "category": "General / Other",
+   "problem": "timeout"
+  },
+  {
+   "name": "Play.HT",
+   "url": "https://www.play.ht/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Airgram.io",
+   "url": "https://app.airgram.io/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Synthesys",
+   "url": "https://paykstrt.com/34904/136109",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Aideo",
+   "url": "https://aideo.io/ai",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Cloudinary",
+   "url": "https://smart-ai-transformations.cloudinary.com/",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Artificial Printer",
+   "url": "https://artificialprinter.com/products/chromatic-american-gothic?bg_ref=xhONznP5FS",
+   "category": "Creative Tools",
+   "problem": "HTTP 402"
+  },
+  {
+   "name": "WordLab",
+   "url": "https://wordlab.io/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Plaza AI",
+   "url": "https://www.plazaai.co/site_builder",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "GPT4V Online",
+   "url": "https://www.gpt4v.net/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "SkyGlass",
+   "url": "https://www.skyglass.com/",
+   "category": "Creative Tools",
+   "problem": "ssl"
+  },
+  {
+   "name": "Story Bard",
+   "url": "https://www.storybard.co/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Phenaki",
+   "url": "https://phenaki.video/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Quinvio",
+   "url": "https://www.quinv.io/ai",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "LOVO.ai",
+   "url": "https://lovo.ai/",
+   "category": "Marketing / SEO",
+   "problem": "HTTP 402"
+  },
+  {
+   "name": "Verbatik",
+   "url": "https://tts.verbatik.com/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Dora AI",
+   "url": "https://www.dora.run/ai_launch/85KKW8UVA",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Diagram",
+   "url": "https://diagram.com/",
+   "category": "Creative Tools",
+   "problem": "ssl"
+  },
+  {
+   "name": "Bookmark Small Business Site Builder",
+   "url": "https://www.bookmark.com/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "TOME",
+   "url": "https://tome.app/invite/k-bastian-cleoee3te1ucmio730llebqsm",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Buy Forex Expert Advisor Online",
+   "url": "https://www.buyforexeaonline.com/",
+   "category": "Creative Tools",
+   "problem": "timeout"
+  },
+  {
+   "name": "K-12 Homework Helper",
+   "url": "https://youai.ai/ais/k12-homework-helper-4d2fdecf",
+   "category": "Creative Tools",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "JourneyPlan.co",
+   "url": "https://journeyplan.co/",
+   "category": "Creative Tools",
+   "problem": "timeout"
+  },
+  {
+   "name": "Robin AI",
+   "url": "https://www.robinai.com/",
+   "category": "Education",
+   "problem": "conn"
+  },
+  {
+   "name": "Axiom.ai",
+   "url": "https://axiom.ai/aiwebtools?afmc=5e",
+   "category": "Marketing / SEO",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "ChattyCat",
+   "url": "https://chattycat.ju.mp/",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "WiseOne.io",
+   "url": "https://wiseone.io/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "Personal.ai",
+   "url": "https://www.personal.ai/my-ai",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Spoken.io",
+   "url": "https://www.spoken.io/",
+   "category": "Creative Tools",
+   "problem": "HTTP 402"
+  },
+  {
+   "name": "Dr. McGrath",
+   "url": "https://www.drgupta.ai/vet/",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "TweetMonk",
+   "url": "https://tweetmonk.com/",
+   "category": "Marketing / SEO",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "YouTube Video Tag Extractor",
+   "url": "https://www.toolsbug.com/youtube-video-tag-extractor.php",
+   "category": "Video / Image",
+   "problem": "HTTP 410"
+  },
+  {
+   "name": "Spext",
+   "url": "https://www.spext.co/youtube-summarizer",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "AdCopy.ai",
+   "url": "https://adcopy.ai/",
+   "category": "Marketing / SEO",
+   "problem": "ssl"
+  },
+  {
+   "name": "Tweetlify",
+   "url": "https://www.tweetlify.co/",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "Prompt Pal",
+   "url": "https://promptpal.net/",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "PromptVibes",
+   "url": "https://promptvibes.com/",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 402"
+  },
+  {
+   "name": "Botnation",
+   "url": "https://part.botnation.ai/BN-YV9SXP",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Acobot",
+   "url": "https://acobot.ai/",
+   "category": "Marketing / SEO",
+   "problem": "timeout"
+  },
+  {
+   "name": "KalendarAI",
+   "url": "https://www.kalendar.ai/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "Persona AI",
+   "url": "http://getpersona.ai/",
+   "category": "Creative Tools",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "BlackBox",
+   "url": "https://www.useblackbox.io/",
+   "category": "Creative Tools",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Uizard",
+   "url": "https://get.uizard.io/aff_c?offer_id=3&aff_id=109",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Vossle AI",
+   "url": "https://vossle.ai/",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "CodeSquire",
+   "url": "https://codesquire.ai/",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "MutableAI",
+   "url": "https://mutable.ai/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Sttabot",
+   "url": "https://sttabot.io/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Debuild",
+   "url": "https://debuild.app/",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "Windsor.io",
+   "url": "https://windsor.io/",
+   "category": "Marketing / SEO",
+   "problem": "ssl"
+  },
+  {
+   "name": "Outranking",
+   "url": "https://www.outranking.io/",
+   "category": "Marketing / SEO",
+   "problem": "timeout"
+  },
+  {
+   "name": "CopySpace.ai",
+   "url": "https://www.copyspace.ai/lifetime",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Postaga",
+   "url": "https://partners.postaga.com/24669/137019",
+   "category": "Marketing / SEO",
+   "problem": "conn"
+  },
+  {
+   "name": "Charma",
+   "url": "https://www.charma.com/",
+   "category": "Productivity / Automation",
+   "problem": "HTTP 451"
+  },
+  {
+   "name": "Hints AI",
+   "url": "https://i.hints.so/auth/",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Essense",
+   "url": "https://essense.io/",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "OpenChat",
+   "url": "https://openchat.so/",
+   "category": "LLM / Chatbot",
+   "problem": "conn"
+  },
+  {
+   "name": "Likely.ai",
+   "url": "https://my.likely.ai/Kely",
+   "category": "Marketing / SEO",
+   "problem": "ssl"
+  },
+  {
+   "name": "CityBLDR",
+   "url": "https://www.citybldr.com/",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "Charmed AI",
+   "url": "https://charmed.ai/splash",
+   "category": "Creative Tools",
+   "problem": "conn"
+  },
+  {
+   "name": "Ready Player Me",
+   "url": "https://readyplayer.me/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "Alethea AI",
+   "url": "https://alethea.ai/signup?referral_code=208dce5e-9fd0-42a6-9002-f045d22d694f",
+   "category": "LLM / Chatbot",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "UnboundML",
+   "url": "http://unboundml.com/",
+   "category": "LLM / Chatbot",
+   "problem": "ssl"
+  },
+  {
+   "name": "SURFSHARK",
+   "url": "https://get.surfshark.net/aff_c?offer_id=926&aff_id=25652",
+   "category": "Marketing / SEO",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Icogni",
+   "url": "https://get.incogni.io/aff_c?offer_id=1219&aff_id=25652",
+   "category": "Creative Tools",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "IMG Creator",
+   "url": "https://imgcreator.zmo.ai/",
+   "category": "Video / Image",
+   "problem": "conn"
+  },
+  {
+   "name": "AlpacaML",
+   "url": "https://www.alpacaml.com/",
+   "category": "Video / Image",
+   "problem": "HTTP 404"
+  },
+  {
+   "name": "Ponzu",
+   "url": "https://www.ponzu.gg/",
+   "category": "LLM / Chatbot",
+   "problem": "timeout"
+  },
+  {
+   "name": "GetLearnery",
+   "url": "https://getlearnery.com/",
+   "category": "Education",
+   "problem": "timeout"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Grammarly",
+   "reason": "no-url"
+  },
+  {
+   "name": "Linguix",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Scite",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "SimilarContent",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "SiteChecker",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "WordTune",
+   "reason": "no-url"
+  },
+  {
+   "name": "Drawtify",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "IMGlarger",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Pixlr",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "TinyWow",
+   "reason": "duplicate-of:TinyWow.com"
+  },
+  {
+   "name": "Thumbnail AI",
+   "reason": "duplicate-of:Thumbnail.AI"
+  },
+  {
+   "name": "Background.LOL",
+   "reason": "duplicate-of:Background.lol"
+  },
+  {
+   "name": "Podium",
+   "reason": "duplicate-of:Podium"
+  },
+  {
+   "name": "TuneReel",
+   "reason": "duplicate-of:TuneReel"
+  },
+  {
+   "name": "Listnr",
+   "reason": "duplicate-of:Listnr AI"
+  },
+  {
+   "name": "Descript",
+   "reason": "duplicate-of:Overdub by Descript"
+  },
+  {
+   "name": "GetMunch",
+   "reason": "no-url"
+  },
+  {
+   "name": "Rokoko Vision",
+   "reason": "duplicate-of:Rokoko"
+  },
+  {
+   "name": "Kaiber.ai",
+   "reason": "duplicate-of:Kaiber"
+  },
+  {
+   "name": "Vyond",
+   "reason": "no-url"
+  },
+  {
+   "name": "FlexClip",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Simplified",
+   "reason": "duplicate-of:Simplified"
+  },
+  {
+   "name": "OPUS.PRO",
+   "reason": "duplicate-of:OpusClip"
+  },
+  {
+   "name": "TimeBolt",
+   "reason": "duplicate-of:Timebolt"
+  },
+  {
+   "name": "Genmo",
+   "reason": "duplicate-of:Genmo AI"
+  },
+  {
+   "name": "Vidyo.ai",
+   "reason": "duplicate-of:VIDYO"
+  },
+  {
+   "name": "Skyglass",
+   "reason": "duplicate-of:SkyGlass"
+  },
+  {
+   "name": "Wisecut",
+   "reason": "no-url"
+  },
+  {
+   "name": "Media.io",
+   "reason": "duplicate-of:Media.io"
+  },
+  {
+   "name": "Character GPT",
+   "reason": "duplicate-of:MYCharacter-GPT"
+  },
+  {
+   "name": "MyBrandNewLogo AI",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "FlexClip TTS",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Eleven Labs",
+   "reason": "duplicate-of:ElevenLabs"
+  },
+  {
+   "name": "D-ID",
+   "reason": "duplicate-of:D-ID"
+  },
+  {
+   "name": "Fliki",
+   "reason": "duplicate-of:FLIKI"
+  },
+  {
+   "name": "Guidde",
+   "reason": "duplicate-of:Guidde"
+  },
+  {
+   "name": "AICannabisTools",
+   "reason": "duplicate-of:AI Cannabis Tools"
+  },
+  {
+   "name": "Weblium",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Looka AI",
+   "reason": "duplicate-of:Looka"
+  },
+  {
+   "name": "SmashingLogo",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "MyBrandNewLogo",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Kreateable",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Tailor Brands",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "LogoMaker",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "DesignEvo",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "MakeForms.io",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "CopyGenius",
+   "reason": "duplicate-of:CopyGenius"
+  },
+  {
+   "name": "SiteChecker",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "InkForAll",
+   "reason": "duplicate-of:INK"
+  },
+  {
+   "name": "NinjaForms",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "VWO (Visual Website Optimizer)",
+   "reason": "duplicate-of:VWO"
+  },
+  {
+   "name": "Mixo",
+   "reason": "duplicate-of:MIXO"
+  },
+  {
+   "name": "Synthesia",
+   "reason": "duplicate-of:Synthesia"
+  },
+  {
+   "name": "Tango",
+   "reason": "duplicate-of:Tango"
+  },
+  {
+   "name": "Podcastle",
+   "reason": "duplicate-of:Podcastle"
+  },
+  {
+   "name": "Shopify Magic",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "FireFlies AI",
+   "reason": "duplicate-of:FireFlies AI"
+  },
+  {
+   "name": "You-TLDR",
+   "reason": "duplicate-of:You-TLDR"
+  },
+  {
+   "name": "REV",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "MeetGeek",
+   "reason": "duplicate-of:Meet Geek"
+  },
+  {
+   "name": "INVIDEO",
+   "reason": "duplicate-of:InVideo"
+  },
+  {
+   "name": "Visla",
+   "reason": "duplicate-of:Visla"
+  },
+  {
+   "name": "Originality.ai",
+   "reason": "duplicate-of:Originality AI"
+  },
+  {
+   "name": "DALL·E 3",
+   "reason": "duplicate-of:Bing Image Generator"
+  },
+  {
+   "name": "GUIDDE",
+   "reason": "duplicate-of:Guidde"
+  },
+  {
+   "name": "Alison",
+   "reason": "no-url"
+  },
+  {
+   "name": "TRINKA",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Perplexity AI",
+   "reason": "duplicate-of:Perplexity AI"
+  },
+  {
+   "name": "Merlin AI",
+   "reason": "duplicate-of:Merlin"
+  },
+  {
+   "name": "POE",
+   "reason": "duplicate-of:Poe"
+  },
+  {
+   "name": "Notion AI",
+   "reason": "duplicate-of:NOTION AI"
+  },
+  {
+   "name": "Synthesia",
+   "reason": "duplicate-of:Synthesia"
+  },
+  {
+   "name": "Jasper",
+   "reason": "duplicate-of:Jasper AI"
+  },
+  {
+   "name": "Sonetel",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Call Annie",
+   "reason": "duplicate-of:CALL ANNIE AI"
+  },
+  {
+   "name": "Jason AI",
+   "reason": "duplicate-of:Jason AI"
+  },
+  {
+   "name": "Compose AI",
+   "reason": "duplicate-of:Compose AI"
+  },
+  {
+   "name": "Syllaby",
+   "reason": "duplicate-of:Syllaby.io"
+  },
+  {
+   "name": "GoCharlie",
+   "reason": "duplicate-of:GoCharlie AI"
+  },
+  {
+   "name": "PfpMaker",
+   "reason": "duplicate-of:PFPmaker"
+  },
+  {
+   "name": "Simplified",
+   "reason": "duplicate-of:Simplified"
+  },
+  {
+   "name": "RevealBot",
+   "reason": "duplicate-of:RevealBot"
+  },
+  {
+   "name": "NapoleonCat",
+   "reason": "duplicate-of:NapoleonCat"
+  },
+  {
+   "name": "XpressionCamera",
+   "reason": "duplicate-of:Xpressioncamera"
+  },
+  {
+   "name": "ManyChat",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "HypeFury",
+   "reason": "duplicate-of:HypeFury"
+  },
+  {
+   "name": "Expandi",
+   "reason": "duplicate-of:Expandi"
+  },
+  {
+   "name": "LiveReacting",
+   "reason": "duplicate-of:LiveReacting"
+  },
+  {
+   "name": "The Hugging Face Chat GPT Prompt Library",
+   "reason": "duplicate-of:Hugging Face GPT Prompt Library"
+  },
+  {
+   "name": "Landbot",
+   "reason": "duplicate-of:LandBot"
+  },
+  {
+   "name": "Browse.ai",
+   "reason": "duplicate-of:Browse AI"
+  },
+  {
+   "name": "ChatIQ",
+   "reason": "duplicate-of:Chat IQ"
+  },
+  {
+   "name": "SailBot",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "ReplyAI",
+   "reason": "duplicate-of:Jason AI"
+  },
+  {
+   "name": "Buy Forex Expert Advisor Online",
+   "reason": "duplicate-of:Buy Forex Expert Advisor Online"
+  },
+  {
+   "name": "BuildAI",
+   "reason": "duplicate-of:BUILDAI - AI APP Builder"
+  },
+  {
+   "name": "Galileo AI",
+   "reason": "duplicate-of:Galileo AI"
+  },
+  {
+   "name": "MakeForms",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "NinjaForms",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Switchboard AI",
+   "reason": "duplicate-of:Switchboard AI"
+  },
+  {
+   "name": "10Web",
+   "reason": "duplicate-of:10Web"
+  },
+  {
+   "name": "Webscrape AI",
+   "reason": "duplicate-of:Webscrape AI"
+  },
+  {
+   "name": "Modula",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "FOXY APPS",
+   "reason": "duplicate-of:FoxyApps"
+  },
+  {
+   "name": "MAKE",
+   "reason": "duplicate-of:MAKE"
+  },
+  {
+   "name": "Tolstoy",
+   "reason": "duplicate-of:Tolstoy"
+  },
+  {
+   "name": "MarketMuse",
+   "reason": "duplicate-of:MarketMuse"
+  },
+  {
+   "name": "SurferSEO",
+   "reason": "duplicate-of:Surfer AI"
+  },
+  {
+   "name": "Meet Alfred",
+   "reason": "duplicate-of:MeetAlfred"
+  },
+  {
+   "name": "DIIB",
+   "reason": "duplicate-of:Diib™ Automated SEO"
+  },
+  {
+   "name": "GroupMail",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "STRIPO",
+   "reason": "duplicate-of:STRIPO.email"
+  },
+  {
+   "name": "SiteChecker AI",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Webscrape AI",
+   "reason": "duplicate-of:Webscrape AI"
+  },
+  {
+   "name": "WP-Rocket",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "SimilarContent",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Profitology",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "SaneBox",
+   "reason": "duplicate-of:SaneBox"
+  },
+  {
+   "name": "Compose AI",
+   "reason": "duplicate-of:Compose AI"
+  },
+  {
+   "name": "Revealbot",
+   "reason": "duplicate-of:RevealBot"
+  },
+  {
+   "name": "MooSend",
+   "reason": "duplicate-of:Moosend"
+  },
+  {
+   "name": "DirectIQ",
+   "reason": "duplicate-of:DirectIQ"
+  },
+  {
+   "name": "SalesFlare",
+   "reason": "duplicate-of:SalesFlare"
+  },
+  {
+   "name": "Notion",
+   "reason": "duplicate-of:NOTION AI"
+  },
+  {
+   "name": "SheetsAI",
+   "reason": "duplicate-of:SheetsAI"
+  },
+  {
+   "name": "Humata",
+   "reason": "duplicate-of:Humata AI"
+  },
+  {
+   "name": "DropBox",
+   "reason": "no-url"
+  },
+  {
+   "name": "Nando AI Chat",
+   "reason": "duplicate-of:Nando AI Chat"
+  },
+  {
+   "name": "Bit.ai",
+   "reason": "duplicate-of:BIT.AI"
+  },
+  {
+   "name": "Octane AI",
+   "reason": "duplicate-of:OctaneAI"
+  },
+  {
+   "name": "CopySmith",
+   "reason": "duplicate-of:CopySmith"
+  },
+  {
+   "name": "NeuralText",
+   "reason": "duplicate-of:Neuraltext"
+  },
+  {
+   "name": "JUST CLUCK",
+   "reason": "duplicate-of:JustCluck.com"
+  },
+  {
+   "name": "Shopify",
+   "reason": "affiliate-redirect-unresolved"
+  },
+  {
+   "name": "Ideogram",
+   "reason": "duplicate-of:Ideogram AI"
+  },
+  {
+   "name": "Palette.Fm",
+   "reason": "duplicate-of:Palette.fm"
+  },
+  {
+   "name": "Designs.ai",
+   "reason": "no-url"
+  },
+  {
+   "name": "PIKA LABS",
+   "reason": "duplicate-of:Pika Labs"
+  },
+  {
+   "name": "Social Studio",
+   "reason": "duplicate-of:Social Studio"
+  },
+  {
+   "name": "Active Campaign",
+   "reason": "duplicate-of:ActiveCampaign"
+  }
+ ]
+}

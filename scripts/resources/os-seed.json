@@ -1,0 +1,13 @@
+{
+ "categories": [
+  {"id":"coding-assistants","label":"AI coding assistants","blurb":"Editors, CLIs and agents that write and change code with you.","repos":["cline/cline","continuedev/continue","Aider-AI/aider","All-Hands-AI/OpenHands","RooCodeInc/Roo-Code","anthropics/claude-code","google-gemini/gemini-cli","openai/codex","sst/opencode","stackblitz-labs/bolt.diy","zed-industries/zed","block/goose"]},
+  {"id":"app-builders","label":"Build the app","blurb":"Frameworks, UI kits and databases most vibe-coded apps end up on.","repos":["vercel/next.js","shadcn-ui/ui","supabase/supabase","sveltejs/svelte","tailwindlabs/tailwindcss","drizzle-team/drizzle-orm","prisma/prisma","pocketbase/pocketbase","appwrite/appwrite","vercel/ai"]},
+  {"id":"agents","label":"Agent frameworks","blurb":"Libraries for building AI agents and multi-step workflows.","repos":["langchain-ai/langchain","langchain-ai/langgraph","crewAIInc/crewAI","microsoft/autogen","openai/openai-agents-python","huggingface/smolagents","run-llama/llama_index","Significant-Gravitas/AutoGPT","mastra-ai/mastra"]},
+  {"id":"mcp","label":"MCP and tool use","blurb":"Connect models to your files, apps and APIs through the Model Context Protocol.","repos":["modelcontextprotocol/servers","modelcontextprotocol/python-sdk","modelcontextprotocol/typescript-sdk","jlowin/fastmcp","punkpeek/awesome-mcp-servers"]},
+  {"id":"no-code","label":"Automation and no-code","blurb":"Workflow builders and self-hosted automation you can run yourself.","repos":["n8n-io/n8n","langgenius/dify","FlowiseAI/Flowise","activepieces/activepieces","windmill-labs/windmill"]},
+  {"id":"local-models","label":"Run models locally","blurb":"Run open models on your own machine or server.","repos":["ollama/ollama","ggml-org/llama.cpp","vllm-project/vllm","open-webui/open-webui","huggingface/transformers","mlc-ai/web-llm"]},
+  {"id":"rag-data","label":"Search and memory","blurb":"Vector databases and retrieval tools for apps that answer from your own data.","repos":["chroma-core/chroma","qdrant/qdrant","weaviate/weaviate","pgvector/pgvector","milvus-io/milvus","infiniflow/ragflow"]},
+  {"id":"media","label":"Image, voice and video","blurb":"Open tools for generating and transcribing images, audio and video.","repos":["comfyanonymous/ComfyUI","AUTOMATIC1111/stable-diffusion-webui","openai/whisper","ggml-org/whisper.cpp","hpcaitech/Open-Sora","Wan-Video/Wan2.1"]},
+  {"id":"evals","label":"Test and monitor","blurb":"Trace, test and watch what your AI app is doing in production.","repos":["langfuse/langfuse","promptfoo/promptfoo","Arize-ai/phoenix","Helicone/helicone","comet-ml/opik"]}
+ ]
+}

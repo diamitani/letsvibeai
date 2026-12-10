@@ -15,7 +15,7 @@ Claude Code is Anthropic's agentic coding tool: it reads your codebase, edits fi
 - **Bigger jobs:** cloud sessions, parallel work and scheduled tasks.
 - **Make it yours:** CLAUDE.md memory, MCP connections and team rollout.
 
-Already comfortable with the basics? Our [Claude Code Mastery](/courses/claude-mastery) course goes deeper into context files, skills, subagents and governance.
+Already comfortable with the basics? Our [Claude Code Mastery](/courses/claude-code) course goes deeper into context files, skills, subagents and governance.
 
 ## How to take this course
 

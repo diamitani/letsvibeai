@@ -222,10 +222,10 @@ const antigravity: Course = {
 
 
 const claudeCode: Course = {
-  slug: 'claude-code',
+  slug: 'claude-code-quickstart',
   folder: 'claude-code',
   title: 'Claude Code Quickstart: Install to First Ship',
-  short: 'Claude Code',
+  short: 'CC Quickstart',
   tagline: 'Turn your terminal into a development team you direct.',
   summary:
     'Seven short lessons on Anthropic\'s agentic coding tool: install on any system, run your first reviewed task, real workflows for bugs and refactors, cloud and parallel sessions, CLAUDE.md memory, MCP connections and safe team rollout.',

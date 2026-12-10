@@ -23,4 +23,4 @@ Draft the five managed-settings or house rules your team would want on day one. 
 
 ## Where next
 
-This quickstart covered the essentials. The [Claude Code Mastery](/courses/claude-mastery) course on LetsVibeAI goes deeper: context files that remember, skills that package expertise, subagents, and governance for whole teams.
+This quickstart covered the essentials. The [Claude Code Mastery](/courses/claude-code) course on LetsVibeAI goes deeper: context files that remember, skills that package expertise, subagents, and governance for whole teams.

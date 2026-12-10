@@ -1,20 +1,30 @@
 'use client';
 
-import { useProgress } from '@/lib/progress';
+import { refreshProgress, useProgress } from '@/lib/progress';
 
 export function LessonProgress({ course, lesson }: { course: string; lesson: string }) {
-  const { isDone, set } = useProgress(course);
+  const { isDone, set, disabled, failed, signedIn } = useProgress(course);
   const done = isDone(lesson);
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
-      <input
-        type="checkbox"
-        checked={done}
-        onChange={(e) => set(lesson, e.target.checked)}
-        className="h-4 w-4 rounded border-line text-signal focus:ring-signal"
-      />
-      {done ? 'Marked complete' : 'Mark lesson complete'}
-    </label>
+    <div>
+      <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+        <input
+          type="checkbox"
+          checked={done}
+          disabled={disabled}
+          onChange={(e) => set(lesson, e.target.checked)}
+          className="h-4 w-4 rounded border-line text-signal focus:ring-signal"
+        />
+        {done ? 'Marked complete' : 'Mark lesson complete'}
+      </label>
+      {failed && (
+        <p role="status" className="mt-2 text-sm text-muted">
+          Progress could not be saved or loaded. {signedIn && (
+            <button type="button" className="font-semibold text-signal underline" onClick={() => void refreshProgress()}>Refresh saved progress</button>
+          )}
+        </p>
+      )}
+    </div>
   );
 }
 

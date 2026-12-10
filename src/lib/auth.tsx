@@ -3,7 +3,7 @@
 import { track } from '@/lib/analytics';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { supabase, supabaseConfigured } from './supabase';
-import { clearLocalProgress, syncProgress } from './progress';
+import { refreshProgress, setProgressAccount } from './progress';
 
 export type AuthMode = 'signin' | 'signup' | 'forgot';
 
@@ -47,23 +47,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setReady(true);
       return;
     }
-    let off = false;
-    supabase.auth.getSession().then(({ data }) => {
-      if (off) return;
-      const next = toUser(data.session?.user ?? null);
-      setUser(next);
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(toUser(session?.user ?? null));
       setReady(true);
-      void syncProgress(next?.id ?? null);
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      const next = toUser(session?.user ?? null);
-      setUser(next);
-      void syncProgress(next?.id ?? null);
-    });
-    return () => {
-      off = true;
-      sub.subscription.unsubscribe();
-    };
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (ready) setProgressAccount(user?.id ?? null);
+  }, [ready, user?.id]);
+
+  useEffect(() => {
+    const onFocus = () => { void refreshProgress(); };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, []);
 
   const openAuth = useCallback((mode: AuthMode = 'signup', reason?: string) => { if (mode === 'signup') track('cta_click', { cta: 'signup_modal', reason }); setModal({ open: true, mode, reason }); }, []);
@@ -98,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     if (supabase) await supabase.auth.signOut();
     setUser(null);
-    clearLocalProgress();
+    setProgressAccount(null);
   }, []);
 
   const value = useMemo(

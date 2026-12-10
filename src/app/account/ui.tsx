@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
-import { useProgress } from '@/lib/progress';
+import { useState } from 'react';
+import { importGuestProgress, useGuestProgress, useProgress } from '@/lib/progress';
 import type { SlimCourse } from '@/lib/catalog';
 import { hoursLabel } from '@/lib/catalog-client';
 
@@ -34,6 +35,8 @@ function CourseRow({ course }: { course: SlimCourse }) {
 
 export function AccountClient({ courses }: { courses: SlimCourse[] }) {
   const { user, ready, openAuth, configured } = useAuth();
+  const { guestCount, disabled } = useGuestProgress();
+  const [importStatus, setImportStatus] = useState('');
   return (
     <div className="wrap py-16 sm:py-20">
       <p className="eyebrow text-signal">My learning</p>
@@ -52,6 +55,20 @@ export function AccountClient({ courses }: { courses: SlimCourse[] }) {
           </button>
         </div>
       )}
+      {user && guestCount > 0 && (
+        <section className="mt-6 max-w-xl rounded-xl border border-line p-4">
+          <h2 className="font-bold">Keep the lessons you completed as a guest?</h2>
+          <p className="mt-1 text-sm text-muted">
+            This browser has {guestCount} {guestCount === 1 ? 'lesson' : 'lessons'} marked complete while signed out.
+            Only move them if they are yours. This adds completions to your account and clears the guest copy.
+          </p>
+          <button type="button" disabled={disabled} className="btn-ghost mt-3 disabled:opacity-50" onClick={async () => {
+            setImportStatus('');
+            setImportStatus(await importGuestProgress() ? 'Guest progress moved to your account.' : 'Could not move guest progress. Please try again.');
+          }}>Move guest progress to my account</button>
+        </section>
+      )}
+      {importStatus && <p className="mt-2 text-sm text-muted" role="status">{importStatus}</p>}
       <ol className="mt-12 space-y-5">
         {courses.map((c) => (
           <CourseRow key={c.slug} course={c} />

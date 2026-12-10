@@ -1,0 +1,715 @@
+{
+  "generated": "2026-12-10",
+  "categories": [
+    {
+      "id": "coding-assistants",
+      "label": "AI coding assistants",
+      "blurb": "Editors, CLIs and agents that write and change code with you.",
+      "repos": [
+        {
+          "repo": "anomalyco/opencode",
+          "url": "https://github.com/anomalyco/opencode",
+          "description": "The open source coding agent.",
+          "stars": 232288,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/anomalyco/opencode/blob/dev/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:38:40Z"
+        },
+        {
+          "repo": "anthropics/claude-code",
+          "url": "https://github.com/anthropics/claude-code",
+          "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+          "stars": 158837,
+          "license": null,
+          "licenseStatus": "unverified",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T18:24:57Z"
+        },
+        {
+          "repo": "openai/codex",
+          "url": "https://github.com/openai/codex",
+          "description": "Lightweight coding agent that runs in your terminal",
+          "stars": 137869,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/openai/codex/blob/main/LICENSE",
+          "language": "Rust",
+          "lastCommit": "2026-12-10T19:48:17Z"
+        },
+        {
+          "repo": "google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli",
+          "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+          "stars": 109878,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/google-gemini/gemini-cli/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T16:10:55Z"
+        },
+        {
+          "repo": "zed-industries/zed",
+          "url": "https://github.com/zed-industries/zed",
+          "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+          "stars": 96668,
+          "license": null,
+          "licenseStatus": "unverified",
+          "language": "Rust",
+          "lastCommit": "2026-12-10T17:35:28Z"
+        },
+        {
+          "repo": "OpenHands/OpenHands",
+          "url": "https://github.com/OpenHands/OpenHands",
+          "description": "OpenHands: AI-Driven Development",
+          "stars": 95303,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/OpenHands/OpenHands/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:50:45Z"
+        },
+        {
+          "repo": "cline/cline",
+          "url": "https://github.com/cline/cline",
+          "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+          "stars": 72168,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/cline/cline/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-09T18:34:02Z"
+        },
+        {
+          "repo": "aaif-goose/goose",
+          "url": "https://github.com/aaif-goose/goose",
+          "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+          "stars": 57513,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/aaif-goose/goose/blob/main/LICENSE",
+          "language": "Rust",
+          "lastCommit": "2026-12-10T18:03:36Z"
+        },
+        {
+          "repo": "Aider-AI/aider",
+          "url": "https://github.com/Aider-AI/aider",
+          "description": "aider is AI pair programming in your terminal",
+          "stars": 50422,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/Aider-AI/aider/blob/main/LICENSE.txt",
+          "language": "Python",
+          "lastCommit": "2026-05-22T14:02:20Z"
+        },
+        {
+          "repo": "continuedev/continue",
+          "url": "https://github.com/continuedev/continue",
+          "description": "open-source coding agent",
+          "stars": 36651,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/continuedev/continue/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-07-21T04:00:09Z"
+        },
+        {
+          "repo": "stackblitz-labs/bolt.diy",
+          "url": "https://github.com/stackblitz-labs/bolt.diy",
+          "description": "Prompt, run, edit, and deploy full-stack web applications using any LLM you want!",
+          "stars": 20206,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/stackblitz-labs/bolt.diy/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-04T22:45:45Z"
+        }
+      ]
+    },
+    {
+      "id": "app-builders",
+      "label": "Build the app",
+      "blurb": "Frameworks, UI kits and databases most vibe-coded apps end up on.",
+      "repos": [
+        {
+          "repo": "vercel/next.js",
+          "url": "https://github.com/vercel/next.js",
+          "description": "The React Framework",
+          "stars": 144055,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/vercel/next.js/blob/canary/license.md",
+          "language": "JavaScript",
+          "lastCommit": "2026-12-10T19:26:23Z"
+        },
+        {
+          "repo": "shadcn-ui/ui",
+          "url": "https://github.com/shadcn-ui/ui",
+          "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+          "stars": 130430,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-07T21:07:39Z"
+        },
+        {
+          "repo": "supabase/supabase",
+          "url": "https://github.com/supabase/supabase",
+          "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
+          "stars": 115957,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/supabase/supabase/blob/master/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T18:55:32Z"
+        },
+        {
+          "repo": "tailwindlabs/tailwindcss",
+          "url": "https://github.com/tailwindlabs/tailwindcss",
+          "description": "A utility-first CSS framework for rapid UI development.",
+          "stars": 99239,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-09T17:26:50Z"
+        },
+        {
+          "repo": "sveltejs/svelte",
+          "url": "https://github.com/sveltejs/svelte",
+          "description": "web development for the rest of us",
+          "stars": 90281,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/sveltejs/svelte/blob/main/LICENSE.md",
+          "language": "JavaScript",
+          "lastCommit": "2026-12-10T13:07:03Z"
+        },
+        {
+          "repo": "appwrite/appwrite",
+          "url": "https://github.com/appwrite/appwrite",
+          "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
+          "stars": 58915,
+          "license": "BSD-3-Clause",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/appwrite/appwrite/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:08:29Z"
+        },
+        {
+          "repo": "prisma/orm",
+          "url": "https://github.com/prisma/orm",
+          "description": "The Prisma ORM: write your application in TypeScript with human-readable queries instead of SQL. Host your database on Prisma Postgres and your app on Prisma Compute.",
+          "stars": 47844,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/prisma/orm/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T15:34:55Z"
+        },
+        {
+          "repo": "drizzle-team/drizzle-orm",
+          "url": "https://github.com/drizzle-team/drizzle-orm",
+          "description": "ORM",
+          "stars": 36655,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/drizzle-team/drizzle-orm/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-11-13T14:07:33Z"
+        },
+        {
+          "repo": "vercel/ai",
+          "url": "https://github.com/vercel/ai",
+          "description": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents",
+          "stars": 28489,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/vercel/ai/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T18:44:29Z"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Agent frameworks",
+      "blurb": "Libraries for building AI agents and multi-step workflows.",
+      "repos": [
+        {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+          "stars": 188425,
+          "license": "MIT + PolyForm Shield",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/Significant-Gravitas/AutoGPT/blob/master/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-09T15:04:06Z"
+        },
+        {
+          "repo": "langchain-ai/langchain",
+          "url": "https://github.com/langchain-ai/langchain",
+          "description": "The agent engineering platform.",
+          "stars": 150614,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/langchain-ai/langchain/blob/master/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T19:36:18Z"
+        },
+        {
+          "repo": "crewAIInc/crewAI",
+          "url": "https://github.com/crewAIInc/crewAI",
+          "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+          "stars": 61706,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/crewAIInc/crewAI/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T17:20:28Z"
+        },
+        {
+          "repo": "run-llama/llama_index",
+          "url": "https://github.com/run-llama/llama_index",
+          "description": "LlamaIndex is the document processing platform for AI",
+          "stars": 53211,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/run-llama/llama_index/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-02T21:17:00Z"
+        },
+        {
+          "repo": "langchain-ai/langgraph",
+          "url": "https://github.com/langchain-ai/langgraph",
+          "description": "Build resilient agents.",
+          "stars": 46121,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T17:41:49Z"
+        },
+        {
+          "repo": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "description": "A lightweight, powerful framework for multi-agent workflows",
+          "stars": 31139,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/openai/openai-agents-python/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-09T22:28:34Z"
+        },
+        {
+          "repo": "huggingface/smolagents",
+          "url": "https://github.com/huggingface/smolagents",
+          "description": "smolagents: a barebones library for agents that think in code.",
+          "stars": 30755,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/huggingface/smolagents/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-09T15:44:50Z"
+        },
+        {
+          "repo": "mastra-ai/mastra",
+          "url": "https://github.com/mastra-ai/mastra",
+          "description": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
+          "stars": 30130,
+          "license": "Apache-2.0 + enterprise terms",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/mastra-ai/mastra/blob/main/LICENSE.md",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:47:28Z"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "MCP and tool use",
+      "blurb": "Connect models to your files, apps and APIs through the Model Context Protocol.",
+      "repos": [
+        {
+          "repo": "modelcontextprotocol/servers",
+          "url": "https://github.com/modelcontextprotocol/servers",
+          "description": "Model Context Protocol Reference Servers",
+          "stars": 92719,
+          "license": "Apache-2.0 / MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/modelcontextprotocol/servers/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-05T08:56:36Z"
+        },
+        {
+          "repo": "PrefectHQ/fastmcp",
+          "url": "https://github.com/PrefectHQ/fastmcp",
+          "description": "The fast, Pythonic way to build MCP servers and clients.",
+          "stars": 28937,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/PrefectHQ/fastmcp/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T16:51:37Z"
+        },
+        {
+          "repo": "modelcontextprotocol/python-sdk",
+          "url": "https://github.com/modelcontextprotocol/python-sdk",
+          "description": "The official Python SDK for Model Context Protocol servers and clients",
+          "stars": 25117,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-11-05T10:45:39Z"
+        },
+        {
+          "repo": "modelcontextprotocol/typescript-sdk",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+          "description": "The official TypeScript SDK for Model Context Protocol servers and clients",
+          "stars": 13898,
+          "license": "Apache-2.0 / MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-08T15:36:35Z"
+        }
+      ]
+    },
+    {
+      "id": "no-code",
+      "label": "Automation and no-code",
+      "blurb": "Workflow builders and self-hosted automation you can run yourself.",
+      "repos": [
+        {
+          "repo": "n8n-io/n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+          "stars": 213735,
+          "license": "Sustainable Use License",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://docs.n8n.io/n8n-community-license",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:08:57Z"
+        },
+        {
+          "repo": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "stars": 162788,
+          "license": "Dify Open Source License (modified Apache 2.0)",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/langgenius/dify/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T09:53:22Z"
+        },
+        {
+          "repo": "activepieces/activepieces",
+          "url": "https://github.com/activepieces/activepieces",
+          "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+          "stars": 26002,
+          "license": "MIT + enterprise terms",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/activepieces/activepieces/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:14:37Z"
+        },
+        {
+          "repo": "windmill-labs/windmill",
+          "url": "https://github.com/windmill-labs/windmill",
+          "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n.",
+          "stars": 19061,
+          "license": "AGPL-3.0 / Apache-2.0 + enterprise terms",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/windmill-labs/windmill/blob/main/LICENSE",
+          "language": "Rust",
+          "lastCommit": "2026-12-10T17:17:35Z"
+        }
+      ]
+    },
+    {
+      "id": "local-models",
+      "label": "Run models locally",
+      "blurb": "Run open models on your own machine or server.",
+      "repos": [
+        {
+          "repo": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "stars": 189855,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/ollama/ollama/blob/main/LICENSE",
+          "language": "Go",
+          "lastCommit": "2026-12-10T19:33:07Z"
+        },
+        {
+          "repo": "huggingface/transformers",
+          "url": "https://github.com/huggingface/transformers",
+          "description": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+          "stars": 169771,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/huggingface/transformers/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T19:10:57Z"
+        },
+        {
+          "repo": "open-webui/open-webui",
+          "url": "https://github.com/open-webui/open-webui",
+          "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+          "stars": 160747,
+          "license": "Open WebUI License",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://docs.openwebui.com/license/",
+          "language": "Svelte",
+          "lastCommit": "2026-12-07T23:23:09Z"
+        },
+        {
+          "repo": "ggml-org/llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "description": "LLM inference in C/C++",
+          "stars": 138614,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "language": "C++",
+          "lastCommit": "2026-12-10T19:41:21Z"
+        },
+        {
+          "repo": "vllm-project/vllm",
+          "url": "https://github.com/vllm-project/vllm",
+          "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+          "stars": 98613,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T19:41:22Z"
+        },
+        {
+          "repo": "mlc-ai/web-llm",
+          "url": "https://github.com/mlc-ai/web-llm",
+          "description": "High-performance In-browser LLM Inference Engine",
+          "stars": 19460,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/mlc-ai/web-llm/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-11-17T08:10:32Z"
+        }
+      ]
+    },
+    {
+      "id": "rag-data",
+      "label": "Search and memory",
+      "blurb": "Vector databases and retrieval tools for apps that answer from your own data.",
+      "repos": [
+        {
+          "repo": "infiniflow/ragflow",
+          "url": "https://github.com/infiniflow/ragflow",
+          "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+          "stars": 95416,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/infiniflow/ragflow/blob/main/LICENSE",
+          "language": "Go",
+          "lastCommit": "2026-12-10T15:22:04Z"
+        },
+        {
+          "repo": "milvus-io/milvus",
+          "url": "https://github.com/milvus-io/milvus",
+          "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
+          "stars": 46849,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/milvus-io/milvus/blob/master/LICENSE",
+          "language": "Go",
+          "lastCommit": "2026-12-10T18:14:15Z"
+        },
+        {
+          "repo": "qdrant/qdrant",
+          "url": "https://github.com/qdrant/qdrant",
+          "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+          "stars": 35974,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/qdrant/qdrant/blob/master/LICENSE",
+          "language": "Rust",
+          "lastCommit": "2026-12-07T13:43:18Z"
+        },
+        {
+          "repo": "chroma-core/chroma",
+          "url": "https://github.com/chroma-core/chroma",
+          "description": "Search infrastructure for AI",
+          "stars": 29854,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/chroma-core/chroma/blob/main/LICENSE",
+          "language": "Rust",
+          "lastCommit": "2026-11-28T02:53:25Z"
+        },
+        {
+          "repo": "pgvector/pgvector",
+          "url": "https://github.com/pgvector/pgvector",
+          "description": "Open-source vector similarity search for Postgres",
+          "stars": 23995,
+          "license": "PostgreSQL",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+          "language": "C",
+          "lastCommit": "2026-12-10T05:21:53Z"
+        },
+        {
+          "repo": "weaviate/weaviate",
+          "url": "https://github.com/weaviate/weaviate",
+          "description": "Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.",
+          "stars": 16993,
+          "license": "BSD-3-Clause + enterprise terms",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/weaviate/weaviate/blob/main/LICENSE",
+          "language": "Go",
+          "lastCommit": "2026-12-10T09:43:35Z"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Image, voice and video",
+      "blurb": "Open tools for generating and transcribing images, audio and video.",
+      "repos": [
+        {
+          "repo": "AUTOMATIC1111/stable-diffusion-webui",
+          "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+          "description": "Stable Diffusion web UI",
+          "stars": 165425,
+          "license": "AGPL-3.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/master/LICENSE.txt",
+          "language": "Python",
+          "lastCommit": "2024-07-27T12:49:39Z"
+        },
+        {
+          "repo": "Comfy-Org/ComfyUI",
+          "url": "https://github.com/Comfy-Org/ComfyUI",
+          "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+          "stars": 150785,
+          "license": "GPL-3.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T15:57:25Z"
+        },
+        {
+          "repo": "openai/whisper",
+          "url": "https://github.com/openai/whisper",
+          "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "stars": 114480,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/openai/whisper/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-08-31T17:19:19Z"
+        },
+        {
+          "repo": "ggml-org/whisper.cpp",
+          "url": "https://github.com/ggml-org/whisper.cpp",
+          "description": "Port of OpenAI's Whisper model in C/C++",
+          "stars": 56083,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
+          "language": "C++",
+          "lastCommit": "2026-12-10T14:20:04Z"
+        },
+        {
+          "repo": "hpcaitech/Open-Sora",
+          "url": "https://github.com/hpcaitech/Open-Sora",
+          "description": "Open-Sora: Democratizing Efficient Video Production for All",
+          "stars": 29985,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/hpcaitech/Open-Sora/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-04-09T01:52:40Z"
+        },
+        {
+          "repo": "Wan-Video/Wan2.1",
+          "url": "https://github.com/Wan-Video/Wan2.1",
+          "description": "Wan: Open and Advanced Large-Scale Video Generative Models",
+          "stars": 17611,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/Wan-Video/Wan2.1/blob/main/LICENSE.txt",
+          "language": "Python",
+          "lastCommit": "2026-03-05T09:38:07Z"
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "label": "Test and monitor",
+      "blurb": "Trace, test and watch what your AI app is doing in production.",
+      "repos": [
+        {
+          "repo": "langfuse/langfuse",
+          "url": "https://github.com/langfuse/langfuse",
+          "description": "Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+          "stars": 38472,
+          "license": "MIT + enterprise terms",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T17:54:44Z"
+        },
+        {
+          "repo": "promptfoo/promptfoo",
+          "url": "https://github.com/promptfoo/promptfoo",
+          "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic.",
+          "stars": 28238,
+          "license": "MIT",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/promptfoo/promptfoo/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-12-10T19:26:49Z"
+        },
+        {
+          "repo": "comet-ml/opik",
+          "url": "https://github.com/comet-ml/opik",
+          "description": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
+          "stars": 23602,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/comet-ml/opik/blob/main/LICENSE",
+          "language": "Java",
+          "lastCommit": "2026-12-10T18:28:34Z"
+        },
+        {
+          "repo": "Arize-ai/phoenix",
+          "url": "https://github.com/Arize-ai/phoenix",
+          "description": "AI Observability & Evaluation",
+          "stars": 12616,
+          "license": "Elastic License 2.0",
+          "licenseStatus": "source-available",
+          "licenseUrl": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE",
+          "language": "Python",
+          "lastCommit": "2026-12-10T18:03:45Z"
+        },
+        {
+          "repo": "Helicone/helicone",
+          "url": "https://github.com/Helicone/helicone",
+          "description": "Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23",
+          "stars": 6314,
+          "license": "Apache-2.0",
+          "licenseStatus": "open-source",
+          "licenseUrl": "https://github.com/Helicone/helicone/blob/main/LICENSE",
+          "language": "TypeScript",
+          "lastCommit": "2026-11-17T22:26:32Z"
+        }
+      ]
+    }
+  ]
+}

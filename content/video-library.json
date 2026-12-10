@@ -394,5 +394,14 @@
   "seconds": 62.9,
   "src": "/videos/library/daily-build/livebuild-2026-12-09.mp4",
   "poster": "/videos/library/daily-build/livebuild-2026-12-09.jpg"
+ },
+ {
+  "id": "livebuild-2026-12-10",
+  "category": "ai-daily",
+  "title": "Daily Vibe: Dec 10, 2026",
+  "date": "2026-12-10",
+  "seconds": 73.9,
+  "src": "/videos/library/ai-daily/livebuild-2026-12-10.mp4",
+  "poster": "/videos/library/ai-daily/livebuild-2026-12-10.jpg"
  }
 ]

@@ -220,6 +220,33 @@ const antigravity: Course = {
   lessons: loadLessons('google-antigravity'),
 };
 
+
+const claudeCode: Course = {
+  slug: 'claude-code',
+  folder: 'claude-code',
+  title: 'Claude Code Quickstart: Install to First Ship',
+  short: 'Claude Code',
+  tagline: 'Turn your terminal into a development team you direct.',
+  summary:
+    'Seven short lessons on Anthropic\'s agentic coding tool: install on any system, run your first reviewed task, real workflows for bugs and refactors, cloud and parallel sessions, CLAUDE.md memory, MCP connections and safe team rollout.',
+  level: 'Beginner \u2192 Intermediate',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-violet to-signal',
+  poster: '/images/course-claude-mastery-poster.jpg',
+  outcomes: [
+    'Install Claude Code on Mac, Windows or Linux and sign in',
+    'Run the review loop: outcome, plan, diff, tests, accept',
+    'Fix bugs with regression tests and refactor across files safely',
+    'Use cloud sessions, parallel work and scheduled tasks',
+    'Set up CLAUDE.md memory, MCP connections and custom commands',
+    'Roll Claude Code out to a team with managed settings and guardrails',
+  ],
+  whoFor:
+    'Developers and technical builders starting with agentic coding, plus teams planning a safe rollout. Pairs with the Claude Code Mastery course for deeper skills.',
+  lessons: loadLessons('claude-code'),
+};
+
 const legacyAccents = ['from-violet to-signal', 'from-growth to-growth', 'from-signal to-growth', 'from-violet to-growth'];
 
 const readingCourses: Course[] = legacy
@@ -242,7 +269,7 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, ...readingCourses];
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

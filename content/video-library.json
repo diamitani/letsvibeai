@@ -448,5 +448,14 @@
   "seconds": 64,
   "src": "/videos/library/ai-daily/daily-2026-12-15.mp4",
   "poster": "/videos/library/ai-daily/daily-2026-12-15.jpg"
+ },
+ {
+  "id": "daily-2026-12-16",
+  "category": "ai-daily",
+  "title": "AI Daily: Dec 16, 2026",
+  "date": "2026-12-16",
+  "seconds": 73.7,
+  "src": "/videos/library/ai-daily/daily-2026-12-16.mp4",
+  "poster": "/videos/library/ai-daily/daily-2026-12-16.jpg"
  }
 ]

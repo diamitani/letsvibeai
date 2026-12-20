@@ -46,7 +46,7 @@ export default function HomePage() {
             <span className="text-muted/70">We guide you to ship it.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            Never written code? You’re in the right place. Learn how modern software fits together, direct AI agents step by
+            Never written code? Start free. Learn how modern software fits together, direct AI agents step by
             step, and ship a real app you can show people — in 10 hands-on modules, on Lovable, Bolt, v0, Cursor, Claude
             Code, Windsurf, and the platforms that host it.
           </p>

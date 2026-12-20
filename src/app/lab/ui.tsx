@@ -1,5 +1,7 @@
 'use client';
 
+import { AgentBuilder } from './builder';
+
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
 import { useLabState } from '@/lib/lab';
@@ -193,7 +195,7 @@ export function LabClient() {
       <h1 className="mt-3 text-display">Learn by building, with your own agent</h1>
       <p className="mt-3 max-w-2xl text-muted">
         Plan your agent setup once, then work through guided labs. Everything you write here is saved to your own learner
-        record in this browser{user ? ' under your account' : ''}; nothing runs, deploys or leaves your device.
+        record in this browser{user ? ' under your account' : ''}. The setup exercises do not run or deploy anything.
         {!configured && ' Cloud sync arrives with the learner-record milestone.'}
       </p>
       {ready && !user && configured && (
@@ -202,6 +204,7 @@ export function LabClient() {
           <button type="button" onClick={() => openAuth('signin')} className="btn-ghost">Sign in</button>
         </div>
       )}
+      <AgentBuilder key={uid || 'signed-out'} uid={uid} signIn={() => openAuth('signin')} />
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
         <Setup uid={uid} />
         <LabOne uid={uid} />

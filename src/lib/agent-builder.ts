@@ -1,5 +1,8 @@
 export const MODEL = 'openrouter/free';
-export const SCOPES = ['study', 'planning', 'writing', 'organization'] as const;
+export const PROJECT_SCOPES = ['directory', 'portfolio', 'storefront', 'marketplace'] as const;
+export type ProjectScope = typeof PROJECT_SCOPES[number];
+// Retain the old IDs so a learner can still open their saved runs.
+export const SCOPES = [...PROJECT_SCOPES, 'study', 'planning', 'writing', 'organization'] as const;
 export type Scope = typeof SCOPES[number];
 export type AgentSpec = { scope: Scope; name: string; goal: string; audience: string; method: string; success: string };
 export type RunReceipt = { id: string; model: string; at: string; output: string };

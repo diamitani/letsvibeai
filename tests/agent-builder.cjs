@@ -30,3 +30,27 @@ test('provider throttling or no output never yields a completion receipt',async(
   let calls=0; const r=await runBuilder(body,async()=>{calls++;return resp;});assert.equal(calls,1);assert.equal(r.status,code);assert.equal(r.receipt,undefined);
  }
 });
+
+test('four concrete project guides have distinct full walkthroughs and valid runner starters',()=>{
+  const { projectChallenges } = require(path.join(dir,'project-challenges.js'));
+  assert.deepEqual(Object.keys(projectChallenges),['directory','portfolio','storefront','marketplace']);
+  for (const [scope,g] of Object.entries(projectChallenges)) {
+    assert.ok(makeSpec({scope,...g.starter})); assert.equal(g.steps.length,3);
+    assert.ok(g.steps.every(s=>s.title.length>0&&s.principle.length>0&&s.prompt.length>0));
+    assert.ok(g.finish && g.stack);
+  }
+});
+
+test('portfolio keeps evidence private by learner, accepts only HTTPS links, and preserves old runs',()=>{
+  const values = new Map();
+  global.localStorage = {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};
+  const { projectUrl, savePortfolio, readPortfolio, removePortfolio } = require(path.join(dir,'builder-portfolio.js'));
+  assert.equal(projectUrl('javascript:alert(1)'),null);
+  assert.equal(projectUrl('https://a:b@example.com/'),null);
+  assert.equal(projectUrl('https://example.com/demo'),'https://example.com/demo');
+  const e={kind:'project',id:'project',name:'Directory',scope:'directory',what:'Listing page',how:'Filtered JSON',tools:'Next',evidence:'Passed search',url:'https://example.com/demo',at:'2026-12-20'};
+  const legacy={spec,sample:'Study',assessment:'Tested',receipt:{id:'old',model:'fixture',at:'2026-12-20',output:'Fixture'}};
+  savePortfolio('a',legacy); savePortfolio('a',e);
+  assert.deepEqual(readPortfolio('a'),[e,legacy]); assert.deepEqual(readPortfolio('b'),[]);
+  assert.deepEqual(removePortfolio('a','project'),[legacy]);
+});

@@ -139,7 +139,7 @@ export function DashboardClient({ courses }: { courses: SlimCourse[] }) {
 
       <section className="card mt-8 p-6">
         <h2 className="text-lg font-bold">Build and keep a real result</h2>
-        <p className="mt-1 text-sm text-muted">Turn an idea into agent instructions, test with a free OpenRouter model using your own key, then keep the reviewed run in your browser portfolio.</p>
+        <p className="mt-1 text-sm text-muted">Choose a directory, portfolio, storefront or marketplace lab. Use its build prompts, record what you tested and keep the result in your browser portfolio.</p>
         <div className="mt-4 flex flex-wrap gap-3"><Link href="/lab#agent-builder" className="btn-primary">Start a build</Link><Link href="/portfolio" className="btn-ghost">My portfolio</Link></div>
       </section>
       <div className="mt-8">

@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { ProjectGuide } from './guide';
 import { ProjectEvidence } from './project-evidence';
 import Link from 'next/link';
-import { makeSpec, type AgentSpec, type RunReceipt, type ProjectScope, PROJECT_SCOPES } from '@/lib/agent-builder';
+import { makeSpec, type AgentSpec, type RunReceipt, type ProjectScope } from '@/lib/agent-builder';
 import { savePortfolio, type PortfolioEntry } from '@/lib/builder-portfolio';
 import { projectChallenges } from '@/lib/project-challenges';
 import { supabase } from '@/lib/supabase';
@@ -30,7 +31,6 @@ export function AgentBuilder({ uid, signIn }: { uid: string | null; signIn: () =
   const [output, setOutput] = useState<Omit<PortfolioEntry,'assessment'> | null>(null);
   const [assessment, setAssessment] = useState('');
   const [notice, setNotice] = useState('');
-  const [copied, setCopied] = useState('');
   const guide = projectChallenges[scope];
   const spec = makeSpec(draft);
 
@@ -51,25 +51,11 @@ export function AgentBuilder({ uid, signIn }: { uid: string | null; signIn: () =
     finally { setBusy(false); }
   }
 
-  return <section id="agent-builder" className="card mt-10 p-6 sm:p-8">
-    <p className="eyebrow text-violet">Build and test</p>
-    <h2 className="mt-2 text-2xl font-bold tracking-tight">Build a real project with guided prompts</h2>
-    <p className="mt-2 text-sm text-muted">Pick a project, plan the architecture, and use its prompts in your own builder. The optional OpenRouter test reviews a short sample as text. This Lab does not run project code, publish a site, or process payments.</p>
-    <div className="mt-6 grid gap-3">
-      <label className="text-sm font-semibold">Pick a project challenge<select className={styles} value={scope} onChange={e => {
-        setScope(e.target.value as ProjectScope); setCopied('');
-      }}>{PROJECT_SCOPES.map(s => <option key={s} value={s}>{projectChallenges[s].label}</option>)}</select></label>
-      <p className="rounded-xl border border-line p-4 text-sm"><strong>Suggested stack:</strong> {guide.stack}</p>
-      <ol className="grid gap-3 lg:grid-cols-3">{guide.steps.map((step,i) => <li key={step.title} className="rounded-xl border border-line p-4">
-        <h3 className="font-semibold">{i+1}. {step.title}</h3><p className="mt-1 text-sm text-muted">{step.principle}</p>
-        <details className="mt-3 text-sm"><summary className="cursor-pointer font-semibold">Build prompt</summary><p className="mt-2 select-text">{step.prompt}</p><button type="button" className="btn-ghost mt-2" onClick={async () => { try {await navigator.clipboard.writeText(step.prompt); setCopied(`Step ${i+1} prompt copied.`);} catch {setCopied('Select the prompt text to copy it.');} }}>Copy step {i+1} prompt</button></details>
-      </li>)}</ol>
-      <p className="text-sm"><strong>Portfolio proof:</strong> {guide.finish}</p><p role="status" className="text-sm text-muted">{copied}</p>
-    </div>
+  return <section id="agent-builder" data-signed-in={Boolean(uid)} className="group scroll-mt-24">
+    <ProjectGuide scope={scope} onPick={setScope} />
     {uid && <ProjectEvidence key={scope} uid={uid} scope={scope} />}
-    {!uid ? <button className="btn-primary mt-5" onClick={signIn}>Sign in to build</button> : <>
-      <form onSubmit={run} className="mt-6 grid gap-4">
-        <h3 className="font-bold">Optional: test the instructions with a text model</h3>
+    {!uid ? <button className="btn-primary mt-5" onClick={signIn}>Sign in to save your work</button> : <>
+      <details className="card mt-6 overflow-hidden p-5 sm:p-7"><summary className="cursor-pointer text-sm font-bold">Optional: test the instructions with a text model</summary><form onSubmit={run} className="mt-5 grid gap-4">
         <button type="button" className="btn-ghost w-fit" onClick={() => setDraft({ scope:draft.scope, ...guide.starter })}>Use starter instructions for this project</button>
         {fields.map(([id,label,hint,max]) => <label key={id} className="text-sm font-semibold">{label}<small className="block font-normal text-muted">{hint}</small>{id === 'goal' || id === 'method' ? <textarea className={styles} rows={2} required maxLength={max} value={draft[id]} onChange={e => setDraft({ ...draft, [id]:e.target.value })} /> : <input className={styles} required maxLength={max} value={draft[id]} onChange={e => setDraft({ ...draft, [id]:e.target.value })} />}</label>)}
         <div className="rounded-xl border border-line p-4 text-sm">Your stack: <strong>LetsVibeAI Lab + OpenRouter free-model router</strong>. The instructions give the model a job and a boundary; a sample and success rule let you test whether it followed both.</div>
@@ -87,7 +73,7 @@ export function AgentBuilder({ uid, signIn }: { uid: string | null; signIn: () =
           <button className="btn-primary" disabled={!assessment.trim()} onClick={() => { try { savePortfolio(uid, { ...output, assessment }); setNotice('Saved to your portfolio in this browser.'); } catch (err) { setNotice(err instanceof Error && err.message === 'portfolio_full' ? 'Portfolio is full. Download and remove an entry first.' : 'Could not save in this browser.'); } }}>Save reviewed run</button>
           <Link href="/portfolio" className="btn-ghost">Open my portfolio</Link>
         </div>
-      </section>}
+      </section>}</details>
     </>}
     <p className="mt-4 text-sm text-muted" role="status">{notice}</p>
   </section>;

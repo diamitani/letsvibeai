@@ -69,8 +69,7 @@ function Setup({ uid }: { uid: string | null }) {
           <div className="flex-1">
             <p className="font-semibold">Get your API key, keep it yours</p>
             <p className="mt-0.5 text-sm text-muted">
-              Your key is yours: the lab never asks for it, sees it or stores it. You paste it straight into your own
-              tools when a course calls for it. A spend limit keeps early experiments cheap. Check each step when done:
+              This setup exercise does not ask for your key. Add it only to the tool you choose, and set a spend limit before experimenting. Check each step when done:
             </p>
             <div className="mt-2 space-y-2">
               {KEY_CHECKS.map((label, i) => (
@@ -190,21 +189,9 @@ export function LabClient() {
   const { user, ready, openAuth, configured } = useAuth();
   const uid = user?.id ?? null;
   return (
-    <div className="wrap py-14 sm:py-16">
-      <p className="eyebrow text-violet">My lab</p>
-      <h1 className="mt-3 text-display">Learn by building, with your own agent</h1>
-      <p className="mt-3 max-w-2xl text-muted">
-        Plan your agent setup once, then work through guided labs. Everything you write here is saved to your own learner
-        record in this browser{user ? ' under your account' : ''}. The setup exercises do not run or deploy anything.
-        {!configured && ' Cloud sync arrives with the learner-record milestone.'}
-      </p>
-      {ready && !user && configured && (
-        <div className="mt-6 flex flex-wrap gap-3">
-          <button type="button" onClick={() => openAuth('signup')} className="btn-primary">Create your free account</button>
-          <button type="button" onClick={() => openAuth('signin')} className="btn-ghost">Sign in</button>
-        </div>
-      )}
+    <div className="wrap py-10 sm:py-14">
       <AgentBuilder key={uid || 'signed-out'} uid={uid} signIn={() => openAuth('signin')} />
+      {ready && !user && configured && <button type="button" onClick={() => openAuth('signup')} className="btn-ghost mt-3">Create your free account</button>}
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
         <Setup uid={uid} />
         <LabOne uid={uid} />

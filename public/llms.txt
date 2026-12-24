@@ -1,0 +1,13 @@
+# LetsVibeAI
+
+> Learn how modern software fits together, how to work with AI coding agents, and how to ship a real app. Start with beginner lessons and build your skills through courses and projects.
+
+## Start here
+
+- [LetsVibeAI home](https://letsvibeai.com/)
+- [Course catalogue](https://letsvibeai.com/courses)
+- [Vibe Coding: Idea to Shipped App](https://letsvibeai.com/courses/vibe-coding)
+- [Learning paths](https://letsvibeai.com/paths)
+- [Tools and learning resources](https://letsvibeai.com/resources)
+- [Workshops](https://letsvibeai.com/workshops)
+- [AI training for teams](https://letsvibeai.com/enterprise)

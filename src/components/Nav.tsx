@@ -48,10 +48,10 @@ export function Nav() {
         <div className="flex items-center gap-2">
           {ready && !user && (
             <>
-              <button type="button" onClick={() => openAuth('signin')} className="hidden rounded-full px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink sm:block xl:px-3.5">
+              <button type="button" onClick={() => openAuth('signin')} className="hidden whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink sm:block xl:px-3.5">
                 Sign in
               </button>
-              <button type="button" onClick={() => openAuth('signup')} className="btn-primary !px-3 !py-2.5 xl:!px-4">
+              <button type="button" onClick={() => openAuth('signup')} className="btn-primary whitespace-nowrap !px-3 !py-2.5 xl:!px-4">
                 Join free
               </button>
             </>

@@ -34,11 +34,10 @@ export const nav = [
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Courses', href: '/courses' },
   { label: 'News', href: '/news' },
-  { label: 'Videos', href: '/videos' },
   { label: 'Library', href: '/library' },
-  { label: 'Resources', href: '/resources' },
   { label: 'Events', href: '/events' },
-  ...(studioOn ? [] : [{ label: 'Blog', href: '/blog' }]), // always in the footer
+  // With Studio in the menu there is no room for these three. They stay in the footer.
+  ...(studioOn ? [] : [{ label: 'Videos', href: '/videos' }, { label: 'Resources', href: '/resources' }, { label: 'Blog', href: '/blog' }]),
   { label: 'Enterprise', href: '/enterprise' },
   { label: 'Pricing', href: '/pricing' },
 ];

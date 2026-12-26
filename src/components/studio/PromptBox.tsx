@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { ArrowUp, Loader2 } from 'lucide-react';
 import { MAX_PROMPT, MAX_SKILLS, skills } from '@/lib/studio';
 
@@ -18,10 +18,16 @@ export function PromptBox({ value, onChange, onSubmit, busy = false, label, plac
   rows?: number;
 }) {
   const id = useId();
+  const panel = useRef<HTMLDetailsElement>(null);
   const ready = value.trim().length > 0 && !busy;
+  const submit = () => {
+    if (!ready) return;
+    if (panel.current) panel.current.open = false;
+    onSubmit();
+  };
   return (
     <form
-      onSubmit={(e) => { e.preventDefault(); if (ready) onSubmit(); }}
+      onSubmit={(e) => { e.preventDefault(); submit(); }}
       className="rounded-2xl border border-line bg-white p-3 text-left shadow-card transition focus-within:border-signal focus-within:ring-4 focus-within:ring-signal/15"
     >
       <label htmlFor={id} className="sr-only">{label}</label>
@@ -31,13 +37,13 @@ export function PromptBox({ value, onChange, onSubmit, busy = false, label, plac
         maxLength={MAX_PROMPT}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (ready) onSubmit(); } }}
+        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }}
         placeholder={placeholder}
         className="block w-full resize-none bg-transparent px-2 py-1 text-base leading-6 text-ink outline-none placeholder:text-muted/70"
       />
       <div className="mt-2 flex items-end justify-between gap-3">
         {onPick && picked ? (
-          <details className="group min-w-0 flex-1">
+          <details ref={panel} className="group min-w-0 flex-1">
             <summary className="inline-flex min-h-10 cursor-pointer list-none items-center rounded-full border border-line px-3 text-xs font-semibold text-muted hover:text-ink">
               Skills{picked.length ? `: ${picked.length} on` : ''}
             </summary>

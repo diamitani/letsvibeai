@@ -14,6 +14,7 @@ const fail = (status: number, error: string, extra: object = {}) =>
 const LIMIT_TEXT: Record<string, string> = {
   user_limit: 'You have used all your builds for today. They reset at midnight UTC. You can still edit the code by hand, download and publish.',
   site_limit: 'Studio has reached its community limit for today. Your work is saved. Builds reset at midnight UTC.',
+  signed_out: 'Your session ended. Sign in again, then retry.',
   off: 'Studio builds are paused right now. Your work is saved.',
 };
 const MODEL_TEXT = {

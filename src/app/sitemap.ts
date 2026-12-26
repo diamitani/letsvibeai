@@ -3,10 +3,11 @@ import { catalog } from '@/lib/catalog';
 import { getPosts } from '@/lib/blog';
 import { getNewsArticles } from '@/lib/news';
 import { getLibraryItems } from '@/lib/library';
+import { events } from '@/lib/events';
 import { siteUrl } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ['/', '/paths', '/courses', '/news', '/news/sources', '/videos', '/library', '/resources', '/resources/tools', '/resources/open-source', '/blog', '/workshops', '/pricing', '/about', '/enterprise'];
+  const staticPaths = ['/', '/paths', '/courses', '/news', '/news/sources', '/videos', '/library', '/resources', '/resources/tools', '/resources/open-source', '/blog', '/workshops', '/events', '/events/code-of-conduct', '/sponsors', '/pricing', '/about', '/enterprise'];
   const entries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: path === '/news' || path === '/news/sources' ? 'daily' : path === '/blog' ? 'weekly' : 'monthly',
@@ -17,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const l of c.lessons) {
       entries.push({ url: `${siteUrl}/courses/${c.slug}/${l.slug}`, changeFrequency: 'monthly', priority: 0.6 });
     }
+  }
+  for (const e of events) {
+    entries.push({ url: `${siteUrl}/events/${e.slug}`, changeFrequency: 'weekly', priority: 0.7 });
   }
   for (const p of getPosts()) {
     entries.push({ url: `${siteUrl}/blog/${p.slug}`, changeFrequency: 'yearly', priority: 0.5 });

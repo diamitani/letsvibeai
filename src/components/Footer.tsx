@@ -45,7 +45,9 @@ export function Footer() {
             <li><Link href="/news/sources" className="hover:text-white">News sources & feeds</Link></li>
             <li><Link href="/library" className="hover:text-white">Library</Link></li>
             <li><Link href="/account" className="hover:text-white">My learning</Link></li>
+            <li><Link href="/events" className="hover:text-white">Events & Vibe-a-thons</Link></li>
             <li><Link href="/workshops" className="hover:text-white">Workshops & Mentorship</Link></li>
+            <li><Link href="/sponsors" className="hover:text-white">Sponsor an event</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
             <li><Link href="/about" className="hover:text-white">About</Link></li>
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>

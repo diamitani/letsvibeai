@@ -71,6 +71,7 @@ export function PromptBox({ value, onChange, onSubmit, busy = false, label, plac
           {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <ArrowUp className="h-4 w-4" aria-hidden />} {submitLabel}
         </button>
       </div>
+      <p className="mt-2 px-2 text-xs text-muted">Don&rsquo;t type private or personal information. The AI company may keep it and learn from it.</p>
     </form>
   );
 }

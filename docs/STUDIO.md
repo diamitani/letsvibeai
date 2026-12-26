@@ -20,8 +20,21 @@ To turn it off: untick "Building is switched on" in `/admin` (instant, stops AI 
 1. Make an account at openrouter.ai and create an API key (Keys page). Never paste it into a chat or a code file.
 2. In Vercel, add it as a sensitive variable named `OPENROUTER_API_KEY` for Production, then redeploy.
 
-While that variable is set, Studio uses OpenRouter and only the free models in `src/lib/studio-server.ts`
-(change them with `OPENROUTER_MODELS`). It asks OpenRouter to skip hosts that train on what people type.
+While that variable is set, Studio uses OpenRouter with the free models in `src/lib/studio-server.ts`
+(change them with `OPENROUTER_MODELS`, up to three, comma separated). Free hosts may keep and train on what people type.
+The idea box and the privacy page say so. If your OpenRouter account blocks such hosts, allow free endpoints that train at
+openrouter.ai/settings/privacy.
+
+What we saw on December 26, 2026, building the sample apps with real free models:
+
+| Free model | Result | Usable on the live site |
+| --- | --- | --- |
+| GLM 5.3, Gemma 4 31B | Refused every time: "temporarily rate-limited" | Yes, when they answer |
+| Flint | No output in 280 seconds | No |
+| NVIDIA Nemotron | Built working apps | **No.** [NVIDIA's terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) allow trial use only |
+
+So free models alone are not dependable yet. To keep Studio answering, set `OPENROUTER_MODELS` to the free ones
+followed by a low-cost paid model, which charges your OpenRouter credit only when the free ones are busy.
 
 Limits of the free tier, checked December 26, 2026
 ([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)):

@@ -1,0 +1,230 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ArrowLeft, Code2, Download, Eye, Globe, Monitor, RotateCcw, Smartphone } from 'lucide-react';
+import { useAuth } from '@/lib/auth';
+import { track } from '@/lib/analytics';
+import { studioOn } from '@/lib/site';
+import { MAX_HTML, fileName } from '@/lib/studio';
+import { build, loadProject, rpc, type Access, type Project, type Version } from '@/lib/studio-client';
+import { AppFrame } from '@/components/studio/AppFrame';
+import { BuildProgress } from '@/components/studio/BuildProgress';
+import { PromptBox } from '@/components/studio/PromptBox';
+
+function PublishDialog({ project, onClose, onChange }: { project: Project; onClose: () => void; onChange: () => Promise<void> }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [title, setTitle] = useState(project.title);
+  const [description, setDescription] = useState(project.description);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  useEffect(() => { ref.current?.showModal(); }, []);
+  const live = Boolean(project.published_at && project.slug && !project.removed_at);
+  const link = project.slug ? `${typeof window === 'undefined' ? '' : window.location.origin}/p/${project.slug}` : '';
+
+  const act = async (work: () => Promise<string>) => {
+    setBusy(true); setNote('');
+    try { const done = await work(); await onChange(); setNote(done); } catch (e) { setNote((e as Error).message); }
+    setBusy(false);
+  };
+  const publish = () => act(async () => {
+    await rpc('lv_studio_rename', { p_project: project.id, p_title: title, p_description: description });
+    await rpc('lv_studio_publish', { p_project: project.id, p_live: true });
+    track('studio_publish');
+    return 'Your app is live.';
+  });
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="publish-title" className="w-[min(32rem,calc(100vw-2rem))] rounded-2xl border border-line p-6 text-ink shadow-lift backdrop:bg-navy/50">
+      <h2 id="publish-title" className="text-xl font-bold tracking-tight">{live ? 'Your app is published' : 'Publish your app'}</h2>
+      <p className="mt-1 text-sm text-muted">Anyone with the link can use it and copy it to make their own. Check that it holds no private details.</p>
+      {live && (
+        <div className="mt-4 flex gap-2">
+          <a href={link} target="_blank" rel="noreferrer" className="input min-w-0 truncate !py-2.5 text-[#1D4ED8]">{link}</a>
+          <button type="button" className="btn-ghost shrink-0 !py-2.5" onClick={() => void navigator.clipboard.writeText(link).then(() => setNote('Link copied.'), () => setNote('Copy the link by hand.'))}>Copy</button>
+        </div>
+      )}
+      <form onSubmit={(e) => { e.preventDefault(); void publish(); }}>
+        <label className="mt-4 block text-sm font-semibold">Name<input className="input mt-1" required maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+        <label className="mt-3 block text-sm font-semibold">What it does, in a sentence<textarea className="input mt-1" rows={2} maxLength={280} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
+        {live && project.published_version !== project.version && <p className="mt-3 text-sm text-amber-900">The live copy is version {project.published_version}. Your latest is version {project.version}.</p>}
+        <p role="status" className="mt-3 min-h-5 text-sm text-muted">{note}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button className="btn-primary" disabled={busy || !title.trim()}>{live ? 'Update live app' : 'Publish'}</button>
+          {live && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void act(async () => { await rpc('lv_studio_publish', { p_project: project.id, p_live: false }); return 'Your app is offline.'; })}>Take offline</button>}
+          <button type="button" className="btn-ghost" onClick={() => ref.current?.close()}>Close</button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
+
+function CodeEditor({ html, onSave }: { html: string; onSave: (html: string) => Promise<void> }) {
+  const [draft, setDraft] = useState(html);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => setDraft(html), [html]);
+  return (
+    <div className="flex h-full flex-col bg-navy">
+      <label htmlFor="code-editor" className="sr-only">App code</label>
+      <textarea id="code-editor" spellCheck={false} value={draft} maxLength={MAX_HTML} onChange={(e) => setDraft(e.target.value)} className="min-h-0 flex-1 resize-none bg-transparent p-4 font-mono text-[13px] leading-6 text-white/90 outline-none" />
+      <div className="flex flex-wrap items-center gap-3 border-t border-white/15 p-3">
+        <button className="btn-primary !py-2.5 disabled:opacity-40" disabled={saving || draft === html || !draft.trim()} onClick={async () => { setSaving(true); await onSave(draft); setSaving(false); }}>Save changes</button>
+        <p className="text-xs text-white/70">Try changing a word or a color. Saving makes a new version and does not use a build.</p>
+      </div>
+    </div>
+  );
+}
+
+function Workspace({ id }: { id: string }) {
+  const [project, setProject] = useState<Project | null>(null);
+  const [versions, setVersions] = useState<Version[]>([]);
+  const [showing, setShowing] = useState(0);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [message, setMessage] = useState('');
+  const [picked, setPicked] = useState<string[]>([]);
+  const [ask, setAsk] = useState(false);
+  const [answers, setAnswers] = useState<{ q: string; a: string }[]>([]);
+  const [busy, setBusy] = useState<'build' | 'ask' | null>(null);
+  const [progress, setProgress] = useState({ chars: 0, tail: '' });
+  const [problem, setProblem] = useState('');
+  const [appError, setAppError] = useState('');
+  const [tab, setTab] = useState<'preview' | 'code'>('preview');
+  const [phone, setPhone] = useState(false);
+  const [pane, setPane] = useState<'chat' | 'app'>('app');
+  const [publishing, setPublishing] = useState(false);
+  const [failed, setFailed] = useState('');
+  const chatEnd = useRef<HTMLDivElement>(null);
+
+  const load = useCallback(async () => {
+    const { project: p, versions: v } = await loadProject(id);
+    setProject(p); setVersions(v); setShowing(v[v.length - 1].n);
+  }, [id]);
+  useEffect(() => {
+    load().catch((e: Error) => setFailed(e.message));
+    rpc<Access>('lv_studio_my_access').then((a) => setRemaining(a.remaining), () => {});
+  }, [load]);
+  useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }); }, [versions.length, answers.length, busy]);
+
+  const latest = versions[versions.length - 1];
+  const current = versions.find((v) => v.n === showing) || latest;
+  const old = Boolean(current && latest && current.n !== latest.n);
+
+  const send = async (text: string, extra: { error?: string } = {}) => {
+    const asking = ask && !extra.error;
+    setBusy(asking ? 'ask' : 'build'); setProblem(''); setProgress({ chars: 0, tail: '' });
+    if (!asking) { setTab('preview'); setPane('app'); }
+    track('studio_build', { kind: asking ? 'ask' : extra.error ? 'fix' : 'change' });
+    const r = await build({ projectId: id, message: text, skills: picked, mode: asking ? 'ask' : 'build', ...extra }, setProgress);
+    setBusy(null);
+    if (typeof r.remaining === 'number') setRemaining(r.remaining);
+    if (r.type === 'error') { setProblem(r.message); setPane('chat'); return; }
+    if (r.type === 'answer') { setAnswers((a) => [...a, { q: text, a: r.text }]); setMessage(''); return; }
+    setAppError(''); setMessage(''); setPicked([]);
+    setVersions((v) => [...v, r.version].slice(-30)); setShowing(r.version.n);
+    setProject((p) => p && { ...p, version: r.version.n });
+  };
+  const save = async (html: string, prompt: string) => {
+    try {
+      await rpc('lv_studio_save', { p_project: id, p_title: '', p_prompt: prompt, p_summary: '', p_html: html });
+      setAppError(''); setProblem('');
+      await load();
+    } catch (e) { setProblem((e as Error).message); setPane('chat'); }
+  };
+  const download = () => {
+    if (!current || !project) return;
+    const url = URL.createObjectURL(new Blob([current.html], { type: 'text/html' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = fileName(project.title); a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const onAppError = useCallback((m: string) => setAppError((was) => was || m), []);
+
+  if (failed) return <main className="wrap py-20 text-center"><h1 className="text-2xl font-bold">{failed}</h1><Link href="/studio" className="btn-primary mt-6">Back to Studio</Link></main>;
+  if (!project || !current) return <main className="wrap py-20 text-center text-muted">Opening your project…</main>;
+
+  const toggle = (on: boolean) => `inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${on ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'}`;
+  const icon = 'grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-mist hover:text-ink';
+  return (
+    <main className="flex h-[calc(100dvh-4rem)] flex-col bg-white">
+      <div className="flex items-center gap-1 border-b border-line px-2 py-2 sm:px-4">
+        <Link href="/studio" aria-label="All apps" className={icon}><ArrowLeft className="h-4 w-4" aria-hidden /></Link>
+        <h1 className="min-w-0 flex-1 truncate px-1 font-bold tracking-tight">{project.title}</h1>
+        <div role="group" aria-label="View" className="flex">
+          <button type="button" aria-pressed={pane === 'chat'} onClick={() => setPane('chat')} className={`${toggle(pane === 'chat')} lg:!hidden`}>Chat</button>
+          <button type="button" aria-pressed={pane === 'app' && tab === 'preview'} onClick={() => { setTab('preview'); setPane('app'); }} className={toggle(tab === 'preview' && pane === 'app')}><Eye className="hidden h-4 w-4 sm:block" aria-hidden /> App</button>
+          <button type="button" aria-pressed={pane === 'app' && tab === 'code'} onClick={() => { setTab('code'); setPane('app'); }} className={toggle(tab === 'code' && pane === 'app')}><Code2 className="hidden h-4 w-4 sm:block" aria-hidden /> Code</button>
+        </div>
+        <button type="button" aria-label={phone ? 'Show desktop size' : 'Show phone size'} onClick={() => setPhone(!phone)} className={`${icon} !hidden lg:!grid`}>{phone ? <Monitor className="h-4 w-4" aria-hidden /> : <Smartphone className="h-4 w-4" aria-hidden />}</button>
+        <button type="button" aria-label="Download the app" onClick={download} className={`${icon} !hidden sm:!grid`}><Download className="h-4 w-4" aria-hidden /></button>
+        <button type="button" onClick={() => setPublishing(true)} className="btn-primary !px-4 !py-2.5"><Globe className="hidden h-4 w-4 sm:block" aria-hidden /> {project.published_at && !project.removed_at ? 'Published' : 'Publish'}</button>
+      </div>
+
+      <div className="flex min-h-0 flex-1">
+        <section aria-label="Chat" className={`${pane === 'chat' ? 'flex' : 'hidden'} w-full flex-col border-line bg-mist lg:flex lg:w-[24rem] lg:shrink-0 lg:border-r`}>
+          <ol className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+            {versions.map((v) => (
+              <li key={v.n}>
+                <p className="ml-6 whitespace-pre-wrap break-words rounded-2xl bg-white p-3 text-sm shadow-card">{v.prompt}</p>
+                <div className="mt-2 text-sm leading-6">
+                  {v.summary && <p>{v.summary}</p>}
+                  <button type="button" aria-pressed={v.n === current.n} onClick={() => { setShowing(v.n); setAppError(''); setTab('preview'); setPane('app'); }} className={`mt-1 inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold ${v.n === current.n ? 'border-signal bg-signal/10 text-[#1D4ED8]' : 'border-line text-muted hover:text-ink'}`}>Version {v.n}</button>
+                </div>
+              </li>
+            ))}
+            {answers.map((x, i) => (
+              <li key={`a${i}`}>
+                <p className="ml-6 whitespace-pre-wrap break-words rounded-2xl bg-white p-3 text-sm shadow-card">{x.q}</p>
+                <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6">{x.a}</p>
+              </li>
+            ))}
+            {busy === 'ask' && <li role="status" className="text-sm text-muted">Reading your app…</li>}
+            <li aria-hidden><div ref={chatEnd} /></li>
+          </ol>
+          <div className="border-t border-line p-3">
+            {problem && <p role="alert" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">{problem}</p>}
+            <div role="group" aria-label="Mode" className="mb-2 flex items-center gap-1">
+              <button type="button" aria-pressed={!ask} onClick={() => setAsk(false)} className={toggle(!ask)}>Build</button>
+              <button type="button" aria-pressed={ask} onClick={() => setAsk(true)} className={toggle(ask)}>Ask</button>
+              {remaining !== null && <span className="ml-auto text-xs text-muted">{remaining} left today</span>}
+            </div>
+            <PromptBox value={message} onChange={setMessage} onSubmit={() => void send(message.trim())} busy={Boolean(busy)} label={ask ? 'Ask about your app' : 'Describe a change'} placeholder={ask ? 'How does the total get worked out?' : 'Make the headline bigger and add a search box'} submitLabel={ask ? 'Ask' : 'Build'} picked={ask ? undefined : picked} onPick={ask ? undefined : setPicked} />
+          </div>
+        </section>
+
+        <section aria-label="Your app" className={`${pane === 'app' ? 'flex' : 'hidden'} min-w-0 flex-1 flex-col lg:flex`}>
+          {old && !busy && (
+            <div className="flex flex-wrap items-center gap-3 border-b border-line bg-mist px-4 py-2 text-sm">
+              <span>You are looking at version {current.n}.</span>
+              <button type="button" className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[#1D4ED8]" onClick={() => void save(current.html, `Went back to version ${current.n}`)}><RotateCcw className="h-4 w-4" aria-hidden /> Use this version</button>
+              <button type="button" className="min-h-9 font-semibold text-muted hover:text-ink" onClick={() => setShowing(latest.n)}>Back to latest</button>
+            </div>
+          )}
+          {appError && !busy && !old && (
+            <div role="alert" className="flex flex-wrap items-center gap-3 border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950">
+              <span className="min-w-0 break-words">Your app hit an error: {appError}</span>
+              <button type="button" className="min-h-9 font-semibold underline" onClick={() => void send('Fix the error the app reported, and check nothing else broke.', { error: appError })}>Fix it (uses 1 build)</button>
+              <button type="button" className="min-h-9 font-semibold" onClick={() => setAppError('')}>Dismiss</button>
+            </div>
+          )}
+          <div className="min-h-0 flex-1 overflow-auto bg-mist">
+            {busy === 'build' ? <BuildProgress {...progress} /> : tab === 'code' ? (
+              <CodeEditor key={current.n} html={current.html} onSave={(h) => save(h, 'Edited the code by hand')} />
+            ) : (
+              <div className={`mx-auto h-full ${phone ? 'w-[390px] border-x border-line shadow-lift' : 'w-full'}`}>
+                <AppFrame key={current.n} html={current.html} storageKey={id} title={`${project.title}, version ${current.n}`} onError={onAppError} className="h-full w-full bg-white" />
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+      {publishing && <PublishDialog project={project} onClose={() => setPublishing(false)} onChange={async () => { const { project: p } = await loadProject(id); setProject(p); }} />}
+    </main>
+  );
+}
+
+export function StudioProject({ id }: { id: string }) {
+  const { user, ready, openAuth } = useAuth();
+  if (!studioOn) return <main className="wrap py-20 text-center"><h1 className="text-2xl font-bold">Studio opens soon</h1></main>;
+  if (!ready) return <main className="wrap py-20 text-center text-muted">Checking your account…</main>;
+  if (!user) return <main className="wrap py-20 text-center"><h1 className="text-2xl font-bold">Sign in to open this project</h1><button type="button" className="btn-primary mt-6" onClick={() => openAuth('signin')}>Sign in</button></main>;
+  return <Workspace key={`${user.id}:${id}`} id={id} />;
+}

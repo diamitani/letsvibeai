@@ -1,0 +1,125 @@
+'use client';
+
+// Browser-side helpers for Studio: database calls as the signed-in learner,
+// and the streaming build request.
+import { supabase } from './supabase';
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  version: number;
+  slug: string | null;
+  published_version: number | null;
+  published_at: string | null;
+  removed_at: string | null;
+  updated_at: string;
+}
+export interface Version {
+  n: number;
+  prompt: string;
+  summary: string;
+  html: string;
+}
+export interface Access {
+  remaining: number;
+  free_daily: number;
+  paid: { label: string; daily_builds: number; expires_at: string } | null;
+  admin: boolean;
+}
+export interface Builder {
+  handle: string;
+  display_name: string;
+  headline: string;
+  bio: string;
+  link: string;
+  is_public: boolean;
+}
+
+const COLUMNS = 'id,title,description,version,slug,published_version,published_at,removed_at,updated_at';
+
+/** Every call throws one plain message the page can show. */
+function need() {
+  if (!supabase) throw new Error('Accounts are not connected on this site yet.');
+  return supabase;
+}
+export async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
+  const { data, error } = await need().rpc(name, args);
+  if (error) {
+    const known: Record<string, string> = {
+      removed: 'This app was taken down by an organizer. Write to hello@letsvibeai.com if you think that is a mistake.',
+      too_many_projects: 'You have 50 projects, which is the limit. Delete one to start another.',
+      not_found: 'That project could not be found.',
+      not_allowed: 'This page is for LetsVibeAI organizers.',
+    };
+    throw new Error(known[error.message] || 'That did not save. Check your connection and try again.');
+  }
+  return data as T;
+}
+export async function listProjects(): Promise<Project[]> {
+  const { data, error } = await need().from('lv_studio_projects').select(COLUMNS).order('updated_at', { ascending: false });
+  if (error) throw new Error('Could not load your projects. Refresh to try again.');
+  return data as Project[];
+}
+export async function loadProject(id: string): Promise<{ project: Project; versions: Version[] }> {
+  const db = need();
+  const [p, v] = await Promise.all([
+    db.from('lv_studio_projects').select(COLUMNS).eq('id', id).maybeSingle(),
+    db.from('lv_studio_versions').select('n,prompt,summary,html').eq('project_id', id).order('n'),
+  ]);
+  if (p.error || v.error) throw new Error('Could not open that project. Refresh to try again.');
+  if (!p.data || !v.data.length) throw new Error('That project could not be found. It may belong to another account.');
+  return { project: p.data as Project, versions: v.data as Version[] };
+}
+export async function deleteProject(id: string) {
+  const { error } = await need().from('lv_studio_projects').delete().eq('id', id);
+  if (error) throw new Error('Could not delete that project. Try again.');
+}
+export async function myBuilder(): Promise<Builder | null> {
+  const { data, error } = await need().from('lv_builders').select('handle,display_name,headline,bio,link,is_public').maybeSingle();
+  if (error) throw new Error('Could not load your public page. Refresh to try again.');
+  return data as Builder | null;
+}
+
+export type BuildEvent =
+  | { type: 'progress'; chars: number; tail: string }
+  | { type: 'done'; project: { id: string; title: string; version: number }; version: Version; remaining: number }
+  | { type: 'answer'; text: string; remaining: number }
+  | { type: 'error'; message: string; remaining?: number };
+
+export async function build(
+  body: { projectId?: string; message: string; error?: string; skills?: string[]; mode?: 'build' | 'ask' },
+  onProgress: (e: { chars: number; tail: string }) => void,
+): Promise<Exclude<BuildEvent, { type: 'progress' }>> {
+  const lost = { type: 'error' as const, message: 'The connection dropped. Your app may still have finished, so refresh the page before you build again.' };
+  try {
+    const session = (await need().auth.getSession()).data.session;
+    if (!session) return { type: 'error', message: 'Your session ended. Sign in again.' };
+    const res = await fetch('/api/studio/build', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok || !res.body) {
+      const data = await res.json().catch(() => ({}));
+      return { type: 'error', message: data.error || 'The builder could not start. Try again.', remaining: data.remaining };
+    }
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      buffer += value || '';
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+      for (const line of lines) {
+        if (!line) continue;
+        const event = JSON.parse(line) as BuildEvent;
+        if (event.type === 'progress') onProgress(event);
+        else return event;
+      }
+      if (done) return lost;
+    }
+  } catch {
+    return lost;
+  }
+}

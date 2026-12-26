@@ -4,10 +4,11 @@ import { getPosts } from '@/lib/blog';
 import { getNewsArticles } from '@/lib/news';
 import { getLibraryItems } from '@/lib/library';
 import { events } from '@/lib/events';
+import { studioOn } from '@/lib/site';
 import { siteUrl } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ['/', '/paths', '/courses', '/news', '/news/sources', '/videos', '/library', '/resources', '/resources/tools', '/resources/open-source', '/blog', '/workshops', '/events', '/events/code-of-conduct', '/sponsors', '/pricing', '/about', '/enterprise'];
+  const staticPaths = ['/', '/paths', '/courses', '/news', '/news/sources', '/videos', '/library', '/resources', '/resources/tools', '/resources/open-source', '/blog', '/workshops', '/events', '/events/code-of-conduct', '/sponsors', '/pricing', '/about', '/enterprise', ...(studioOn ? ['/studio'] : [])];
   const entries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: path === '/news' || path === '/news/sources' ? 'daily' : path === '/blog' ? 'weekly' : 'monthly',

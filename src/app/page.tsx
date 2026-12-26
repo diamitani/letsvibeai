@@ -6,7 +6,9 @@ import { NewsStrip } from '@/components/NewsStrip';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { catalog, posterSrc, readingCatalog, totalVideoLessons, videoCourses, videoMinutesTotal } from '@/lib/catalog';
-import { faqs, offers, processSteps, site } from '@/lib/site';
+import { faqs, offers, processSteps, site, studioOn } from '@/lib/site';
+import { HomePrompt } from '@/components/studio/HomeStudio';
+import { StudioShot, StudioTour } from '@/components/studio/StudioTour';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -41,16 +43,17 @@ export default function HomePage() {
             <img src="/brand/mark.svg" alt="" className="h-4 w-4" /> From idea to shipped product
           </p>
           <h1 className="mx-auto mt-6 max-w-4xl text-hero text-ink">
-            You bring the idea.
+            {studioOn ? 'Describe an app.' : 'You bring the idea.'}
             <br />
-            <span className="text-muted/70">We guide you to ship it.</span>
+            <span className="text-muted/70">{studioOn ? 'Build it, and learn how it works.' : 'We guide you to ship it.'}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            Never written code? Start free. Learn how modern software fits together, direct AI agents step by
-            step, and ship a real app you can show people — in 10 hands-on modules, on Lovable, Bolt, v0, Cursor, Claude
-            Code, Windsurf, and the platforms that host it.
+            {studioOn
+              ? 'Type what you want in plain English and get a working app in your browser. Free courses teach you what is going on inside, so you can take it further.'
+              : 'Never written code? Start free. Learn how modern software fits together, direct AI agents step by step, and ship a real app you can show people — in 10 hands-on modules, on Lovable, Bolt, v0, Cursor, Claude Code, Windsurf, and the platforms that host it.'}
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          {studioOn && <HomePrompt />}
+          <div className={`mt-8 flex-col items-center justify-center gap-3 sm:flex-row ${studioOn ? 'hidden' : 'flex'}`}>
             <Link href="/courses/vibe-coding" className="btn-primary !px-7 !py-3.5 text-base">
               Start free <ArrowRight className="h-4 w-4" />
             </Link>
@@ -66,6 +69,7 @@ export default function HomePage() {
             ))}
           </ul>
 
+          {studioOn ? <StudioShot /> : (
           <div className="relative mx-auto mt-12 max-w-3xl">
             <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-r from-signal/15 via-violet/15 to-growth/15 blur-2xl" aria-hidden />
             <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-2 shadow-lift">
@@ -79,8 +83,11 @@ export default function HomePage() {
               <PlayCircle className="h-4 w-4 text-growth" /> Watch the Vibe Coding trailer · 100% free curriculum
             </p>
           </div>
+          )}
         </div>
       </section>
+
+      {studioOn && <StudioTour />}
 
       {/* Stats */}
       <section className="border-b border-line bg-white">

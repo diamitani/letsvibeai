@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/auth';
 import { useProgress } from '@/lib/progress';
 import { useLabState } from '@/lib/lab';
 import { flagshipMissions } from '@/lib/missions';
+import { studioOn } from '@/lib/site';
 import type { SlimCourse } from '@/lib/catalog';
 import { hoursLabel } from '@/lib/catalog-client';
 
@@ -123,6 +124,15 @@ export function DashboardClient({ courses }: { courses: SlimCourse[] }) {
       )}
 
       <ContinueCard flagship={flagship} courses={courses} />
+      {studioOn && (
+        <section className="card mt-6 flex flex-wrap items-center justify-between gap-4 p-6">
+          <div className="max-w-2xl">
+            <h2 className="text-lg font-bold tracking-tight">Build something in Studio</h2>
+            <p className="mt-1 text-sm text-muted">Describe an app, watch it get built, then publish it to your public page.</p>
+          </div>
+          <div className="flex flex-wrap gap-3"><Link href="/studio" className="btn-primary">Open Studio</Link><Link href="/portfolio" className="btn-ghost">My public page</Link></div>
+        </section>
+      )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section>

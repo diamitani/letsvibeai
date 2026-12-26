@@ -20,6 +20,10 @@ const sections = [
     body: 'If you register for an event or submit a project, we store the details you give us: name, email, your experience level, what you want to build, any accessibility or dietary needs, your photo consent, and the project links and write-up you submit. We use them to run the event, to contact you about it and to feature projects you allow us to feature. Sponsors can contact you only if you opt in on the form. Registrations are visible only to LetsVibeAI organizers. Email us to see or delete your registration.',
   },
   {
+    title: 'Studio apps and public pages',
+    body: 'When you build in Studio we store your requests, each version of your app and how many builds you used. To build an app, your request and the app\u2019s code are sent to an AI model provider through Vercel AI Gateway, so do not include passwords or private information. Your projects are visible only to you until you publish. A published app and a public page can be seen by anyone with the link, and a published app can be copied by other members. What people type into a published app is saved only in their own browser, not sent to you or to us. You can take an app offline, hide your page or delete a project at any time.',
+  },
+  {
     title: 'What we never do',
     body: 'We never sell your data, share it with advertisers, or use it for anything beyond running and improving LetsVibeAI.',
   },

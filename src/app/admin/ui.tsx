@@ -1,0 +1,108 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useAuth } from '@/lib/auth';
+import { rpc } from '@/lib/studio-client';
+
+interface Overview {
+  limits: { enabled: boolean; per_user_daily: number; global_daily: number };
+  learners: number; active_7d: number; projects: number; published: number; portfolios: number; paid: number;
+  days: { day: string; builds: number }[];
+  apps: { slug: string; title: string; published_at: string | null; removed: boolean }[];
+  codes: { code: string; label: string; daily_builds: number; days: number; uses: number; used: number; started: number; shipped: number }[];
+}
+
+// The database checks who is an organizer on every call. This page only shows what it returns.
+export function AdminClient() {
+  const { user, ready, openAuth } = useAuth();
+  const [data, setData] = useState<Overview | null>(null);
+  const [limits, setLimits] = useState({ enabled: true, per_user_daily: 0, global_daily: 0 });
+  const [code, setCode] = useState({ label: '', daily: 50, days: 30, uses: 10 });
+  const [note, setNote] = useState('');
+  const load = useCallback(async () => {
+    const d = await rpc<Overview>('lv_admin_overview');
+    setData(d); setLimits(d.limits);
+  }, []);
+  useEffect(() => { if (user) load().catch((e: Error) => setNote(e.message)); }, [user, load]);
+  const act = async (work: () => Promise<string>) => {
+    try { const done = await work(); await load(); setNote(done); } catch (e) { setNote((e as Error).message); }
+  };
+
+  if (ready && !user) return <main className="wrap py-20 text-center"><h1 className="text-2xl font-bold">Sign in to continue</h1><button className="btn-primary mt-6" onClick={() => openAuth('signin')}>Sign in</button></main>;
+  if (!data) return <main className="wrap py-20 text-center text-muted">{note || 'Loading…'}</main>;
+  const today = data.days[data.days.length - 1].builds;
+  const top = Math.max(1, ...data.days.map((d) => d.builds));
+  const number = (label: string, value: number, set: (n: number) => void, min: number, max: number) => (
+    <label className="block text-sm font-semibold">{label}<input className="input mt-1" type="number" required min={min} max={max} value={Number.isNaN(value) ? '' : value} onChange={(e) => set(e.target.valueAsNumber)} /></label>
+  );
+  const th = 'px-3 py-2 text-left font-semibold';
+  const td = 'px-3 py-2 align-top';
+  return (
+    <main className="wrap space-y-8 py-10 sm:py-14">
+      <div>
+        <h1 className="text-display">Owner dashboard</h1>
+        <p role="status" className="mt-2 min-h-6 text-sm font-semibold text-[#1D4ED8]">{note}</p>
+      </div>
+
+      <dl className="card grid grid-cols-2 gap-y-6 p-6 sm:grid-cols-3 lg:grid-cols-6">
+        {([['Builders', data.learners], ['Active, 7 days', data.active_7d], ['Apps made', data.projects], ['Apps live', data.published], ['Public pages', data.portfolios], ['Paid access', data.paid]] as const).map(([l, n]) => (
+          <div key={l}><dt className="text-sm text-muted">{l}</dt><dd className="text-3xl font-bold tracking-tight tabular-nums">{n.toLocaleString('en-US')}</dd></div>
+        ))}
+      </dl>
+
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <section className="card p-6">
+          <h2 className="text-lg font-bold tracking-tight">Builds, last 14 days</h2>
+          <p className="text-sm text-muted">{today} today, of {data.limits.global_daily} allowed for free members.</p>
+          <ol className="mt-5 flex h-36 items-end gap-1.5">
+            {data.days.map((d) => (
+              <li key={d.day} className="flex h-full flex-1 flex-col justify-end text-center" title={`${d.day}: ${d.builds}`}>
+                <span className="text-[11px] tabular-nums text-muted">{d.builds || ''}</span>
+                <span aria-hidden className="rounded-t bg-signal" style={{ height: `${(d.builds / top) * 75}%`, minHeight: 2 }} />
+                <span className="mt-1 text-[11px] tabular-nums text-muted"><span className="sr-only">{d.day}, {d.builds} builds</span><span aria-hidden>{Number(d.day.slice(8))}</span></span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <form className="card space-y-4 p-6" onSubmit={(e) => { e.preventDefault(); void act(async () => { await rpc('lv_admin_set_limits', { p_enabled: limits.enabled, p_per_user: limits.per_user_daily, p_global: limits.global_daily }); return 'Limits saved.'; }); }}>
+          <h2 className="text-lg font-bold tracking-tight">Spending limits</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {number('Free builds per person, per day', limits.per_user_daily, (n) => setLimits({ ...limits, per_user_daily: n }), 0, 500)}
+            {number('Free builds for the whole site, per day', limits.global_daily, (n) => setLimits({ ...limits, global_daily: n }), 0, 100000)}
+          </div>
+          <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" className="h-5 w-5" checked={limits.enabled} onChange={(e) => setLimits({ ...limits, enabled: e.target.checked })} /> Building is switched on (turn off to stop all AI spending)</label>
+          <button className="btn-primary">Save limits</button>
+        </form>
+      </div>
+
+      <section className="card p-6">
+        <h2 className="text-lg font-bold tracking-tight">Access codes</h2>
+        <p className="mt-1 text-sm text-muted">Make one code per customer, cohort or event. Send it after they pay. Progress is counted for everyone who used it.</p>
+        <form className="mt-4 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" onSubmit={(e) => { e.preventDefault(); void act(async () => { const c = await rpc<string>('lv_admin_create_code', { p_label: code.label, p_daily: code.daily, p_days: code.days, p_uses: code.uses }); setCode({ ...code, label: '' }); return `New code: ${c}`; }); }}>
+          <label className="block text-sm font-semibold">Customer or group<input className="input mt-1" required maxLength={80} value={code.label} onChange={(e) => setCode({ ...code, label: e.target.value })} /></label>
+          {number('Builds a day', code.daily, (n) => setCode({ ...code, daily: n }), 1, 500)}
+          {number('Days', code.days, (n) => setCode({ ...code, days: n }), 1, 366)}
+          {number('Seats', code.uses, (n) => setCode({ ...code, uses: n }), 1, 5000)}
+          <button className="btn-primary">Make code</button>
+        </form>
+        {data.codes.length > 0 && (
+          <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[40rem] text-sm"><thead className="border-b border-line"><tr><th className={th}>Group</th><th className={th}>Code</th><th className={th}>Access</th><th className={th}>Seats used</th><th className={th}>Started an app</th><th className={th}>Published</th></tr></thead>
+            <tbody className="divide-y divide-line">{data.codes.map((c) => <tr key={c.code}><td className={`${td} font-semibold`}>{c.label}</td><td className={`${td} font-mono`}>{c.code}</td><td className={td}>{c.daily_builds} a day, {c.days} days</td><td className={td}>{c.used} of {c.uses}</td><td className={td}>{c.started}</td><td className={td}>{c.shipped}</td></tr>)}</tbody></table></div>
+        )}
+      </section>
+
+      <section className="card p-6">
+        <h2 className="text-lg font-bold tracking-tight">Published apps</h2>
+        {!data.apps.length ? <p className="mt-2 text-sm text-muted">Nothing published yet.</p> : (
+          <ul className="mt-3 divide-y divide-line">{data.apps.map((a) => (
+            <li key={a.slug} className="flex items-center gap-3 py-2">
+              <span className="min-w-0 flex-1 truncate">{a.removed ? <span className="text-muted">{a.title} (taken down)</span> : <Link href={`/p/${a.slug}`} className="font-semibold hover:text-[#1D4ED8]">{a.title}</Link>}</span>
+              <button type="button" className="btn-ghost !px-4 !py-2" onClick={() => { if (a.removed || window.confirm(`Take down "${a.title}"? The public link stops working right away.`)) void act(async () => { await rpc('lv_admin_takedown', { p_slug: a.slug, p_removed: !a.removed }); return a.removed ? 'App restored.' : 'App taken down.'; }); }}>{a.removed ? 'Restore' : 'Take down'}</button>
+            </li>))}</ul>
+        )}
+      </section>
+    </main>
+  );
+}

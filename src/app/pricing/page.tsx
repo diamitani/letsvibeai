@@ -40,9 +40,6 @@ export default function PricingPage() {
           </div>
         ))}
       </div>
-      <p className="mt-10 max-w-2xl text-sm text-muted">
-        These plan names, prices, and features are taken from the existing site content file (<code className="font-mono text-xs">src/content/site.ts</code> in the source repo). The current live site does not show a public pricing page; treat the paid figures as source-of-record copy pending a final publish decision.
-      </p>
     </div>
   );
 }

@@ -23,7 +23,13 @@ export const site = {
   ],
 };
 
+// Studio (the in-browser app builder) stays hidden until this is set to 1 in Vercel.
+export const studioOn = process.env.NEXT_PUBLIC_STUDIO === '1';
+// Where the home page leaves an idea for Studio to pick up.
+export const IDEA_KEY = 'lv_studio_idea';
+
 export const nav = [
+  ...(studioOn ? [{ label: 'Studio', href: '/studio' }] : []),
   { label: 'Path', href: '/paths' },
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Courses', href: '/courses' },
@@ -32,7 +38,7 @@ export const nav = [
   { label: 'Library', href: '/library' },
   { label: 'Resources', href: '/resources' },
   { label: 'Events', href: '/events' },
-  { label: 'Blog', href: '/blog' },
+  ...(studioOn ? [] : [{ label: 'Blog', href: '/blog' }]), // always in the footer
   { label: 'Enterprise', href: '/enterprise' },
   { label: 'Pricing', href: '/pricing' },
 ];
@@ -205,6 +211,7 @@ export const plans = [
       'Knowledge checks with instant feedback',
       'The full Toolkit: 11 blocks, 11 docs, prompt library',
       'Progress saved to your account (and in this browser)',
+      ...(studioOn ? ['Studio: build, publish and keep a public portfolio, with free builds every day'] : []),
     ],
     cta: 'Start Learning',
     href: '/courses/vibe-coding',
@@ -238,6 +245,7 @@ export const plans = [
       'Role-based learning paths',
       'Capstone projects on your own use cases',
       'Progress reporting for program leads',
+      ...(studioOn ? ['Studio seats for your group, with more daily builds for everyone'] : []),
     ],
     cta: 'Talk to Us',
     href: '/contact?topic=Teams%20%26%20Programs',

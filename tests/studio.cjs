@@ -1,0 +1,83 @@
+// Run with: node --test tests/studio.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const test = require('node:test');
+const ts = require('typescript');
+
+const source = ts.transpileModule(fs.readFileSync(`${__dirname}/../src/lib/studio.ts`, 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText;
+const mod = { exports: {} };
+new Function('module', 'exports', source)(mod, mod.exports);
+const S = mod.exports;
+const page = '<!DOCTYPE html>\n<html><head><title>A</title></head><body><h1>Hello</h1><p>one</p><p>one</p></body></html>';
+
+test('reads a complete app', () => {
+  const r = S.readReply(`<summary>Built it.</summary><name>My App</name><app>${page}</app>`);
+  assert.deepEqual([r.ok, r.name, r.summary, r.edited, r.html], [true, 'My App', 'Built it.', false, page]);
+  assert.equal(S.readReply('<app>```html\n' + page + '\n```</app>').html, page, 'strips stray code fences');
+});
+
+test('refuses to save an unfinished app', () => {
+  assert.equal(S.readReply('<summary>x</summary><app><!DOCTYPE html><html><body>cut').reason, 'truncated');
+  assert.equal(S.readReply('<edit><find>a</find><replace>b</replace></edit><edit><find>c', 'abc').reason, 'truncated');
+});
+
+test('applies edits exactly, or not at all', () => {
+  const edit = (f, r) => `<edit><find>${f}</find><replace>${r}</replace></edit>`;
+  const ok = S.readReply(`<summary>s</summary>${edit('<h1>Hello</h1>', "<h1>$& it's $1</h1>")}`, page);
+  assert.ok(ok.ok && ok.edited && ok.html.includes("<h1>$& it's $1</h1>"), 'dollar signs are kept as typed');
+  assert.equal(S.readReply(edit('<p>one</p>', 'x'), page).reason, 'edit_failed', 'ambiguous match');
+  assert.equal(S.readReply(edit('missing', 'x'), page).reason, 'edit_failed');
+  assert.ok(S.readReply(edit('<h1>Hello</h1>', ''), page).ok, 'an edit can delete');
+});
+
+test('a summary with no app is a polite no', () => {
+  assert.equal(S.readReply('<summary>I cannot build that.</summary>').reason, 'declined');
+  assert.equal(S.readReply('hello').reason, 'empty');
+});
+
+test('the policy and bridge come before anything in the app', () => {
+  for (const html of [page, '<p>x</p>', '<script>0</script><head></head>', '<!-- <head> --><html><head></head></html>', '\n<!doctype HTML>\n<HTML lang="en"><HEAD></HEAD></HTML>']) {
+    assert.ok(S.sandboxDocument(html).startsWith('<!DOCTYPE html><meta http-equiv="Content-Security-Policy"'));
+  }
+  assert.equal(S.sandboxDocument(page).match(/<!doctype/gi).length, 1);
+});
+
+test('saved app data cannot break out of the bridge script', () => {
+  const doc = S.sandboxDocument(page, { note: '</script><script>alert(1)</script>' });
+  assert.ok(!doc.includes('</script><script>alert(1)'));
+});
+
+test('only small flat text is accepted as app storage', () => {
+  assert.deepEqual(S.cleanStorage({ a: '1' }), { a: '1' });
+  for (const bad of [null, 'x', [], { a: 1 }, { a: { b: '1' } }, { a: 'x'.repeat(S.MAX_APP_STORAGE + 1) }]) assert.equal(S.cleanStorage(bad), null);
+});
+
+test('messages carry the current file, history and error', () => {
+  const [sys, user] = S.buildMessages({ message: 'Make it blue', html: page, history: [{ prompt: 'p1', summary: 's1' }], error: 'x is not defined' });
+  assert.equal(sys.role, 'system');
+  for (const t of ['Make it blue', page, 'p1', 'x is not defined']) assert.ok(user.content.includes(t));
+});
+
+test('skills are looked up by id, capped, and never taken from the caller', () => {
+  assert.equal(new Set(S.skills.map((s) => s.id)).size, S.skills.length);
+  assert.deepEqual(S.pickSkills(['phone', 'nope', { instruction: 'x' }]).map((s) => s.id), ['phone']);
+  assert.equal(S.pickSkills(S.skills.map((s) => s.id)).length, S.MAX_SKILLS);
+  assert.deepEqual(S.pickSkills('phone'), []);
+  const user = S.buildMessages({ message: 'm', skills: S.pickSkills(['phone']) })[1].content;
+  assert.ok(user.includes('360px'));
+});
+
+test('ask mode uses the teacher prompt', () => {
+  const [sys, user] = S.buildMessages({ message: 'why?', html: page, ask: true });
+  assert.equal(sys.content, S.ASK_PROMPT);
+  assert.ok(user.content.includes('QUESTION:\nwhy?'));
+});
+
+test('starters and file names', () => {
+  assert.equal(new Set(S.starters.map((s) => s.id)).size, S.starters.length);
+  assert.ok(S.starters.every((s) => s.prompt.length < S.MAX_PROMPT));
+  assert.equal(S.fileName('My Cool App!'), 'my-cool-app.html');
+  assert.equal(S.fileName('???'), 'my-app.html');
+});

@@ -9,12 +9,13 @@ function service() {
   const openRouter = process.env.OPENROUTER_API_KEY;
   if (openRouter) {
     // Tried in order: if one is busy or down, OpenRouter moves to the next. It accepts three.
-    const models = list(process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,prime-intellect/intellect-4:free,google/gemma-4-31b-it:free').slice(0, 3);
+    // NVIDIA's free models are left out on purpose: their terms allow trial use only, not a live site.
+    const models = list(process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free').slice(0, 3);
     return {
       key: openRouter,
       base: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
-      // data_collection "deny" skips any host that would train on what learners type.
-      body: { models, max_tokens: 32_000, reasoning: { effort: 'low' }, provider: { data_collection: 'deny' } },
+      // Free hosts may keep and train on what learners type. The idea box and privacy page say so.
+      body: { models, max_tokens: 32_000, reasoning: { effort: 'low' } },
     };
   }
   return {

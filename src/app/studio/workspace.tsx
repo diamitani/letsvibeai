@@ -2,14 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code2, Download, Eye, Globe, Monitor, RotateCcw, Smartphone } from 'lucide-react';
+import { ArrowLeft, Code2, Eye, Globe, Monitor, RotateCcw, Share, Smartphone } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { studioOn } from '@/lib/site';
-import { MAX_HTML, fileName } from '@/lib/studio';
+import { MAX_HTML, fileName, handoffPrompt } from '@/lib/studio';
 import { build, loadProject, rpc, type Access, type Project, type Version } from '@/lib/studio-client';
 import { AppFrame } from '@/components/studio/AppFrame';
 import { BuildProgress } from '@/components/studio/BuildProgress';
+import { OtherBuilders } from '@/components/studio/OtherBuilders';
+import { PlanButton } from '@/components/studio/PlanButton';
 import { PromptBox } from '@/components/studio/PromptBox';
 
 function PublishDialog({ project, onClose, onChange }: { project: Project; onClose: () => void; onChange: () => Promise<void> }) {
@@ -58,6 +60,34 @@ function PublishDialog({ project, onClose, onChange }: { project: Project; onClo
   );
 }
 
+function ExportDialog({ project, versions, html, onClose }: { project: Project; versions: Version[]; html: string; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [note, setNote] = useState('');
+  useEffect(() => { ref.current?.showModal(); }, []);
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = fileName(project.title); a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setNote('Downloaded. Open the file in any browser.');
+  };
+  return (
+    <dialog ref={ref} onClose={onClose} aria-labelledby="export-title" className="w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line p-6 text-ink shadow-lift backdrop:bg-navy/50">
+      <h2 id="export-title" className="text-xl font-bold tracking-tight">Take your app further</h2>
+      <p className="mt-1 text-sm text-muted">The code is yours. Keep the file, or carry on in a builder that can add sign-in, a database or payments.</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" className="btn-ghost !py-2.5" onClick={download}>Download the file</button>
+        <button type="button" className="btn-ghost !py-2.5" onClick={() => void navigator.clipboard.writeText(html).then(() => setNote('Code copied. Paste it into the other builder.'), () => setNote('Copying was blocked. Use Download instead.'))}>Copy the code</button>
+      </div>
+      <h3 className="mt-6 text-sm font-semibold">Continue in another builder</h3>
+      <p className="mb-3 mt-1 text-sm text-muted">Opens with a description of your app already typed in. For the closest match, copy the code first and paste it there too. Those tools have their own accounts and prices.</p>
+      <OtherBuilders text={handoffPrompt(project, versions.map((v) => v.prompt))} />
+      <p role="status" className="mt-3 min-h-5 text-sm text-muted">{note}</p>
+      <button type="button" className="btn-ghost mt-2" onClick={() => ref.current?.close()}>Close</button>
+    </dialog>
+  );
+}
+
 function CodeEditor({ html, onSave }: { html: string; onSave: (html: string) => Promise<void> }) {
   const [draft, setDraft] = useState(html);
   const [saving, setSaving] = useState(false);
@@ -91,6 +121,9 @@ function Workspace({ id }: { id: string }) {
   const [phone, setPhone] = useState(false);
   const [pane, setPane] = useState<'chat' | 'app'>('app');
   const [publishing, setPublishing] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [paid, setPaid] = useState(false);
+  const [upgrade, setUpgrade] = useState(false);
   const [failed, setFailed] = useState('');
   const chatEnd = useRef<HTMLDivElement>(null);
 
@@ -100,7 +133,7 @@ function Workspace({ id }: { id: string }) {
   }, [id]);
   useEffect(() => {
     load().catch((e: Error) => setFailed(e.message));
-    rpc<Access>('lv_studio_my_access').then((a) => setRemaining(a.remaining), () => {});
+    rpc<Access>('lv_studio_my_access').then((a) => { setRemaining(a.remaining); setPaid(Boolean(a.paid)); }, () => {});
   }, [load]);
   useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }); }, [versions.length, answers.length, busy]);
 
@@ -110,13 +143,13 @@ function Workspace({ id }: { id: string }) {
 
   const send = async (text: string, extra: { error?: string } = {}) => {
     const asking = ask && !extra.error;
-    setBusy(asking ? 'ask' : 'build'); setProblem(''); setProgress({ chars: 0, tail: '' });
+    setBusy(asking ? 'ask' : 'build'); setProblem(''); setUpgrade(false); setProgress({ chars: 0, tail: '' });
     if (!asking) { setTab('preview'); setPane('app'); }
     track('studio_build', { kind: asking ? 'ask' : extra.error ? 'fix' : 'change' });
     const r = await build({ projectId: id, message: text, skills: picked, mode: asking ? 'ask' : 'build', ...extra }, setProgress);
     setBusy(null);
     if (typeof r.remaining === 'number') setRemaining(r.remaining);
-    if (r.type === 'error') { setProblem(r.message); setPane('chat'); return; }
+    if (r.type === 'error') { setProblem(r.message); setUpgrade(Boolean(r.upgrade)); setPane('chat'); return; }
     if (r.type === 'answer') { setAnswers((a) => [...a, { q: text, a: r.text }]); setMessage(''); return; }
     setAppError(''); setMessage(''); setPicked([]);
     setVersions((v) => [...v, r.version].slice(-30)); setShowing(r.version.n);
@@ -128,13 +161,6 @@ function Workspace({ id }: { id: string }) {
       setAppError(''); setProblem('');
       await load();
     } catch (e) { setProblem((e as Error).message); setPane('chat'); }
-  };
-  const download = () => {
-    if (!current || !project) return;
-    const url = URL.createObjectURL(new Blob([current.html], { type: 'text/html' }));
-    const a = document.createElement('a');
-    a.href = url; a.download = fileName(project.title); a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const onAppError = useCallback((m: string) => setAppError((was) => was || m), []);
 
@@ -154,7 +180,7 @@ function Workspace({ id }: { id: string }) {
           <button type="button" aria-pressed={pane === 'app' && tab === 'code'} onClick={() => { setTab('code'); setPane('app'); }} className={toggle(tab === 'code' && pane === 'app')}><Code2 className="hidden h-4 w-4 sm:block" aria-hidden /> Code</button>
         </div>
         <button type="button" aria-label={phone ? 'Show desktop size' : 'Show phone size'} onClick={() => setPhone(!phone)} className={`${icon} !hidden lg:!grid`}>{phone ? <Monitor className="h-4 w-4" aria-hidden /> : <Smartphone className="h-4 w-4" aria-hidden />}</button>
-        <button type="button" aria-label="Download the app" onClick={download} className={`${icon} !hidden sm:!grid`}><Download className="h-4 w-4" aria-hidden /></button>
+        <button type="button" aria-label="Export or continue in another builder" onClick={() => setExporting(true)} className={icon}><Share className="h-4 w-4" aria-hidden /></button>
         <button type="button" onClick={() => setPublishing(true)} className="btn-primary !px-4 !py-2.5"><Globe className="hidden h-4 w-4 sm:block" aria-hidden /> {project.published_at && !project.removed_at ? 'Published' : 'Publish'}</button>
       </div>
 
@@ -181,10 +207,11 @@ function Workspace({ id }: { id: string }) {
           </ol>
           <div className="border-t border-line p-3">
             {problem && <p role="alert" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">{problem}</p>}
+            {upgrade && <div className="mb-3"><PlanButton /></div>}
             <div role="group" aria-label="Mode" className="mb-2 flex items-center gap-1">
               <button type="button" aria-pressed={!ask} onClick={() => setAsk(false)} className={toggle(!ask)}>Build</button>
               <button type="button" aria-pressed={ask} onClick={() => setAsk(true)} className={toggle(ask)}>Ask</button>
-              {remaining !== null && <span className="ml-auto text-xs text-muted">{remaining} left today</span>}
+              {remaining !== null && <span className="ml-auto text-xs text-muted">{remaining} {paid ? 'left today' : 'free left'}</span>}
             </div>
             <PromptBox value={message} onChange={setMessage} onSubmit={() => void send(message.trim())} busy={Boolean(busy)} label={ask ? 'Ask about your app' : 'Describe a change'} placeholder={ask ? 'How does the total get worked out?' : 'Make the headline bigger and add a search box'} submitLabel={ask ? 'Ask' : 'Build'} picked={ask ? undefined : picked} onPick={ask ? undefined : setPicked} />
           </div>
@@ -216,6 +243,7 @@ function Workspace({ id }: { id: string }) {
           </div>
         </section>
       </div>
+      {exporting && <ExportDialog project={project} versions={versions.filter((v) => v.n <= current.n)} html={current.html} onClose={() => setExporting(false)} />}
       {publishing && <PublishDialog project={project} onClose={() => setPublishing(false)} onChange={async () => { const { project: p } = await loadProject(id); setProject(p); }} />}
     </main>
   );

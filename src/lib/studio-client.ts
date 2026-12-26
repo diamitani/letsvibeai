@@ -23,8 +23,10 @@ export interface Version {
 }
 export interface Access {
   remaining: number;
-  free_daily: number;
+  free_builds: number;
+  plan_daily: number;
   paid: { label: string; daily_builds: number; expires_at: string } | null;
+  card: { status: string; active: boolean; period_end: string | null; ending: boolean } | null;
   admin: boolean;
 }
 export interface Builder {
@@ -81,11 +83,25 @@ export async function myBuilder(): Promise<Builder | null> {
   return data as Builder | null;
 }
 
+/** Monthly plan: opens checkout or the manage page, or re-checks the plan after paying. */
+export async function billing(action: 'subscribe' | 'manage' | 'refresh'): Promise<{ url?: string; live?: boolean }> {
+  const session = (await need().auth.getSession()).data.session;
+  if (!session) throw new Error('Your session ended. Sign in again.');
+  const res = await fetch('/api/studio/billing', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ action }),
+  }).catch(() => null);
+  const data = await res?.json().catch(() => null);
+  if (!res?.ok || !data) throw new Error(data?.error || 'That did not go through. Check your connection and try again.');
+  return data;
+}
+
 export type BuildEvent =
   | { type: 'progress'; chars: number; tail: string }
   | { type: 'done'; project: { id: string; title: string; version: number }; version: Version; remaining: number }
   | { type: 'answer'; text: string; remaining: number }
-  | { type: 'error'; message: string; remaining?: number };
+  | { type: 'error'; message: string; remaining?: number; upgrade?: boolean };
 
 export async function build(
   body: { projectId?: string; message: string; error?: string; skills?: string[]; mode?: 'build' | 'ask' },
@@ -102,7 +118,7 @@ export async function build(
     });
     if (!res.ok || !res.body) {
       const data = await res.json().catch(() => ({}));
-      return { type: 'error', message: data.error || 'The builder could not start. Try again.', remaining: data.remaining };
+      return { type: 'error', message: data.error || 'The builder could not start. Try again.', remaining: data.remaining, upgrade: data.upgrade };
     }
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
     let buffer = '';

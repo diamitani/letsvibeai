@@ -7,10 +7,22 @@ import { ExternalLink, Trash2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { starters } from '@/lib/studio';
-import { IDEA_KEY, studioOn } from '@/lib/site';
-import { build, deleteProject, listProjects, rpc, type Access, type Project } from '@/lib/studio-client';
+import { IDEA_KEY, billingOn, studioOn } from '@/lib/site';
+import { billing, build, deleteProject, listProjects, rpc, type Access, type Project } from '@/lib/studio-client';
 import { PromptBox } from '@/components/studio/PromptBox';
 import { BuildProgress } from '@/components/studio/BuildProgress';
+import { OtherBuilders } from '@/components/studio/OtherBuilders';
+import { PlanButton } from '@/components/studio/PlanButton';
+
+const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+/** One plain sentence on what this person has. */
+function planText(a: Access) {
+  if (a.card?.status === 'past_due') return 'Your last card payment did not go through. Update your card to keep your plan.';
+  if (a.card?.active && a.card.period_end) return `Studio monthly: ${a.plan_daily} builds a day. ${a.card.ending ? 'Ends' : 'Renews'} ${day(a.card.period_end)}.`;
+  if (a.paid) return `${a.paid.label}: ${a.paid.daily_builds} builds a day until ${day(a.paid.expires_at)}.`;
+  return `Everyone gets ${a.free_builds} free ${a.free_builds === 1 ? 'build' : 'builds'} to try Studio. The monthly plan gives you ${a.plan_daily} a day. Courses, editing code by hand, downloading and publishing are always free.`;
+}
 
 function AccessPanel({ access, refresh }: { access: Access; refresh: () => void }) {
   const [code, setCode] = useState('');
@@ -25,19 +37,18 @@ function AccessPanel({ access, refresh }: { access: Access; refresh: () => void 
   };
   return (
     <section className="card p-5 sm:p-6" aria-labelledby="access">
-      <h2 id="access" className="font-bold tracking-tight">{access.remaining} {access.remaining === 1 ? 'build' : 'builds'} left today</h2>
+      <h2 id="access" className="font-bold tracking-tight">{access.remaining} {access.paid ? '' : 'free '}{access.remaining === 1 ? 'build' : 'builds'} left{access.paid ? ' today' : ''}</h2>
       <p className="mt-1 text-sm text-muted">
-        {access.paid
-          ? `${access.paid.label}: ${access.paid.daily_builds} builds a day until ${new Date(access.paid.expires_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.`
-          : `Free accounts get ${access.free_daily} a day. Editing code by hand, downloading and publishing are always free.`}
+        {planText(access)}
       </p>
+      {access.card?.active || access.card?.status === 'past_due' ? <div className="mt-4"><PlanButton manage className="btn-ghost" /></div> : !access.paid && <div className="mt-4"><PlanButton /></div>}
       <form onSubmit={(e) => { e.preventDefault(); void redeem(); }} className="mt-4 flex gap-2">
         <label htmlFor="code" className="sr-only">Access code</label>
         <input id="code" className="input min-w-0 !py-2.5" placeholder="Access code" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} />
         <button className="btn-ghost shrink-0 !py-2.5" disabled={!code.trim()}>Add code</button>
       </form>
       <p role="status" className="mt-2 text-sm text-muted">{note}</p>
-      {!access.paid && <Link href="/pricing" className="text-sm font-semibold text-[#1D4ED8] hover:underline">Need more builds, or seats for a team?</Link>}
+      {!access.paid && <Link href="/contact?topic=Teams%20%26%20Programs" className="text-sm font-semibold text-[#1D4ED8] hover:underline">Need seats for a team?</Link>}
       {access.admin && <p className="mt-2"><Link href="/admin" className="text-sm font-semibold text-[#1D4ED8] hover:underline">Open the owner dashboard</Link></p>}
     </section>
   );
@@ -50,6 +61,8 @@ export function StudioHome() {
   const [picked, setPicked] = useState<string[]>([]);
   const [busy, setBusy] = useState<{ chars: number; tail: string } | null>(null);
   const [problem, setProblem] = useState('');
+  const [upgrade, setUpgrade] = useState(false);
+  const [notice, setNotice] = useState('');
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [access, setAccess] = useState<Access | null>(null);
   const uid = user?.id;
@@ -65,15 +78,25 @@ export function StudioHome() {
     } catch (e) { setProblem((e as Error).message); }
   }, []);
   useEffect(() => { if (uid && studioOn) void refresh(); else { setProjects(null); setAccess(null); } }, [uid, refresh]);
+  // Back from the payment page: check with Stripe right away instead of waiting for its message.
+  useEffect(() => {
+    const plan = new URLSearchParams(window.location.search).get('plan');
+    if (!uid || !billingOn || !plan) return;
+    window.history.replaceState(null, '', '/studio');
+    billing('refresh').then(({ live }) => {
+      if (plan === 'started') setNotice(live ? 'Your Studio plan is active. Happy building.' : 'Your payment is still processing. Refresh this page in a minute.');
+      return refresh();
+    }).catch((e: Error) => setProblem(e.message));
+  }, [uid, refresh]);
 
   const start = async () => {
     if (!user) return openAuth('signup', 'studio');
-    setProblem(''); setBusy({ chars: 0, tail: '' });
+    setProblem(''); setNotice(''); setUpgrade(false); setBusy({ chars: 0, tail: '' });
     track('studio_build', { kind: 'new' });
     const r = await build({ message: idea.trim(), skills: picked }, setBusy);
     if (r.type === 'done') return router.push(`/studio/${r.project.id}`);
     setBusy(null);
-    if (r.type === 'error') setProblem(r.message);
+    if (r.type === 'error') { setProblem(r.message); setUpgrade(Boolean(r.upgrade)); }
     void refresh();
   };
   const remove = async (p: Project) => {
@@ -100,12 +123,20 @@ export function StudioHome() {
         <div className="mt-8">
           <PromptBox value={idea} onChange={setIdea} onSubmit={() => void start()} label="Describe your app" placeholder="A packing list for camping trips that remembers what I already own…" submitLabel="Build it" picked={picked} onPick={setPicked} />
         </div>
+        {notice && <p role="status" className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold">{notice}</p>}
         {problem && <p role="alert" className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">{problem}</p>}
+        {upgrade && <div className="mt-3"><PlanButton /></div>}
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           {starters.map((s) => (
             <button key={s.id} type="button" title={s.hint} onClick={() => setIdea(s.prompt)} className="min-h-10 rounded-full border border-line bg-white px-4 text-sm font-medium text-muted transition hover:border-signal/40 hover:text-ink">{s.label}</button>
           ))}
         </div>
+        {idea.trim() && (
+          <section aria-labelledby="elsewhere" className="mt-8">
+            <h2 id="elsewhere" className="text-center text-sm font-semibold text-muted">Or take this idea to another builder</h2>
+            <div className="mt-3"><OtherBuilders text={idea} /></div>
+          </section>
+        )}
       </div>
 
       {ready && user && (

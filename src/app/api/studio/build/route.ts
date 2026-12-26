@@ -12,6 +12,7 @@ const fail = (status: number, error: string, extra: object = {}) =>
   Response.json({ error, ...extra }, { status, headers: { 'Cache-Control': 'private, no-store' } });
 
 const LIMIT_TEXT: Record<string, string> = {
+  free_used: 'You have used your free builds. Get the monthly plan to keep building. Editing the code by hand, downloading and publishing stay free.',
   user_limit: 'You have used all your builds for today. They reset at midnight UTC. You can still edit the code by hand, download and publish.',
   site_limit: 'Studio has reached its community limit for today. Your work is saved. Builds reset at midnight UTC.',
   signed_out: 'Your session ended. Sign in again, then retry.',
@@ -77,7 +78,7 @@ export async function POST(req: Request) {
 
   const { data: spend, error: spendError } = await db.rpc('lv_studio_spend');
   if (spendError || !spend) return fail(502, 'Could not check your builds for today. Try again.');
-  if (!spend.ok) return fail(429, LIMIT_TEXT[spend.reason] || LIMIT_TEXT.off, { remaining: spend.remaining ?? 0 });
+  if (!spend.ok) return fail(429, LIMIT_TEXT[spend.reason] || LIMIT_TEXT.off, { remaining: spend.remaining ?? 0, upgrade: spend.reason === 'free_used' });
 
   const savedPrompt = chosen.length ? `${message}\n\nSkills: ${chosen.map((s) => s.label).join(', ')}` : message;
   const encoder = new TextEncoder();

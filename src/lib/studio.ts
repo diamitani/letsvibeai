@@ -233,3 +233,32 @@ export const starters: Starter[] = [
 export function fileName(title: string): string {
   return `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'my-app'}.html`;
 }
+
+// ── Moving to another builder ────────────────────────────────
+// Each link opens the tool with the text already typed in. Nothing is built, and none of the
+// member's credits there are used, until they press send. Formats: docs.lovable.dev/integrations/build-with-url,
+// Google's own AI Studio tutorials, and v0's chat link.
+export const otherBuilders = [
+  { id: 'lovable', label: 'Lovable', hint: 'Adds sign-in and a database', url: 'https://lovable.dev/#prompt=' },
+  { id: 'v0', label: 'v0', hint: 'React code you can host on Vercel', url: 'https://v0.app/chat?q=' },
+  { id: 'aistudio', label: 'Google AI Studio', hint: 'Apps that use Gemini', url: 'https://aistudio.google.com/app?prompt=' },
+];
+
+const MAX_HANDOFF = 2500; // longer links get cut off by some browsers and servers
+export function builderLink(url: string, text: string): string {
+  return url + encodeURIComponent(Array.from(text.trim()).slice(0, MAX_HANDOFF).join(''));
+}
+
+/** Sum up a Studio app in words, so another builder can carry on from it. */
+export function handoffPrompt(app: { title: string; description: string }, prompts: string[]): string {
+  const asked = prompts
+    .map((p) => p.split('\n\nSkills: ')[0].trim())
+    .filter((p) => p && p !== 'Edited the code by hand' && !/^Went back to version \d+$/.test(p) && !p.startsWith('Fix the error the app reported'))
+    .map((p, i) => `${i + 1}. ${p.length > 400 ? `${Array.from(p).slice(0, 400).join('')}...` : p}`);
+  return [
+    `Build this web app: ${app.title}.`,
+    app.description,
+    asked.length ? `What it should do, in the order I asked for it:\n${asked.join('\n')}` : '',
+    'I already have a working single-page version. I can paste its code next if that helps. Keep it simple, and make it work well on a phone.',
+  ].filter(Boolean).join('\n\n');
+}

@@ -7,8 +7,7 @@ import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { catalog, posterSrc, readingCatalog, totalVideoLessons, videoCourses, videoMinutesTotal } from '@/lib/catalog';
 import { faqs, offers, processSteps, site, studioOn } from '@/lib/site';
-import { HomePrompt } from '@/components/studio/HomeStudio';
-import { StudioShot, StudioTour } from '@/components/studio/StudioTour';
+import { StudioSection } from '@/components/studio/StudioSection';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -43,23 +42,27 @@ export default function HomePage() {
             <img src="/brand/mark.svg" alt="" className="h-4 w-4" /> From idea to shipped product
           </p>
           <h1 className="mx-auto mt-6 max-w-4xl text-hero text-ink">
-            {studioOn ? 'Describe an app.' : 'You bring the idea.'}
+            You bring the idea.
             <br />
-            <span className="text-muted/70">{studioOn ? 'Build it. Understand it.' : 'We guide you to ship it.'}</span>
+            <span className="text-muted/70">We guide you to ship it.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-            {studioOn
-              ? 'Type what you want in plain English and get a working app in your browser. Free courses teach you what is going on inside, so you can take it further.'
-              : 'Never written code? Start free. Learn how modern software fits together, direct AI agents step by step, and ship a real app you can show people — in 10 hands-on modules, on Lovable, Bolt, v0, Cursor, Claude Code, Windsurf, and the platforms that host it.'}
+            Never written code? Start free. Learn how modern software fits together, direct AI agents step by
+            step, and ship a real app you can show people — in 10 hands-on modules, on Lovable, Bolt, v0, Cursor, Claude
+            Code, Windsurf, and the platforms that host it.
           </p>
-          {studioOn && <HomePrompt />}
-          <div className={`mt-8 flex-col items-center justify-center gap-3 sm:flex-row ${studioOn ? 'hidden' : 'flex'}`}>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/courses/vibe-coding" className="btn-primary !px-7 !py-3.5 text-base">
               Start free <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/courses" className="btn-ghost !px-7 !py-3.5 text-base">
               Explore courses
             </Link>
+            {studioOn && (
+              <Link href="#studio" className="btn-ghost !px-7 !py-3.5 text-base">
+                Build an app
+              </Link>
+            )}
           </div>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
             {['No experience needed', 'Every course is free', 'Finish with a real app, shipped'].map((t) => (
@@ -69,7 +72,6 @@ export default function HomePage() {
             ))}
           </ul>
 
-          {studioOn ? <StudioShot /> : (
           <div className="relative mx-auto mt-12 max-w-3xl">
             <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-r from-signal/15 via-violet/15 to-growth/15 blur-2xl" aria-hidden />
             <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-2 shadow-lift">
@@ -83,11 +85,8 @@ export default function HomePage() {
               <PlayCircle className="h-4 w-4 text-growth" /> Watch the Vibe Coding trailer · 100% free curriculum
             </p>
           </div>
-          )}
         </div>
       </section>
-
-      {studioOn && <StudioTour />}
 
       {/* Stats */}
       <section className="border-b border-line bg-white">
@@ -155,6 +154,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Studio: practice what the courses teach */}
+      {studioOn && <StudioSection />}
 
       {/* How it works */}
       <section className="border-y border-line bg-white py-16 sm:py-20">

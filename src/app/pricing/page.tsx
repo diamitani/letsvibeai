@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { plans } from '@/lib/site';
+import { plans, studioOn } from '@/lib/site';
+import { PlanButton } from '@/components/studio/PlanButton';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -15,8 +16,9 @@ export default function PricingPage() {
       <h1 className="mt-3 text-display">Learn free. Add a guide when you want one.</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
         Every lesson on this site is free to read and follow. Live cohorts and team workshops are paid — for when you want a guide in the room.
+        {studioOn && ' Studio, the app builder, is a monthly plan you can try first.'}
       </p>
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+      <div className={`mt-12 grid gap-6 ${studioOn ? 'md:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {plans.map((p) => (
           <div
             key={p.name}
@@ -34,9 +36,11 @@ export default function PricingPage() {
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <Link href={p.href} className={p.featured ? 'btn-primary mt-8' : 'btn-ghost mt-8'}>
-              {p.cta}
-            </Link>
+            {p.name === 'Studio' ? <PlanButton className="btn-ghost mt-8 w-full" /> : (
+              <Link href={p.href} className={p.featured ? 'btn-primary mt-8' : 'btn-ghost mt-8'}>
+                {p.cta}
+              </Link>
+            )}
           </div>
         ))}
       </div>

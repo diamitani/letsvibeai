@@ -6,8 +6,8 @@ import { useAuth } from '@/lib/auth';
 import { rpc } from '@/lib/studio-client';
 
 interface Overview {
-  limits: { enabled: boolean; per_user_daily: number; global_daily: number };
-  learners: number; active_7d: number; projects: number; published: number; portfolios: number; paid: number;
+  limits: { enabled: boolean; free_builds: number; plan_daily: number; global_daily: number };
+  learners: number; active_7d: number; projects: number; published: number; portfolios: number; subscribers: number; code_members: number;
   days: { day: string; builds: number }[];
   apps: { slug: string; title: string; published_at: string | null; removed: boolean }[];
   codes: { code: string; label: string; daily_builds: number; days: number; uses: number; used: number; started: number; shipped: number }[];
@@ -17,7 +17,7 @@ interface Overview {
 export function AdminClient() {
   const { user, ready, openAuth } = useAuth();
   const [data, setData] = useState<Overview | null>(null);
-  const [limits, setLimits] = useState({ enabled: true, per_user_daily: 0, global_daily: 0 });
+  const [limits, setLimits] = useState({ enabled: true, free_builds: 0, plan_daily: 1, global_daily: 0 });
   const [code, setCode] = useState({ label: '', daily: 50, days: 30, uses: 10 });
   const [note, setNote] = useState('');
   const load = useCallback(async () => {
@@ -45,8 +45,8 @@ export function AdminClient() {
         <p role="status" className="mt-2 min-h-6 text-sm font-semibold text-[#1D4ED8]">{note}</p>
       </div>
 
-      <dl className="card grid grid-cols-2 gap-y-6 p-6 sm:grid-cols-3 lg:grid-cols-6">
-        {([['Builders', data.learners], ['Active, 7 days', data.active_7d], ['Apps made', data.projects], ['Apps live', data.published], ['Public pages', data.portfolios], ['Paid access', data.paid]] as const).map(([l, n]) => (
+      <dl className="card grid grid-cols-2 gap-y-6 p-6 sm:grid-cols-3 lg:grid-cols-7">
+        {([['Builders', data.learners], ['Active, 7 days', data.active_7d], ['Apps made', data.projects], ['Apps live', data.published], ['Public pages', data.portfolios], ['Monthly members', data.subscribers], ['Code members', data.code_members]] as const).map(([l, n]) => (
           <div key={l}><dt className="text-sm text-muted">{l}</dt><dd className="text-3xl font-bold tracking-tight tabular-nums">{n.toLocaleString('en-US')}</dd></div>
         ))}
       </dl>
@@ -66,10 +66,11 @@ export function AdminClient() {
           </ol>
         </section>
 
-        <form className="card space-y-4 p-6" onSubmit={(e) => { e.preventDefault(); void act(async () => { await rpc('lv_admin_set_limits', { p_enabled: limits.enabled, p_per_user: limits.per_user_daily, p_global: limits.global_daily }); return 'Limits saved.'; }); }}>
+        <form className="card space-y-4 p-6" onSubmit={(e) => { e.preventDefault(); void act(async () => { await rpc('lv_admin_set_limits', { p_enabled: limits.enabled, p_free: limits.free_builds, p_plan: limits.plan_daily, p_global: limits.global_daily }); return 'Limits saved.'; }); }}>
           <h2 className="text-lg font-bold tracking-tight">Spending limits</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            {number('Free builds per person, per day', limits.per_user_daily, (n) => setLimits({ ...limits, per_user_daily: n }), 0, 500)}
+            {number('Free builds per person, in total', limits.free_builds, (n) => setLimits({ ...limits, free_builds: n }), 0, 500)}
+            {number('Builds a day on the monthly plan', limits.plan_daily, (n) => setLimits({ ...limits, plan_daily: n }), 1, 500)}
             {number('Free builds for the whole site, per day', limits.global_daily, (n) => setLimits({ ...limits, global_daily: n }), 0, 100000)}
           </div>
           <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" className="h-5 w-5" checked={limits.enabled} onChange={(e) => setLimits({ ...limits, enabled: e.target.checked })} /> Building is switched on (turn off to stop all AI spending)</label>

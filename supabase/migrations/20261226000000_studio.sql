@@ -14,7 +14,8 @@
 create table if not exists public.lv_studio_limits (
   id boolean primary key default true check (id),
   enabled boolean not null default true,        -- master off switch for paid builds
-  per_user_daily integer not null default 10 check (per_user_daily >= 0),
+  free_builds integer not null default 3 check (free_builds >= 0),   -- per person, in total, to try Studio
+  plan_daily integer not null default 50 check (plan_daily > 0),      -- per person, per day, on the monthly plan
   global_daily integer not null default 300 check (global_daily >= 0)
 );
 insert into public.lv_studio_limits (id) values (true) on conflict (id) do nothing;
@@ -33,9 +34,9 @@ create table if not exists public.lv_studio_days (
 );
 
 -- ── Paid access ─────────────────────────────────────────────────────────────
--- An access code raises a learner's daily builds for a set number of days. Sell or
--- give codes to cohorts, teams and event guests. Card payments can later write the
--- same lv_studio_access row, so nothing else has to change.
+-- Two ways to get daily builds:
+--   * an access code, for cohorts, teams and event guests (lv_studio_access)
+--   * the monthly card plan, kept in step with Stripe (lv_studio_billing)
 create table if not exists public.lv_studio_access (
   user_id uuid primary key references auth.users (id) on delete cascade,
   daily_builds integer not null check (daily_builds > 0),
@@ -55,6 +56,23 @@ create table if not exists public.lv_studio_redemptions (
   user_id uuid not null references auth.users (id) on delete cascade,
   created_at timestamptz not null default now(),
   primary key (code, user_id)
+);
+
+-- One row per person who has opened checkout. No card details are ever stored here.
+create table if not exists public.lv_studio_billing (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  customer_id text not null unique,
+  subscription_id text,
+  status text not null default 'none',
+  access_until timestamptz,                     -- builds work until this moment
+  period_end timestamptz,                       -- the date shown to the member
+  ending boolean not null default false,        -- cancelled, but paid up until period_end
+  synced_at timestamptz not null default 'epoch'
+);
+-- The website proves it is the website with a long random key. Only its fingerprint is kept here.
+create table if not exists public.lv_studio_private (
+  id boolean primary key default true check (id),
+  billing_key_sha256 text not null
 );
 
 -- People who can open the owner dashboard. Rows are added by hand in Supabase.
@@ -110,12 +128,15 @@ alter table public.lv_studio_access enable row level security;
 alter table public.lv_studio_codes enable row level security;
 alter table public.lv_studio_redemptions enable row level security;
 alter table public.lv_admins enable row level security;
+alter table public.lv_studio_billing enable row level security;
+alter table public.lv_studio_private enable row level security;
 alter table public.lv_builders enable row level security;
 alter table public.lv_studio_projects enable row level security;
 alter table public.lv_studio_versions enable row level security;
 
 revoke all on public.lv_studio_limits, public.lv_studio_usage, public.lv_studio_days,
   public.lv_studio_access, public.lv_studio_codes, public.lv_studio_redemptions, public.lv_admins,
+  public.lv_studio_billing, public.lv_studio_private,
   public.lv_builders, public.lv_studio_projects, public.lv_studio_versions from anon, authenticated;
 grant select on public.lv_builders, public.lv_studio_versions to authenticated;
 grant select, delete on public.lv_studio_projects to authenticated;
@@ -130,15 +151,37 @@ drop policy if exists lv_studio_versions_read on public.lv_studio_versions;
 create policy lv_studio_versions_read on public.lv_studio_versions for select to authenticated using (user_id = (select auth.uid()));
 
 -- ── Build limits ────────────────────────────────────────────────────────────
--- Take one build from today's allowance.
--- Returns {ok, remaining} or {ok:false, reason: signed_out|off|user_limit|site_limit}
+-- The best paid access a person has right now, or no row. Internal.
+create or replace function public.lv_studio_plan_of(p_user uuid)
+returns table (label text, daily_builds integer, expires_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select x.label, x.daily_builds, x.expires_at from (
+    select a.label, a.daily_builds, a.expires_at from public.lv_studio_access a where a.user_id = p_user
+    union all
+    select 'Studio monthly', l.plan_daily, b.access_until from public.lv_studio_billing b, public.lv_studio_limits l
+      where b.user_id = p_user and l.id
+  ) x where x.expires_at > now() order by x.daily_builds desc, x.expires_at desc limit 1;
+$$;
+
+-- How many builds a person may have counted against today. Internal.
+-- Paid: a daily number. Free: a few in total, less what they used on earlier days.
+create or replace function public.lv_studio_max_today(p_user uuid) returns integer
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select p.daily_builds from public.lv_studio_plan_of(p_user) p),
+    greatest(0, l.free_builds - coalesce((select sum(u.builds) from public.lv_studio_usage u
+      where u.user_id = p_user and u.day < (now() at time zone 'utc')::date), 0))::integer)
+  from public.lv_studio_limits l where l.id;
+$$;
+
+-- Take one build from the allowance.
+-- Returns {ok, remaining} or {ok:false, reason: signed_out|off|free_used|user_limit|site_limit}
 create or replace function public.lv_studio_spend() returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   v_user uuid := auth.uid();
   v_day date := (now() at time zone 'utc')::date;
   v_lim public.lv_studio_limits;
-  v_paid integer;
+  v_paid boolean;
   v_max integer;
   v_used integer;
   v_all integer;
@@ -147,8 +190,8 @@ begin
   select * into v_lim from public.lv_studio_limits where id;
   if not coalesce(v_lim.enabled, false) then return jsonb_build_object('ok', false, 'reason', 'off'); end if;
 
-  select daily_builds into v_paid from public.lv_studio_access where user_id = v_user and expires_at > now();
-  v_max := greatest(v_lim.per_user_daily, coalesce(v_paid, 0));
+  v_paid := exists (select 1 from public.lv_studio_plan_of(v_user));
+  v_max := public.lv_studio_max_today(v_user);
 
   insert into public.lv_studio_usage (user_id, day) values (v_user, v_day) on conflict do nothing;
   insert into public.lv_studio_days (day) values (v_day) on conflict do nothing;
@@ -157,11 +200,13 @@ begin
   update public.lv_studio_usage set builds = builds + 1
     where user_id = v_user and day = v_day and builds < v_max
     returning builds into v_used;
-  if v_used is null then return jsonb_build_object('ok', false, 'reason', 'user_limit', 'remaining', 0); end if;
+  if v_used is null then
+    return jsonb_build_object('ok', false, 'reason', case when v_paid then 'user_limit' else 'free_used' end, 'remaining', 0);
+  end if;
 
   -- The site-wide cap protects the budget from free use. Paid access is never blocked by it.
   update public.lv_studio_days set builds = builds + 1
-    where day = v_day and (v_paid is not null or builds < v_lim.global_daily)
+    where day = v_day and (v_paid or builds < v_lim.global_daily)
     returning builds into v_all;
   if v_all is null then
     update public.lv_studio_usage set builds = builds - 1 where user_id = v_user and day = v_day;
@@ -174,20 +219,22 @@ end; $$;
 create or replace function public.lv_studio_remaining() returns integer
 language sql stable security definer set search_path = '' as $$
   select case when auth.uid() is null or not l.enabled then 0
-    else greatest(0, greatest(l.per_user_daily, coalesce((select a.daily_builds from public.lv_studio_access a
-      where a.user_id = auth.uid() and a.expires_at > now()), 0)) - coalesce((select u.builds from public.lv_studio_usage u
+    else greatest(0, public.lv_studio_max_today(auth.uid()) - coalesce((select u.builds from public.lv_studio_usage u
       where u.user_id = auth.uid() and u.day = (now() at time zone 'utc')::date), 0)) end
   from public.lv_studio_limits l where l.id;
 $$;
 
--- Give a failed build back to the learner. Capped at 3 a day so it cannot be used
--- to dodge the limit, and it never lowers the site-wide count, because the model
--- call may already have cost money.
+-- Give a failed build back to the learner. Capped (3 a day when paid, 3 in total when
+-- free) so it cannot be used to dodge the limit, and it never lowers the site-wide
+-- count, because the model call may already have cost money.
 create or replace function public.lv_studio_refund() returns integer
 language plpgsql security definer set search_path = '' as $$
+declare v_day date := (now() at time zone 'utc')::date;
 begin
   update public.lv_studio_usage set builds = builds - 1, refunds = refunds + 1
-    where user_id = auth.uid() and day = (now() at time zone 'utc')::date and builds > 0 and refunds < 3;
+    where user_id = auth.uid() and day = v_day and builds > 0 and refunds < 3
+      and (exists (select 1 from public.lv_studio_plan_of(auth.uid()))
+        or (select coalesce(sum(o.refunds), 0) from public.lv_studio_usage o where o.user_id = auth.uid() and o.day < v_day) + refunds < 3);
   return public.lv_studio_remaining();
 end; $$;
 
@@ -214,11 +261,50 @@ end; $$;
 create or replace function public.lv_studio_my_access() returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('remaining', public.lv_studio_remaining(),
-    'free_daily', (select per_user_daily from public.lv_studio_limits where id),
-    'paid', (select jsonb_build_object('label', label, 'daily_builds', daily_builds, 'expires_at', expires_at)
-             from public.lv_studio_access where user_id = auth.uid() and expires_at > now()),
+    'free_builds', (select free_builds from public.lv_studio_limits where id),
+    'plan_daily', (select plan_daily from public.lv_studio_limits where id),
+    'paid', (select jsonb_build_object('label', p.label, 'daily_builds', p.daily_builds, 'expires_at', p.expires_at)
+             from public.lv_studio_plan_of(auth.uid()) p),
+    'card', (select jsonb_build_object('status', b.status, 'active', coalesce(b.access_until > now(), false), 'period_end', b.period_end, 'ending', b.ending)
+             from public.lv_studio_billing b where b.user_id = auth.uid() and b.subscription_id is not null),
     'admin', exists (select 1 from public.lv_admins where user_id = auth.uid()));
 $$;
+
+-- ── Monthly plan ────────────────────────────────────────────────────────────
+-- Called only by the website's server, which must send the billing key.
+create or replace function public.lv_billing_check(p_key text) returns void
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.lv_studio_private
+    where billing_key_sha256 = encode(sha256(convert_to(coalesce(p_key, ''), 'UTF8')), 'hex')) then raise exception 'not_allowed'; end if;
+end; $$;
+
+-- Remember which Stripe customer a member is. With no customer given, just look it up.
+create or replace function public.lv_billing_link(p_key text, p_user uuid, p_customer text) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.lv_billing_check(p_key);
+  if p_customer is not null then
+    insert into public.lv_studio_billing (user_id, customer_id) values (p_user, p_customer)
+    on conflict (user_id) do update set customer_id = excluded.customer_id, subscription_id = null, status = 'none',
+      access_until = null, period_end = null, ending = false, synced_at = 'epoch'
+      where public.lv_studio_billing.customer_id <> excluded.customer_id;
+  end if;
+  return (select customer_id from public.lv_studio_billing where user_id = p_user);
+end; $$;
+
+-- Copy the current state from Stripe. Returns false for a customer that is not ours.
+-- p_at is when Stripe was read, so an older answer never replaces a newer one.
+create or replace function public.lv_billing_sync(p_key text, p_customer text, p_subscription text, p_status text,
+  p_access_until timestamptz, p_period_end timestamptz, p_ending boolean, p_at timestamptz) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.lv_billing_check(p_key);
+  update public.lv_studio_billing set subscription_id = p_subscription, status = p_status, access_until = p_access_until,
+      period_end = p_period_end, ending = coalesce(p_ending, false), synced_at = p_at
+    where customer_id = p_customer and synced_at <= p_at;
+  return exists (select 1 from public.lv_studio_billing where customer_id = p_customer);
+end; $$;
 
 -- ── Saving ──────────────────────────────────────────────────────────────────
 -- Create a project, or add a version to one you own. Keeps the newest 30 versions.
@@ -352,13 +438,14 @@ declare v_day date := (now() at time zone 'utc')::date;
 begin
   perform public.lv_admin_check();
   return jsonb_build_object(
-    'limits', (select jsonb_build_object('enabled', enabled, 'per_user_daily', per_user_daily, 'global_daily', global_daily) from public.lv_studio_limits where id),
+    'limits', (select jsonb_build_object('enabled', enabled, 'free_builds', free_builds, 'plan_daily', plan_daily, 'global_daily', global_daily) from public.lv_studio_limits where id),
     'learners', (select count(distinct user_id) from public.lv_studio_projects),
     'active_7d', (select count(distinct user_id) from public.lv_studio_usage where day > v_day - 7 and builds > 0),
     'projects', (select count(*) from public.lv_studio_projects),
     'published', (select count(*) from public.lv_studio_projects where published_at is not null and removed_at is null),
     'portfolios', (select count(*) from public.lv_builders where is_public),
-    'paid', (select count(*) from public.lv_studio_access where expires_at > now()),
+    'subscribers', (select count(*) from public.lv_studio_billing where access_until > now()),
+    'code_members', (select count(*) from public.lv_studio_access where expires_at > now()),
     'days', (select jsonb_agg(jsonb_build_object('day', d::date, 'builds', coalesce(s.builds, 0)) order by d)
              from generate_series(v_day - 13, v_day, interval '1 day') d left join public.lv_studio_days s on s.day = d::date),
     'apps', coalesce((select jsonb_agg(to_jsonb(x)) from (select slug, title, published_at, removed_at is not null as removed
@@ -372,11 +459,11 @@ begin
              from public.lv_studio_codes c order by c.created_at desc limit 100) x), '[]'::jsonb));
 end; $$;
 
-create or replace function public.lv_admin_set_limits(p_enabled boolean, p_per_user integer, p_global integer) returns void
+create or replace function public.lv_admin_set_limits(p_enabled boolean, p_free integer, p_plan integer, p_global integer) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   perform public.lv_admin_check();
-  update public.lv_studio_limits set enabled = p_enabled, per_user_daily = p_per_user, global_daily = p_global where id;
+  update public.lv_studio_limits set enabled = p_enabled, free_builds = p_free, plan_daily = p_plan, global_daily = p_global where id;
 end; $$;
 
 create or replace function public.lv_admin_takedown(p_slug text, p_removed boolean) returns boolean
@@ -402,11 +489,13 @@ do $$
 declare f regprocedure;
 begin
   for f in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname = 'public' and (p.proname like 'lv\_studio\_%' or p.proname like 'lv\_admin\_%'
+    where n.nspname = 'public' and (p.proname like 'lv\_studio\_%' or p.proname like 'lv\_admin\_%' or p.proname like 'lv\_billing\_%'
       or p.proname in ('lv_builder_save', 'lv_public_project', 'lv_public_builder'))
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f);
-    if f::text !~ 'lv_admin_check|lv_public_' then execute format('grant execute on function %s to authenticated', f); end if;
+    if f::text !~ 'lv_admin_check|lv_public_|lv_billing_|lv_studio_plan_of|lv_studio_max_today' then execute format('grant execute on function %s to authenticated', f); end if;
   end loop;
 end $$;
 grant execute on function public.lv_public_project(text), public.lv_public_builder(text) to anon, authenticated;
+grant execute on function public.lv_billing_link(text, uuid, text),
+  public.lv_billing_sync(text, text, text, text, timestamptz, timestamptz, boolean, timestamptz) to anon;

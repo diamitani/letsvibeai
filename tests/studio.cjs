@@ -81,3 +81,11 @@ test('starters and file names', () => {
   assert.equal(S.fileName('My Cool App!'), 'my-cool-app.html');
   assert.equal(S.fileName('???'), 'my-app.html');
 });
+
+test('links to other builders carry the idea safely', () => {
+  const [lovable] = S.otherBuilders;
+  assert.equal(S.builderLink(lovable.url, 'Cats & dogs #1?'), 'https://lovable.dev/#prompt=Cats%20%26%20dogs%20%231%3F');
+  assert.doesNotThrow(() => S.builderLink(lovable.url, '🎉'.repeat(5000)), 'never cuts an emoji in half');
+  const text = S.handoffPrompt({ title: 'Reading Log', description: '' }, ['Make a reading log\n\nSkills: Phone first', 'Edited the code by hand', 'Went back to version 2', 'Add authors']);
+  assert.ok(text.includes('1. Make a reading log\n2. Add authors') && !/Skills:|by hand|version 2/.test(text));
+});

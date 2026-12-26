@@ -191,18 +191,18 @@ export function LabClient() {
   const uid = user?.id ?? null;
   return (
     <div className="wrap py-10 sm:py-14">
-      {studioOn && (
-        <div className="card mb-6 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
-          <p className="max-w-2xl text-sm leading-6"><strong className="block text-base">Want a working app you can click?</strong> Studio builds one from your description and gives you a link to share. This page is for planning and testing AI agents.</p>
-          <Link href="/studio" className="btn-primary">Open Studio</Link>
-        </div>
-      )}
       <AgentBuilder key={uid || 'signed-out'} uid={uid} signIn={() => openAuth('signin')} />
       {ready && !user && configured && <button type="button" onClick={() => openAuth('signup')} className="btn-ghost mt-3">Create your free account</button>}
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
         <Setup uid={uid} />
         <LabOne uid={uid} />
       </div>
+      {studioOn && (
+        <div className="card mt-10 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
+          <p className="max-w-2xl text-sm leading-6"><strong className="block text-base">Want a working app you can click?</strong> Studio builds one from your description and gives you a link to share. This page is for planning and testing AI agents.</p>
+          <Link href="/studio" className="btn-primary">Open Studio</Link>
+        </div>
+      )}
     </div>
   );
 }

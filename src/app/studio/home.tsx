@@ -98,7 +98,7 @@ export function StudioHome() {
         <h1 className="text-center text-display">What do you want to build?</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-muted">Describe it like you would to a friend. You get a working app you can change, publish and show people.</p>
         <div className="mt-8">
-          <PromptBox value={idea} onChange={setIdea} onSubmit={() => void start()} label="Describe your app" placeholder="A sign-up sheet for my community garden, with plots people can claim…" submitLabel="Build it" picked={picked} onPick={setPicked} />
+          <PromptBox value={idea} onChange={setIdea} onSubmit={() => void start()} label="Describe your app" placeholder="A packing list for camping trips that remembers what I already own…" submitLabel="Build it" picked={picked} onPick={setPicked} />
         </div>
         {problem && <p role="alert" className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">{problem}</p>}
         <div className="mt-4 flex flex-wrap justify-center gap-2">

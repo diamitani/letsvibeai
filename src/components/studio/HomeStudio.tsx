@@ -18,7 +18,7 @@ export function HomePrompt() {
   };
   return (
     <div className="mx-auto mt-8 max-w-2xl">
-      <PromptBox value={idea} onChange={setIdea} onSubmit={go} label="Describe the app you want" placeholder="A booking page for my barbershop with services and open times…" submitLabel="Start building" />
+      <PromptBox value={idea} onChange={setIdea} onSubmit={go} label="Describe the app you want" placeholder="A price calculator for my barbershop, with services and a running total…" submitLabel="Start building" />
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {starters.slice(0, 5).map((s) => (
           <button key={s.id} type="button" title={s.hint} onClick={() => setIdea(s.prompt)} className="min-h-10 rounded-full border border-line bg-white px-4 text-sm font-medium text-muted transition hover:border-signal/40 hover:text-ink">{s.label}</button>

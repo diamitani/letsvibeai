@@ -36,7 +36,7 @@ function PublishDialog({ project, onClose, onChange }: { project: Project; onClo
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="publish-title" className="w-[min(32rem,calc(100vw-2rem))] rounded-2xl border border-line p-6 text-ink shadow-lift backdrop:bg-navy/50">
       <h2 id="publish-title" className="text-xl font-bold tracking-tight">{live ? 'Your app is published' : 'Publish your app'}</h2>
-      <p className="mt-1 text-sm text-muted">Anyone with the link can use it and copy it to make their own. Check that it holds no private details.</p>
+      <p className="mt-1 text-sm text-muted">Anyone with the link can use it and copy it to make their own. Check that it holds no private details. What visitors type stays in their own browser, so the app cannot collect sign-ups or orders for you yet.</p>
       {live && (
         <div className="mt-4 flex gap-2">
           <a href={link} target="_blank" rel="noreferrer" className="input min-w-0 truncate !py-2.5 text-[#1D4ED8]">{link}</a>

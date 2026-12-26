@@ -45,7 +45,7 @@ export default function HomePage() {
           <h1 className="mx-auto mt-6 max-w-4xl text-hero text-ink">
             {studioOn ? 'Describe an app.' : 'You bring the idea.'}
             <br />
-            <span className="text-muted/70">{studioOn ? 'Build it, and learn how it works.' : 'We guide you to ship it.'}</span>
+            <span className="text-muted/70">{studioOn ? 'Build it. Understand it.' : 'We guide you to ship it.'}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
             {studioOn

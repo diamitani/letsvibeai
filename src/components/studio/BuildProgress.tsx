@@ -12,7 +12,7 @@ export function BuildProgress({ chars, tail }: { chars: number; tail: string }) 
   return (
     <div className="flex h-full flex-col bg-navy p-5 text-white sm:p-8">
       <p role="status" className="text-lg font-bold tracking-tight">{stage}…</p>
-      <p className="mt-1 text-sm text-white/70"><span aria-hidden>{seconds}s · </span>{chars.toLocaleString('en-US')} characters written. Most apps take under two minutes.</p>
+      <p className="mt-1 text-sm text-white/70"><span aria-hidden>{seconds}s · </span>{chars.toLocaleString('en-US')} characters written. This can take a few minutes.</p>
       <pre ref={box} aria-hidden className="mt-5 min-h-0 flex-1 overflow-hidden whitespace-pre-wrap break-all font-mono text-xs leading-5 text-white/50">{tail}</pre>
     </div>
   );

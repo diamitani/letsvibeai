@@ -1,0 +1,47 @@
+// Run with: node --test tests/studio-server.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const test = require('node:test');
+const ts = require('typescript');
+
+function load(env, fetch) {
+  const js = ts.transpileModule(fs.readFileSync(`${__dirname}/../src/lib/studio-server.ts`, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const mod = { exports: {} };
+  new Function('module', 'exports', 'process', 'fetch', js)(mod, mod.exports, { env }, fetch);
+  return mod.exports;
+}
+const stream = (...chunks) => async () => new Response(chunks.map((c) => `data: ${JSON.stringify(c)}\n\n`).join(''));
+const say = (content) => ({ choices: [{ delta: { content } }] });
+const run = (S) => S.askModel('k', [{ role: 'user', content: 'hi' }], () => {}, undefined);
+const noHeaders = { headers: { get: () => null } };
+
+test('an OpenRouter key switches to free models that do not train on prompts', async () => {
+  let sent;
+  const S = load({ OPENROUTER_API_KEY: 'or', AI_GATEWAY_API_KEY: 'gw' }, async (url, init) => { sent = { url, ...JSON.parse(init.body) }; return stream(say('a'), say('b'))(); });
+  assert.equal(S.modelKey(noHeaders), 'or');
+  assert.equal(await run(S), 'ab');
+  assert.equal(sent.url, 'https://openrouter.ai/api/v1/chat/completions');
+  assert.ok(sent.models.length === 3 && sent.models.every((m) => m.endsWith(':free')), 'only free models by default');
+  assert.equal(sent.model, undefined);
+  assert.deepEqual(sent.provider, { data_collection: 'deny' });
+});
+
+test('without it, AI Gateway is used as before', async () => {
+  let sent;
+  const S = load({ AI_GATEWAY_API_KEY: 'gw' }, async (url, init) => { sent = { url, ...JSON.parse(init.body) }; return stream(say('ok'))(); });
+  assert.equal(S.modelKey(noHeaders), 'gw');
+  await run(S);
+  assert.equal(sent.url, 'https://ai-gateway.vercel.sh/v1/chat/completions');
+  assert.equal(sent.model, 'anthropic/claude-haiku-5.5');
+  assert.equal(sent.provider, undefined);
+});
+
+test('the daily free limit is told apart from a busy minute', async () => {
+  const kind = async (reply) => run(load({ OPENROUTER_API_KEY: 'or' }, reply)).then(() => 'none', (e) => e.kind);
+  const http = (status, message) => async () => new Response(JSON.stringify({ error: { message } }), { status });
+  assert.equal(await kind(http(429, 'Rate limit exceeded: free-models-per-day.')), 'daily');
+  assert.equal(await kind(http(429, 'Rate limit exceeded: free-models-per-min.')), 'busy');
+  assert.equal(await kind(http(402, 'Insufficient credits')), 'credit');
+  assert.equal(await kind(stream(say('half'), { error: { code: 429, message: 'Rate limit exceeded' } })), 'busy');
+  assert.equal(await kind(http(404, 'No endpoints found matching your data policy')), 'failed');
+});

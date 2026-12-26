@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { rateLimited } from '@/lib/event-api';
 import { MAX_HTML, MAX_PROMPT, buildMessages, pickSkills, readReply, type Turn } from '@/lib/studio';
-import { ModelError, askModel, gatewayKey } from '@/lib/studio-server';
+import { ModelError, askModel, modelKey } from '@/lib/studio-server';
 
 export const maxDuration = 300;
 export const dynamic = 'force-dynamic';
@@ -21,6 +21,7 @@ const LIMIT_TEXT: Record<string, string> = {
 const MODEL_TEXT = {
   credit: 'Studio is out of building credit right now. Your work is safe. Please try again later.',
   busy: 'The builder is very busy. Wait a minute, then try again.',
+  daily: 'Studio has used up its AI requests for today. Your work is saved. They reset at midnight UTC.',
   failed: 'The builder stopped before it finished. Please try again.',
 };
 const REPLY_TEXT = {
@@ -34,7 +35,7 @@ const REPLY_TEXT = {
 export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const key = gatewayKey(req);
+  const key = modelKey(req);
   if (process.env.NEXT_PUBLIC_STUDIO !== '1' || !url || !anon || !key) return fail(503, 'Studio is not switched on yet.');
   // Counts everyone on one Wi-Fi together, so it must fit a full workshop. The database sets each person's limit.
   if (rateLimited(req, 'studio-build', 1000)) return fail(429, 'Too many requests. Wait a few minutes.');

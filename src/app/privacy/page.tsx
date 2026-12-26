@@ -21,7 +21,7 @@ const sections = [
   },
   {
     title: 'Studio apps and public pages',
-    body: 'When you build in Studio we store your requests, each version of your app and how many builds you used. To build an app, your request and the app\u2019s code are sent to an AI model provider through Vercel AI Gateway, so do not include passwords or private information. Your projects are visible only to you until you publish. A published app and a public page can be seen by anyone with the link, and a published app can be copied by other members. What people type into a published app is saved only in their own browser, not sent to you or to us. You can take an app offline, hide your page or delete a project at any time. If you buy the monthly plan, Stripe handles the payment. We send Stripe your email address and keep only your plan status and dates, never your card number.',
+    body: 'When you build in Studio we store your requests, each version of your app and how many builds you used. To build an app, your request and the app\u2019s code are sent through OpenRouter or Vercel AI Gateway to the company that runs the AI model, so do not include passwords or private information. Your projects are visible only to you until you publish. A published app and a public page can be seen by anyone with the link, and a published app can be copied by other members. What people type into a published app is saved only in their own browser, not sent to you or to us. You can take an app offline, hide your page or delete a project at any time. If you buy the monthly plan, Stripe handles the payment. We send Stripe your email address and keep only your plan status and dates, never your card number.',
   },
   {
     title: 'What we never do',

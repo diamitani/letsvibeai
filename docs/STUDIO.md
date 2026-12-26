@@ -4,7 +4,8 @@ Studio is the in-browser app builder: describe an app, see it run, change it by 
 
 ## Turn it on
 
-1. Add credit to AI Gateway for the Vercel team, and set a budget there.
+1. Give Studio an AI service. Free: see "Free AI through OpenRouter" below. Paid: add AI Gateway credit for the Vercel team
+   and set a budget there.
 2. Database: **done** on December 26, 2026. For a new database, run `supabase/migrations/20261226000000_studio.sql`.
 3. Join free on the live site, then make that account an organizer:
    `insert into lv_admins (user_id) select id from auth.users where email = 'you@example.com';`
@@ -13,6 +14,29 @@ Studio is the in-browser app builder: describe an app, see it run, change it by 
 
 To turn it off: untick "Building is switched on" in `/admin` (instant, stops AI spending), or remove
 `NEXT_PUBLIC_STUDIO` and redeploy (hides Studio completely).
+
+## Free AI through OpenRouter
+
+1. Make an account at openrouter.ai and create an API key (Keys page). Never paste it into a chat or a code file.
+2. In Vercel, add it as a sensitive variable named `OPENROUTER_API_KEY` for Production, then redeploy.
+
+While that variable is set, Studio uses OpenRouter and only the free models in `src/lib/studio-server.ts`
+(change them with `OPENROUTER_MODELS`). It asks OpenRouter to skip hosts that train on what people type.
+
+Limits of the free tier, checked December 26, 2026
+([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)):
+
+| Credit ever bought | Requests a minute | Requests a day |
+| --- | --- | --- |
+| Less than $10 | 20 | 50 |
+| $10 or more | 20 | 1,000 |
+
+The limit is for the whole site, not per person. One build is one request; a change that has to be redone is two.
+When it runs out, learners see a message and their build is given back.
+
+**Do not sell the monthly plan on free models.** 50 requests a day cannot deliver 50 builds a day to each paying member,
+and free models can change or disappear without notice. Before turning payments on, remove `OPENROUTER_API_KEY` and use
+AI Gateway credit, or point `OPENROUTER_MODELS` at paid models.
 
 ## How it works
 
@@ -81,4 +105,4 @@ Add an entry to `skills` in `src/lib/studio.ts` with an id, a label, a short hin
 
 ## Test
 
-`node --test tests/studio.cjs tests/billing.cjs`
+`node --test tests/studio.cjs tests/studio-server.cjs tests/billing.cjs`

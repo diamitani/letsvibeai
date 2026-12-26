@@ -15,6 +15,7 @@ const LIMIT_TEXT: Record<string, string> = {
   free_used: 'You have used your free builds. Get the monthly plan to keep building. Editing the code by hand, downloading and publishing stay free.',
   user_limit: 'You have used all your builds for today. They reset at midnight UTC. You can still edit the code by hand, download and publish.',
   site_limit: 'Studio has reached its community limit for today. Your work is saved. Builds reset at midnight UTC.',
+  tokens_used: 'You have used this month’s tokens. They refill when your plan renews. You can still edit the code by hand, download and publish.',
   signed_out: 'Your session ended. Sign in again, then retry.',
   off: 'Studio builds are paused right now. Your work is saved.',
 };
@@ -97,23 +98,35 @@ export async function POST(req: Request) {
         last = Date.now();
         send({ type: 'progress', chars: soFar.length, tail: soFar.slice(-600) });
       };
+      // Members get the paid model. Every call is counted against their monthly tokens.
+      let tokens = 0;
+      const use = { paid: Boolean(spend.paid), onTokens: (n: number) => { tokens += n; } };
+      const count = async () => {
+        if (!tokens) return;
+        const n = tokens;
+        tokens = 0;
+        const { error } = await db.rpc('lv_studio_use_tokens', { p_tokens: n });
+        if (error) console.error('studio token count failed', error.message);
+      };
       try {
         const signal = AbortSignal.timeout(280_000);
         const messages = buildMessages({ message, html, history, error: appError, skills: ask ? [] : chosen, ask });
         if (ask) {
-          const answer = (await askModel(key, messages, () => {}, signal)).trim();
+          const answer = (await askModel(key, messages, () => {}, signal, use)).trim();
+          await count();
           if (!answer) await giveBack('No answer came back. Please ask again.');
           else send({ type: 'answer', text: answer.slice(0, 4000), remaining: spend.remaining });
           return;
         }
-        let result = readReply(await askModel(key, messages, progress, signal), html);
+        let result = readReply(await askModel(key, messages, progress, signal, use), html);
         if (!result.ok && result.reason === 'edit_failed') {
           // The edit did not match the file. Ask once for the whole file instead.
           const again = messages.map((m) => ({ ...m }));
           again[again.length - 1].content += '\n\nReply with the complete <app> file this time, not <edit> blocks.';
           send({ type: 'progress', chars: 0, tail: '' });
-          result = readReply(await askModel(key, again, progress, signal), html);
+          result = readReply(await askModel(key, again, progress, signal, use), html);
         }
+        await count();
         if (!result.ok) {
           const text = result.reason === 'declined' && result.summary ? result.summary : REPLY_TEXT[result.reason];
           if (result.reason === 'declined') send({ type: 'error', message: text, remaining: spend.remaining });
@@ -133,6 +146,7 @@ export async function POST(req: Request) {
         }
       } catch (e) {
         console.error('studio build failed', e instanceof Error ? e.message : e);
+        await count();
         await giveBack(MODEL_TEXT[e instanceof ModelError ? e.kind : 'failed']);
       } finally {
         try { controller.close(); } catch {}

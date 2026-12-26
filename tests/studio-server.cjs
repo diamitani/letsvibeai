@@ -45,3 +45,21 @@ test('the daily free limit is told apart from a busy minute', async () => {
   assert.equal(await kind(stream(say('half'), { error: { code: 429, message: 'Rate limit exceeded' } })), 'busy');
   assert.equal(await kind(http(404, 'No endpoints found matching your data policy')), 'failed');
 });
+
+test('members get the paid model and every call is counted', async () => {
+  let sent;
+  const counted = [];
+  const reply = stream(say('done'), { choices: [], usage: { total_tokens: 1234 } });
+  const S = load({ OPENROUTER_API_KEY: 'or' }, async (url, init) => { sent = JSON.parse(init.body); return reply(); });
+  await S.askModel('or', [{ role: 'user', content: 'hi' }], () => {}, undefined, { paid: true, onTokens: (n) => counted.push(n) });
+  assert.deepEqual(sent.models, ['anthropic/claude-haiku-5.5']);
+  assert.deepEqual(counted, [1234]);
+});
+
+test('a reply that is cut off is still counted', async () => {
+  const counted = [];
+  const reply = stream(say('x'.repeat(400)), { error: { code: 502, message: 'provider dropped' } });
+  const S = load({ OPENROUTER_API_KEY: 'or' }, reply);
+  await assert.rejects(S.askModel('or', [{ role: 'user', content: 'y'.repeat(400) }], () => {}, undefined, { paid: true, onTokens: (n) => counted.push(n) }));
+  assert.deepEqual(counted, [200]);
+});

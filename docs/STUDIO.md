@@ -6,7 +6,7 @@ Studio is the in-browser app builder: describe an app, see it run, change it by 
 
 1. Give Studio an AI service. Free: see "Free AI through OpenRouter" below. Paid: add AI Gateway credit for the Vercel team
    and set a budget there.
-2. Database: **done** on December 26, 2026. For a new database, run `supabase/migrations/20261226000000_studio.sql`.
+2. Database: run both files in `supabase/migrations` whose names end in `studio.sql` and `studio_tokens.sql`, in that order.
 3. Join free on the live site, then make that account an organizer:
    `insert into lv_admins (user_id) select id from auth.users where email = 'you@example.com';`
 4. In Vercel, set `NEXT_PUBLIC_STUDIO=1` for Production, then redeploy.
@@ -33,23 +33,33 @@ What we saw on December 26, 2026, building the sample apps with real free models
 | Flint | No output in 280 seconds | No |
 | NVIDIA Nemotron | Built working apps | **No.** [NVIDIA's terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) allow trial use only |
 
-So free models alone are not dependable yet. To keep Studio answering, set `OPENROUTER_MODELS` to the free ones
-followed by a low-cost paid model, which charges your OpenRouter credit only when the free ones are busy.
+So free models alone are not dependable. That matters for the free tries only, because members do not use them.
 
-Limits of the free tier, checked December 26, 2026
-([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)):
+### What a plan buys: tokens
 
-| Credit ever bought | Requests a minute | Requests a day |
+A token is a small piece of text, about four characters. AI services charge by the token.
+
+| Who | AI used | Who pays the AI |
 | --- | --- | --- |
-| Less than $10 | 20 | 50 |
-| $10 or more | 20 | 1,000 |
+| Free tries (3 builds) | `OPENROUTER_MODELS`, free by default | Nobody |
+| Members ($19 a month, or an access code) | `OPENROUTER_PAID_MODELS`, default `anthropic/claude-haiku-5.5` | Your OpenRouter credit |
 
-The limit is for the whole site, not per person. One build is one request; a change that has to be redone is two.
-When it runs out, learners see a message and their build is given back.
+Each member gets **3,000,000 tokens a month**. Every build and question is counted, and the workspace shows what is left.
+Card members refill when the plan renews. Code members refill on the first of the month. To change the amount, edit
+`plan_tokens` in the `lv_studio_limits` table in Supabase, and `studioPlan.tokens` in `src/lib/site.ts` to match.
 
-**Do not sell the monthly plan on free models.** 50 requests a day cannot deliver 50 builds a day to each paying member,
-and free models can change or disappear without notice. Before turning payments on, remove `OPENROUTER_API_KEY` and use
-AI Gateway credit, or point `OPENROUTER_MODELS` at paid models.
+One real test build of a new app used 16,033 tokens. At the default model's price on December 26, 2026
+($0.10 per million read, $0.50 per million written) that is under one cent, and a member who used every token would cost
+at most about $1.50. A single request over 100,000 tokens costs five times as much; normal apps are far smaller.
+
+**Keep credit in the OpenRouter account.** With no credit, members see "Studio is out of building credit". Turn on
+automatic top-up there before selling.
+
+To let free tries fall back to the paid model when free ones are busy, set `OPENROUTER_MODELS` to
+`z-ai/glm-5.3:free,google/gemma-4-31b-it:free,anthropic/claude-haiku-5.5`. Each try that falls back costs under a cent.
+
+Free models also have a daily request limit for the whole site: 50 if your account ever bought less than $10 of credit,
+1,000 otherwise ([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)).
 
 ## How it works
 
@@ -59,12 +69,13 @@ AI Gateway credit, or point `OPENROUTER_MODELS` at paid models.
 | Connection to the AI model | `src/lib/studio-server.ts` |
 | Build request: check limit, call model, save version | `src/app/api/studio/build/route.ts` |
 | Screens | `src/app/studio`, `src/app/p`, `src/app/b`, `src/app/admin` |
-| Data, limits and access rules | the migration above |
+| Data, limits and access rules | `supabase/migrations` |
 
 - Each app is one HTML file, saved as numbered versions.
 - Apps run in a sandboxed frame. They cannot read a visitor's LetsVibeAI account, load the network or open other pages.
   What people type into an app is stored in their own browser.
-- Courses are free. Studio gives everyone 3 free builds in total, then it is a monthly plan with 50 builds a day.
+- Courses are free. Studio gives everyone 3 free builds in total, then it is a monthly plan that buys 3 million AI tokens
+  a month, with at most 50 builds a day.
   All free members together share 300 a day. Limits are enforced in the database and can be changed in `/admin`.
 - Failed builds are given back: up to 3 a day on a plan, 3 in total when free.
 - Access codes made in `/admin` raise a person's daily limit for a set number of days.
@@ -98,7 +109,7 @@ What happens on its own:
 
 | Event | Result |
 | --- | --- |
-| Paid or renewed | 50 builds a day |
+| Paid or renewed | A fresh 3 million tokens |
 | Cancelled | Works until the paid month ends |
 | Card fails | A week of grace while Stripe retries, with a message to update the card |
 | Refunded in full, disputed or reported as fraud | Plan ends at once |

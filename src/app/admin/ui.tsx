@@ -7,7 +7,7 @@ import { rpc } from '@/lib/studio-client';
 
 interface Overview {
   limits: { enabled: boolean; free_builds: number; plan_daily: number; global_daily: number };
-  learners: number; active_7d: number; projects: number; published: number; portfolios: number; subscribers: number; code_members: number;
+  learners: number; active_7d: number; projects: number; published: number; portfolios: number; subscribers: number; code_members: number; tokens_30d: number;
   days: { day: string; builds: number }[];
   apps: { slug: string; title: string; published_at: string | null; removed: boolean }[];
   codes: { code: string; label: string; daily_builds: number; days: number; uses: number; used: number; started: number; shipped: number }[];
@@ -46,7 +46,7 @@ export function AdminClient() {
       </div>
 
       <dl className="card grid grid-cols-2 gap-y-6 p-6 sm:grid-cols-3 lg:grid-cols-7">
-        {([['Builders', data.learners], ['Active, 7 days', data.active_7d], ['Apps made', data.projects], ['Apps live', data.published], ['Public pages', data.portfolios], ['Monthly members', data.subscribers], ['Code members', data.code_members]] as const).map(([l, n]) => (
+        {([['Builders', data.learners], ['Active, 7 days', data.active_7d], ['Apps made', data.projects], ['Apps live', data.published], ['Public pages', data.portfolios], ['Monthly members', data.subscribers], ['Code members', data.code_members], ['AI tokens, 30 days', data.tokens_30d]] as const).map(([l, n]) => (
           <div key={l}><dt className="text-sm text-muted">{l}</dt><dd className="text-3xl font-bold tracking-tight tabular-nums">{n.toLocaleString('en-US')}</dd></div>
         ))}
       </dl>

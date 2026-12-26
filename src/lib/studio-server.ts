@@ -1,16 +1,19 @@
 // Server-only: talks to the AI model for Studio. Two services work:
-//   * OpenRouter, used whenever OPENROUTER_API_KEY is set. By default only free models.
+//   * OpenRouter, used whenever OPENROUTER_API_KEY is set. Free tries use free models; members use a paid one.
 //   * Vercel AI Gateway otherwise (paid credit). On Vercel it signs in by itself.
 // No key is stored in the code.
 
 const list = (value: string) => value.split(',').map((m) => m.trim()).filter(Boolean);
 
-function service() {
+function service(paid = false) {
   const openRouter = process.env.OPENROUTER_API_KEY;
   if (openRouter) {
     // Tried in order: if one is busy or down, OpenRouter moves to the next. It accepts three.
     // NVIDIA's free models are left out on purpose: their terms allow trial use only, not a live site.
-    const models = list(process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free').slice(0, 3);
+    // Members have paid for tokens, so they get a paid model that answers reliably.
+    const models = list(paid
+      ? process.env.OPENROUTER_PAID_MODELS || 'anthropic/claude-haiku-5.5'
+      : process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free').slice(0, 3);
     return {
       key: openRouter,
       base: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
@@ -21,7 +24,7 @@ function service() {
   return {
     key: process.env.AI_GATEWAY_API_KEY,
     base: process.env.AI_GATEWAY_BASE_URL || 'https://ai-gateway.vercel.sh/v1',
-    body: { model: process.env.STUDIO_MODEL || 'anthropic/claude-haiku-5.5', max_tokens: 40_000 },
+    body: { model: process.env.STUDIO_MODEL || 'anthropic/claude-haiku-5.5', max_tokens: 40_000, stream_options: { include_usage: true } },
   };
 }
 
@@ -44,14 +47,18 @@ function kindOf(status: number, detail: string) {
   return status === 503 ? 'busy' : 'failed';
 }
 
-/** Ask the model for a reply, calling onText with the full text so far as it arrives. */
+/**
+ * Ask the model for a reply, calling onText with the full text so far as it arrives.
+ * `paid` picks the members' model. onTokens reports what the call used, even if it failed part way.
+ */
 export async function askModel(
   key: string,
   messages: { role: string; content: string }[],
   onText: (soFar: string) => void,
   signal: AbortSignal,
+  { paid = false, onTokens }: { paid?: boolean; onTokens?: (tokens: number) => void } = {},
 ): Promise<string> {
-  const { base, body } = service();
+  const { base, body } = service(paid);
   const res = await fetch(`${base}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
@@ -67,12 +74,14 @@ export async function askModel(
   const decoder = new TextDecoder();
   let buffer = '';
   let text = '';
+  let used = 0;
   const readLine = (line: string) => {
     if (!line.startsWith('data:')) return;
     const data = line.slice(5).trim();
     if (!data || data === '[DONE]') return;
-    let chunk: { error?: { code?: number | string; message?: string }; choices?: { delta?: { content?: string } }[] };
+    let chunk: { error?: { code?: number | string; message?: string }; choices?: { delta?: { content?: string } }[]; usage?: { total_tokens?: number } };
     try { chunk = JSON.parse(data); } catch { return; }
+    if (chunk.usage?.total_tokens) used = chunk.usage.total_tokens;
     if (chunk.error) {
       const detail = `gateway stream: ${chunk.error.message || 'unknown'}`;
       throw new ModelError(kindOf(Number(chunk.error.code) || 0, detail), detail);
@@ -80,12 +89,18 @@ export async function askModel(
     const part = chunk.choices?.[0]?.delta?.content;
     if (part) { text += part; onText(text); }
   };
-  for (;;) {
-    const { done, value } = await reader.read();
-    buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = done ? '' : lines.pop() || '';
-    lines.forEach(readLine);
-    if (done) return text;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = done ? '' : lines.pop() || '';
+      lines.forEach(readLine);
+      if (done) return text;
+    }
+  } finally {
+    // If the service never sent a count (a cut-off reply), estimate about four characters to a token.
+    if (!used && text) used = Math.ceil((messages.reduce((n, m) => n + m.content.length, 0) + text.length) / 4);
+    if (used) onTokens?.(used);
   }
 }

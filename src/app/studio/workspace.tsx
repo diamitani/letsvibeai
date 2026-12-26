@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { studioOn } from '@/lib/site';
 import { MAX_HTML, fileName, handoffPrompt } from '@/lib/studio';
-import { build, loadProject, rpc, type Access, type Project, type Version } from '@/lib/studio-client';
+import { build, loadProject, rpc, type Access, type Project, type Version, tokenText } from '@/lib/studio-client';
 import { AppFrame } from '@/components/studio/AppFrame';
 import { BuildProgress } from '@/components/studio/BuildProgress';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
@@ -122,19 +122,22 @@ function Workspace({ id }: { id: string }) {
   const [pane, setPane] = useState<'chat' | 'app'>('app');
   const [publishing, setPublishing] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [paid, setPaid] = useState(false);
+  const [tokens, setTokens] = useState<Access['tokens']>(null);
   const [upgrade, setUpgrade] = useState(false);
   const [failed, setFailed] = useState('');
   const chatEnd = useRef<HTMLDivElement>(null);
 
+  const loadAccess = useCallback(() => {
+    rpc<Access>('lv_studio_my_access').then((a) => { setRemaining(a.remaining); setTokens(a.tokens); }, () => {});
+  }, []);
   const load = useCallback(async () => {
     const { project: p, versions: v } = await loadProject(id);
     setProject(p); setVersions(v); setShowing(v[v.length - 1].n);
   }, [id]);
   useEffect(() => {
     load().catch((e: Error) => setFailed(e.message));
-    rpc<Access>('lv_studio_my_access').then((a) => { setRemaining(a.remaining); setPaid(Boolean(a.paid)); }, () => {});
-  }, [load]);
+    loadAccess();
+  }, [load, loadAccess]);
   useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }); }, [versions.length, answers.length, busy]);
 
   const latest = versions[versions.length - 1];
@@ -149,6 +152,7 @@ function Workspace({ id }: { id: string }) {
     const r = await build({ projectId: id, message: text, skills: picked, mode: asking ? 'ask' : 'build', ...extra }, setProgress);
     setBusy(null);
     if (typeof r.remaining === 'number') setRemaining(r.remaining);
+    loadAccess();
     if (r.type === 'error') { setProblem(r.message); setUpgrade(Boolean(r.upgrade)); setPane('chat'); return; }
     if (r.type === 'answer') { setAnswers((a) => [...a, { q: text, a: r.text }]); setMessage(''); return; }
     setAppError(''); setMessage(''); setPicked([]);
@@ -211,7 +215,7 @@ function Workspace({ id }: { id: string }) {
             <div role="group" aria-label="Mode" className="mb-2 flex items-center gap-1">
               <button type="button" aria-pressed={!ask} onClick={() => setAsk(false)} className={toggle(!ask)}>Build</button>
               <button type="button" aria-pressed={ask} onClick={() => setAsk(true)} className={toggle(ask)}>Ask</button>
-              {remaining !== null && <span className="ml-auto text-xs text-muted">{remaining} {paid ? 'left today' : 'free left'}</span>}
+              {remaining !== null && <span className="ml-auto text-xs text-muted">{tokens ? `${tokenText(tokens.left)} tokens left` : `${remaining} free left`}</span>}
             </div>
             <PromptBox value={message} onChange={setMessage} onSubmit={() => void send(message.trim())} busy={Boolean(busy)} label={ask ? 'Ask about your app' : 'Describe a change'} placeholder={ask ? 'How does the total get worked out?' : 'Make the headline bigger and add a search box'} submitLabel={ask ? 'Ask' : 'Build'} picked={ask ? undefined : picked} onPick={ask ? undefined : setPicked} />
           </div>

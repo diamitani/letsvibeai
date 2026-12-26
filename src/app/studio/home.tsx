@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { starters } from '@/lib/studio';
 import { IDEA_KEY, billingOn, studioOn } from '@/lib/site';
-import { billing, build, deleteProject, listProjects, rpc, type Access, type Project } from '@/lib/studio-client';
+import { billing, build, deleteProject, listProjects, rpc, tokenText, type Access, type Project } from '@/lib/studio-client';
 import { PromptBox } from '@/components/studio/PromptBox';
 import { BuildProgress } from '@/components/studio/BuildProgress';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
@@ -19,9 +19,9 @@ const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 
 /** One plain sentence on what this person has. */
 function planText(a: Access) {
   if (a.card?.status === 'past_due') return 'Your last card payment did not go through. Update your card to keep your plan.';
-  if (a.card?.active && a.card.period_end) return `Studio monthly: ${a.plan_daily} builds a day. ${a.card.ending ? 'Ends' : 'Renews'} ${day(a.card.period_end)}.`;
-  if (a.paid) return `${a.paid.label}: ${a.paid.daily_builds} builds a day until ${day(a.paid.expires_at)}.`;
-  return `Everyone gets ${a.free_builds} free ${a.free_builds === 1 ? 'build' : 'builds'} to try Studio. The monthly plan gives you ${a.plan_daily} a day. Courses, editing code by hand, downloading and publishing are always free.`;
+  if (a.card?.active && a.card.period_end) return `Studio monthly: ${tokenText(a.plan_tokens)} AI tokens a month, up to ${a.plan_daily} builds a day. ${a.card.ending ? 'Ends' : 'Renews'} ${day(a.card.period_end)}.`;
+  if (a.paid) return `${a.paid.label}: up to ${a.paid.daily_builds} builds a day until ${day(a.paid.expires_at)}.`;
+  return `Everyone gets ${a.free_builds} free ${a.free_builds === 1 ? 'build' : 'builds'} to try Studio. The monthly plan buys you ${tokenText(a.plan_tokens)} AI tokens every month. Courses, editing code by hand, downloading and publishing are always free.`;
 }
 
 function AccessPanel({ access, refresh }: { access: Access; refresh: () => void }) {
@@ -37,7 +37,15 @@ function AccessPanel({ access, refresh }: { access: Access; refresh: () => void 
   };
   return (
     <section className="card p-5 sm:p-6" aria-labelledby="access">
-      <h2 id="access" className="font-bold tracking-tight">{access.remaining} {access.paid ? '' : 'free '}{access.remaining === 1 ? 'build' : 'builds'} left{access.paid ? ' today' : ''}</h2>
+      <h2 id="access" className="font-bold tracking-tight">
+        {access.tokens ? `${tokenText(access.tokens.left)} of ${tokenText(access.tokens.limit)} tokens left` : `${access.remaining} free ${access.remaining === 1 ? 'build' : 'builds'} left`}
+      </h2>
+      {access.tokens && (
+        <>
+          <progress className="mt-3 h-2 w-full accent-[#1D4ED8]" max={access.tokens.limit} value={access.tokens.left} aria-label="Tokens left" />
+          <p className="mt-1 text-xs text-muted">Refills {day(`${access.tokens.resets}T12:00:00Z`)}. A new app uses about 16K. {access.remaining} builds left today.</p>
+        </>
+      )}
       <p className="mt-1 text-sm text-muted">
         {planText(access)}
       </p>

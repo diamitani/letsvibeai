@@ -5,8 +5,9 @@ Studio is the in-browser app builder: describe an app, see it run, change it by 
 ## Turn it on
 
 1. Add credit to AI Gateway for the Vercel team, and set a budget there.
-2. Run `supabase/migrations/20261226000000_studio.sql` on the LetsVibeAI database.
-3. Make yourself an organizer: `insert into lv_admins (user_id) select id from auth.users where email = 'you@example.com';`
+2. Database: **done** on December 26, 2026. For a new database, run `supabase/migrations/20261226000000_studio.sql`.
+3. Join free on the live site, then make that account an organizer:
+   `insert into lv_admins (user_id) select id from auth.users where email = 'you@example.com';`
 4. In Vercel, set `NEXT_PUBLIC_STUDIO=1` for Production, then redeploy.
 5. Build one app, publish it, and check `/admin`.
 

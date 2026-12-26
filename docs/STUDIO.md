@@ -29,6 +29,8 @@ To turn it off: untick "Building is switched on" in `/admin` (instant, stops AI 
 - Limits are enforced in the database. Default: 10 builds a person a day, 300 a day for all free members together.
   Failed builds are given back, up to 3 a day.
 - Access codes made in `/admin` raise a person's daily limit for a set number of days.
+- Running an event? Make an access code for the room first. A full room can pass the free daily total, and people with a code
+  are not stopped by it.
 
 ## Add a skill
 

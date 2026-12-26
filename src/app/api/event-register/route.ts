@@ -3,7 +3,8 @@ import { callRpc, rateLimited } from '@/lib/event-api';
 import { cleanText, getEvent, registrationOpen, validEmail } from '@/lib/events';
 
 export async function POST(req: Request) {
-  if (rateLimited(req, 'event-register', 8)) {
+  // One venue shares one address, so leave room for sign-ups at the door.
+  if (rateLimited(req, 'event-register', 150)) {
     return NextResponse.json({ ok: false, error: 'rate_limited' }, { status: 429 });
   }
 

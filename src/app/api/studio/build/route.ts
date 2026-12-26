@@ -35,7 +35,8 @@ export async function POST(req: Request) {
   const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const key = gatewayKey(req);
   if (process.env.NEXT_PUBLIC_STUDIO !== '1' || !url || !anon || !key) return fail(503, 'Studio is not switched on yet.');
-  if (rateLimited(req, 'studio-build', 60)) return fail(429, 'Too many requests. Wait a few minutes.');
+  // Counts everyone on one Wi-Fi together, so it must fit a full workshop. The database sets each person's limit.
+  if (rateLimited(req, 'studio-build', 1000)) return fail(429, 'Too many requests. Wait a few minutes.');
 
   const session = req.headers.get('authorization')?.match(/^Bearer ([a-zA-Z0-9._-]{20,4000})$/)?.[1];
   if (!session) return fail(401, 'Sign in to build.');

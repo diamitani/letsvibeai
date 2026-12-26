@@ -5,6 +5,7 @@ import { VideoPlayer } from '@/components/VideoPlayer';
 import { CourseProgressBar } from '@/components/LessonProgress';
 import { catalog, courseMinutes, getCourse, hoursLabel, posterSrc, videoSrc } from '@/lib/catalog';
 import { pageMeta } from '@/lib/seo';
+import { studioOn } from '@/lib/site';
 
 export function generateStaticParams() {
   return catalog.map((c) => ({ slug: c.slug }));
@@ -128,6 +129,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <h2 className="text-sm font-bold uppercase tracking-wider text-muted">Who it’s for</h2>
             <p className="mt-3 text-sm leading-6 text-ink/80">{course.whoFor}</p>
           </div>
+          {studioOn && (
+            <div>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-muted">Practice</h2>
+              <p className="mt-3 text-sm leading-6 text-ink/80">Turn what you learn here into a working app. Your first builds are free.</p>
+              <Link href="/studio" className="btn-ghost mt-3">Open Studio</Link>
+            </div>
+          )}
         </aside>
       </div>
     </div>

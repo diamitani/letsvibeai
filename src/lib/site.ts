@@ -23,16 +23,49 @@ export const site = {
   ],
 };
 
-export const nav = [
-  { label: 'Path', href: '/paths' },
-  { label: 'Dashboard', href: '/dashboard' },
-  { label: 'Courses', href: '/courses' },
-  { label: 'News', href: '/news' },
-  { label: 'Videos', href: '/videos' },
-  { label: 'Library', href: '/library' },
-  { label: 'Resources', href: '/resources' },
-  { label: 'Workshops', href: '/workshops' },
-  { label: 'Blog', href: '/blog' },
+// Studio (the in-browser app builder) stays hidden until this is set to 1 in Vercel.
+export const studioOn = process.env.NEXT_PUBLIC_STUDIO === '1';
+// Where the home page leaves an idea for Studio to pick up.
+export const IDEA_KEY = 'lv_studio_idea';
+
+// The monthly Studio plan. The price must match the Stripe price, and the builds must match
+// "Builds a day on the monthly plan" in /admin. Checkout refuses to open if the price differs.
+export const studioPlan = { price: 19, dailyBuilds: 50 };
+// Card checkout stays hidden until this is set to 1 in Vercel. Until then people are sent to the contact form.
+export const billingOn = studioOn && process.env.NEXT_PUBLIC_STUDIO_BILLING === '1';
+
+export interface NavItem { label: string; href: string; hint: string }
+export type NavEntry = { label: string; href: string } | { label: string; items: NavItem[] };
+
+export const nav: NavEntry[] = [
+  {
+    label: 'Learn',
+    items: [
+      { label: 'Courses', href: '/courses', hint: 'Every course, free' },
+      { label: 'Path', href: '/paths', hint: 'What to take, in what order' },
+      { label: 'Videos', href: '/videos', hint: 'Short video lessons' },
+      { label: 'Library', href: '/library', hint: 'Prompts and building blocks' },
+      { label: 'Resources', href: '/resources', hint: 'Guides, checklists and templates' },
+    ],
+  },
+  {
+    label: 'Build',
+    items: [
+      ...(studioOn ? [{ label: 'Studio', href: '/studio', hint: 'Describe an app and get it working' }] : []),
+      { label: 'Agent lab', href: '/lab', hint: 'Plan and test an AI agent' },
+      { label: 'Portfolio', href: '/portfolio', hint: 'What you have made' },
+      { label: 'Dashboard', href: '/dashboard', hint: 'Your progress and next step' },
+    ],
+  },
+  {
+    label: 'Community',
+    items: [
+      { label: 'Events', href: '/events', hint: 'Vibe-a-thons and meetups' },
+      { label: 'Workshops', href: '/workshops', hint: 'Live training and mentorship' },
+      { label: 'News', href: '/news', hint: 'What changed in AI' },
+      { label: 'Blog', href: '/blog', hint: 'Lessons from building' },
+    ],
+  },
   { label: 'Enterprise', href: '/enterprise' },
   { label: 'Pricing', href: '/pricing' },
 ];
@@ -64,7 +97,7 @@ export const offers = [
     badge: 'Organizations',
     badgeIcon: 'users',
     title: 'Team & Workforce Workshops',
-    description: 'Custom training that gets your company, startup, or public-service team directing AI agents.',
+    description: 'Custom training that gets your company, startup, or public-service team directing AI agents, including a private team Vibe-a-thon where your team builds a real internal tool in a day.',
     format: 'Custom Institutional Program',
     href: '/contact?topic=Team%20Workshop',
     art: 'building',
@@ -205,10 +238,30 @@ export const plans = [
       'Knowledge checks with instant feedback',
       'The full Toolkit: 11 blocks, 11 docs, prompt library',
       'Progress saved to your account (and in this browser)',
+      ...(studioOn ? ['A few free Studio builds to try it, plus a public portfolio'] : []),
     ],
     cta: 'Start Learning',
     href: '/courses/vibe-coding',
   },
+  ...(studioOn
+    ? [{
+        name: 'Studio',
+        tagline: 'Build real apps by describing them.',
+        price: `$${studioPlan.price}`,
+        per: '/ month',
+        featured: false,
+        badge: 'App builder',
+        features: [
+          `${studioPlan.dailyBuilds} builds a day`,
+          'Change, publish and share every app',
+          'Expert skills, Ask mode and full version history',
+          'Take your code with you, or move to Lovable, v0 or Google AI Studio',
+          'Cancel any time',
+        ],
+        cta: 'Get Studio',
+        href: '/studio',
+      }]
+    : []),
   {
     name: 'Live Cohort',
     tagline: 'Six weeks of building with a guide and a group.',
@@ -238,6 +291,7 @@ export const plans = [
       'Role-based learning paths',
       'Capstone projects on your own use cases',
       'Progress reporting for program leads',
+      ...(studioOn ? ['Studio seats for your group, with more daily builds for everyone'] : []),
     ],
     cta: 'Talk to Us',
     href: '/contact?topic=Teams%20%26%20Programs',

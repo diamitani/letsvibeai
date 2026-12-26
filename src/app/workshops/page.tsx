@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { offers, site } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
 
@@ -14,6 +15,9 @@ export default function WorkshopsPage() {
       <h1 className="mt-3 text-display">Workshops & Private Mentorship</h1>
       <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">
         The curriculum is 100% free online. When you want a live room, 1:1 project coaching or private workforce training for your team, explore our programs.
+      </p>
+      <p className="mt-6 rounded-2xl border border-line bg-mist p-5 text-sm leading-6 text-ink">
+        <strong>Prefer free?</strong> Our <Link href="/events" className="font-semibold text-signal underline">Vibe-a-thons</Link> are free build days in Chicago, with mentors and a live project to show at the end.
       </p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {offers.map((o) => (

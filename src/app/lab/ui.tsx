@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
 import { useLabState } from '@/lib/lab';
 import { labOne } from '@/lib/missions';
+import { studioOn } from '@/lib/site';
 
 const MODELS = ['Claude Sonnet', 'GPT-4o', 'Gemini 2.5 Pro', 'Grok 4'];
 const TOOLS = ['Web search', 'File writer', 'Image generation', 'Code runner'];
@@ -196,6 +197,12 @@ export function LabClient() {
         <Setup uid={uid} />
         <LabOne uid={uid} />
       </div>
+      {studioOn && (
+        <div className="card mt-10 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
+          <p className="max-w-2xl text-sm leading-6"><strong className="block text-base">Want a working app you can click?</strong> Studio builds one from your description and gives you a link to share. This page is for planning and testing AI agents.</p>
+          <Link href="/studio" className="btn-primary">Open Studio</Link>
+        </div>
+      )}
     </div>
   );
 }

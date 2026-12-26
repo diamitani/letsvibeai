@@ -6,7 +6,8 @@ import { NewsStrip } from '@/components/NewsStrip';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { catalog, posterSrc, readingCatalog, totalVideoLessons, videoCourses, videoMinutesTotal } from '@/lib/catalog';
-import { faqs, offers, processSteps, site } from '@/lib/site';
+import { faqs, offers, processSteps, site, studioOn } from '@/lib/site';
+import { StudioSection } from '@/components/studio/StudioSection';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -57,6 +58,11 @@ export default function HomePage() {
             <Link href="/courses" className="btn-ghost !px-7 !py-3.5 text-base">
               Explore courses
             </Link>
+            {studioOn && (
+              <Link href="#studio" className="btn-ghost !px-7 !py-3.5 text-base">
+                Build an app
+              </Link>
+            )}
           </div>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
             {['No experience needed', 'Every course is free', 'Finish with a real app, shipped'].map((t) => (
@@ -148,6 +154,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Studio: practice what the courses teach */}
+      {studioOn && <StudioSection />}
 
       {/* How it works */}
       <section className="border-y border-line bg-white py-16 sm:py-20">

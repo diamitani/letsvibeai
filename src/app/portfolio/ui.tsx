@@ -6,6 +6,8 @@ import { useAuth } from '@/lib/auth';
 import { portfolioText } from '@/lib/agent-builder';
 import { entryId, projectUrl, readPortfolio, removePortfolio, type SavedEntry } from '@/lib/builder-portfolio';
 import { projectChallenges } from '@/lib/project-challenges';
+import { studioOn } from '@/lib/site';
+import { PublicPage } from './public-page';
 
 function download(text:string,name:string) { const url=URL.createObjectURL(new Blob([text],{type:'text/plain'})); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
 
@@ -48,8 +50,8 @@ export function Portfolio() {
   const { user, ready, openAuth } = useAuth();
   return <main className="wrap py-10 sm:py-14">
     <header className="hero-bg relative isolate overflow-hidden rounded-[28px] p-6 text-white shadow-card sm:p-10"><div aria-hidden className="ribbons opacity-60" />
-      <div className="relative flex flex-wrap items-end justify-between gap-6"><div className="min-w-0"><p className="eyebrow inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5"><FolderKanban size={15} /> Build journal</p><h1 className="mt-4 text-4xl font-bold tracking-[-.05em] sm:text-5xl">My portfolio</h1><p className="mt-3 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">Keep the project, the process and the proof together.</p><p className="mt-4 flex items-center gap-2 text-xs text-white/80"><LockKeyhole size={14} aria-hidden /> In this browser. Not published or synced.</p></div>
+      <div className="relative flex flex-wrap items-end justify-between gap-6"><div className="min-w-0"><p className="eyebrow inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5"><FolderKanban size={15} /> Build journal</p><h1 className="mt-4 text-4xl font-bold tracking-[-.05em] sm:text-5xl">My portfolio</h1><p className="mt-3 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">Keep the project, the process and the proof together.</p><p className="mt-4 flex items-center gap-2 text-xs text-white/80"><LockKeyhole size={14} aria-hidden /> {studioOn ? 'Your builds stay in this browser. Only Studio apps you publish are public.' : 'In this browser. Not published or synced.'}</p></div>
         {user?<Link href="/lab#agent-builder" className="btn bg-white text-ink hover:bg-blue-50"><Plus size={16} aria-hidden /> Start a project</Link>:ready?<button type="button" className="btn bg-white text-ink hover:bg-blue-50" onClick={()=>openAuth('signin')}>Sign in to view</button>:<p className="text-sm text-white/80">Checking your account…</p>}</div>
-    </header>{user && <Entries key={user.id} uid={user.id} />}
+    </header>{user && <Entries key={user.id} uid={user.id} />}{user && studioOn && <PublicPage key={`public-${user.id}`} />}
   </main>;
 }

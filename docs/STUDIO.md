@@ -6,7 +6,8 @@ Studio is the in-browser app builder: describe an app, see it run, change it by 
 
 1. Give Studio an AI service. Free: see "Free AI through OpenRouter" below. Paid: add AI Gateway credit for the Vercel team
    and set a budget there.
-2. Database: run both files in `supabase/migrations` whose names end in `studio.sql` and `studio_tokens.sql`, in that order.
+2. Database: **done** on December 27, 2026. For a new database, run the two files in `supabase/migrations` ending in
+   `_studio.sql` and then `_studio_tokens.sql`.
 3. Join free on the live site, then make that account an organizer:
    `insert into lv_admins (user_id) select id from auth.users where email = 'you@example.com';`
 4. In Vercel, set `NEXT_PUBLIC_STUDIO=1` for Production, then redeploy.

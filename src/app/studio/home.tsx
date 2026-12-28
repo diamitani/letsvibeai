@@ -63,6 +63,7 @@ function AccessPanel({ access, refresh }: { access: Access; refresh: () => void 
         <input id="code" className="input min-w-0 !py-2.5" placeholder="Access code" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} />
         <button className="btn-ghost shrink-0 !py-2.5" disabled={!code.trim()}>Add code</button>
       </form>
+      <p className="mt-2 text-xs leading-5 text-muted">Whoever runs your group sees totals and the apps you publish, never your email or private work.</p>
       <p role="status" className="mt-2 text-sm text-muted">{note}</p>
       {!access.paid && <Link href="/contact?topic=Teams%20%26%20Programs" className="text-sm font-semibold text-[#1D4ED8] hover:underline">Need seats for a team?</Link>}
       {access.admin && <p className="mt-2"><Link href="/admin" className="text-sm font-semibold text-[#1D4ED8] hover:underline">Open the owner dashboard</Link></p>}

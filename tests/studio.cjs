@@ -5,7 +5,7 @@ const test = require('node:test');
 const ts = require('typescript');
 
 const source = ts.transpileModule(fs.readFileSync(`${__dirname}/../src/lib/studio.ts`, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS },
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const mod = { exports: {} };
 new Function('module', 'exports', source)(mod, mod.exports);
@@ -88,4 +88,10 @@ test('links to other builders carry the idea safely', () => {
   assert.doesNotThrow(() => S.builderLink(lovable.url, '🎉'.repeat(5000)), 'never cuts an emoji in half');
   const text = S.handoffPrompt({ title: 'Reading Log', description: '' }, ['Make a reading log\n\nSkills: Phone first', 'Edited the code by hand', 'Went back to version 2', 'Add authors']);
   assert.ok(text.includes('1. Make a reading log\n2. Add authors') && !/Skills:|by hand|version 2/.test(text));
+});
+
+test('a build is described by its recognizable parts', () => {
+  const code = '<h1 class="x">Habit &amp; Mood</h1><button onclick="a()">Add habit</button><button>+</button><label for="n">New habit <input id="n"></label><h2>${title}</h2><button>Add habit</button>localStorage.setItem("a", b)';
+  assert.deepEqual(S.appParts(code), ['Heading: Habit & Mood', 'Button: Add habit', 'Field: New habit', 'Memory: Saves what people enter']);
+  assert.deepEqual(S.appParts('<h1>Half a hea'), []);
 });

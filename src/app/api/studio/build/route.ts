@@ -15,7 +15,7 @@ const LIMIT_TEXT: Record<string, string> = {
   free_used: 'You have used your free builds. Get the monthly plan to keep building. Editing the code by hand, downloading and publishing stay free.',
   user_limit: 'You have used all your builds for today. They reset at midnight UTC. You can still edit the code by hand, download and publish.',
   site_limit: 'Studio has reached its community limit for today. Your work is saved. Builds reset at midnight UTC.',
-  tokens_used: 'You have used this month’s tokens. They refill when your plan renews. You can still edit the code by hand, download and publish.',
+  tokens_used: 'You have used this month’s tokens. Your Studio page shows the date they refill. You can still edit the code by hand, download and publish.',
   signed_out: 'Your session ended. Sign in again, then retry.',
   off: 'Studio builds are paused right now. Your work is saved.',
 };
@@ -93,10 +93,13 @@ export async function POST(req: Request) {
         send({ type: 'error', message: text, remaining: typeof data === 'number' ? data : spend.remaining });
       };
       let last = 0;
+      let sent = 0;
       const progress = (soFar: string) => {
         if (Date.now() - last < 250) return;
         last = Date.now();
-        send({ type: 'progress', chars: soFar.length, tail: soFar.slice(-600) });
+        // Send everything new, with a little overlap, so the screen never misses a part of the app.
+        send({ type: 'progress', chars: soFar.length, tail: soFar.slice(Math.max(0, Math.min(soFar.length - 600, sent - 120))) });
+        sent = soFar.length;
       };
       // Members get the paid model. Every call is counted against their monthly tokens.
       let tokens = 0;
@@ -123,6 +126,7 @@ export async function POST(req: Request) {
           // The edit did not match the file. Ask once for the whole file instead.
           const again = messages.map((m) => ({ ...m }));
           again[again.length - 1].content += '\n\nReply with the complete <app> file this time, not <edit> blocks.';
+          sent = 0;
           send({ type: 'progress', chars: 0, tail: '' });
           result = readReply(await askModel(key, again, progress, signal, use), html);
         }

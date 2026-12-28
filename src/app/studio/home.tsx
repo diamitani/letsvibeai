@@ -1,27 +1,30 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ExternalLink, Trash2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
-import { starters } from '@/lib/studio';
-import { IDEA_KEY, billingOn, studioOn } from '@/lib/site';
+import { IDEA_KEY, billingOn, studioOn, studioPlan } from '@/lib/site';
 import { billing, build, deleteProject, listProjects, rpc, tokenText, type Access, type Project } from '@/lib/studio-client';
 import { PromptBox } from '@/components/studio/PromptBox';
 import { BuildProgress } from '@/components/studio/BuildProgress';
+import { ExampleApps } from '@/components/studio/ExampleApps';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
 import { PlanButton } from '@/components/studio/PlanButton';
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
+/** Tokens mean little to a beginner, so say it in builds too. Rounded down, with room for changes to bigger apps. */
+const buildsFor = (tokens: number) => Math.floor(tokens / studioPlan.tokensPerBuild);
+
 /** One plain sentence on what this person has. */
 function planText(a: Access) {
   if (a.card?.status === 'past_due') return 'Your last card payment did not go through. Update your card to keep your plan.';
-  if (a.card?.active && a.card.period_end) return `Studio monthly: ${tokenText(a.plan_tokens)} AI tokens a month, up to ${a.plan_daily} builds a day. ${a.card.ending ? 'Ends' : 'Renews'} ${day(a.card.period_end)}.`;
+  if (a.card?.active && a.card.period_end) return a.card.ending ? `Your plan ends ${day(a.card.period_end)}. You can use it until then.` : `Refills to ${tokenText(a.plan_tokens)} when your plan renews on ${day(a.card.period_end)}.`;
   if (a.paid) return `${a.paid.label}: up to ${a.paid.daily_builds} builds a day until ${day(a.paid.expires_at)}.`;
-  return `Everyone gets ${a.free_builds} free ${a.free_builds === 1 ? 'build' : 'builds'} to try Studio. The monthly plan buys you ${tokenText(a.plan_tokens)} AI tokens every month. Courses, editing code by hand, downloading and publishing are always free.`;
+  return `The monthly plan gives you ${tokenText(a.plan_tokens)} AI tokens, enough for about ${buildsFor(a.plan_tokens)} builds. Courses, editing code by hand, downloading and publishing stay free.`;
 }
 
 function AccessPanel({ access, refresh }: { access: Access; refresh: () => void }) {
@@ -30,7 +33,7 @@ function AccessPanel({ access, refresh }: { access: Access; refresh: () => void 
   const redeem = async () => {
     try {
       const r = await rpc<string>('lv_studio_redeem', { p_code: code });
-      const text: Record<string, string> = { saved: 'Code added. Your new daily builds are ready.', used: 'You have already used this code.', full: 'Every seat on this code is taken. Ask whoever gave it to you.', invalid: 'That code was not recognized. Check it and try again.' };
+      const text: Record<string, string> = { saved: 'Code added. Your AI tokens are ready to use.', used: 'You have already used this code.', full: 'Every seat on this code is taken. Ask whoever gave it to you.', invalid: 'That code was not recognized. Check it and try again.' };
       setNote(text[r] || 'Sign in again, then retry.');
       if (r === 'saved') { setCode(''); refresh(); track('studio_code_redeemed'); }
     } catch (e) { setNote((e as Error).message); }
@@ -42,13 +45,18 @@ function AccessPanel({ access, refresh }: { access: Access; refresh: () => void 
       </h2>
       {access.tokens && (
         <>
-          <progress className="mt-3 h-2 w-full accent-[#1D4ED8]" max={access.tokens.limit} value={access.tokens.left} aria-label="Tokens left" />
-          <p className="mt-1 text-xs text-muted">Refills {day(`${access.tokens.resets}T12:00:00Z`)}. A new app uses about 16K. {access.remaining} builds left today.</p>
+          <div aria-hidden className="mt-3 h-2 overflow-hidden rounded-full bg-navy/10"><div className="h-full rounded-full bg-signal" style={{ width: `${(100 * access.tokens.left) / access.tokens.limit}%` }} /></div>
+          <p className="mt-3 text-sm">Enough for about {buildsFor(access.tokens.left)} builds. You can make {access.remaining} more today.</p>
+          {!access.card?.active && <p className="mt-1 text-sm text-muted">Refills {day(`${access.tokens.resets}T12:00:00Z`)}.</p>}
         </>
       )}
       <p className="mt-1 text-sm text-muted">
         {planText(access)}
       </p>
+      <details className="mt-2 text-sm text-muted">
+        <summary className="cursor-pointer font-semibold text-ink">What is a token?</summary>
+        <p className="mt-1">A small piece of text, about four letters. The AI reads and writes in tokens, so bigger apps and longer requests use more.</p>
+      </details>
       {access.card?.active || access.card?.status === 'past_due' ? <div className="mt-4"><PlanButton manage className="btn-ghost" /></div> : !access.paid && <div className="mt-4"><PlanButton /></div>}
       <form onSubmit={(e) => { e.preventDefault(); void redeem(); }} className="mt-4 flex gap-2">
         <label htmlFor="code" className="sr-only">Access code</label>
@@ -74,6 +82,7 @@ export function StudioHome() {
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [access, setAccess] = useState<Access | null>(null);
   const uid = user?.id;
+  const box = useRef<HTMLTextAreaElement>(null);
 
   // An idea typed on the home page arrives here.
   useEffect(() => {
@@ -92,7 +101,7 @@ export function StudioHome() {
     if (!uid || !billingOn || !plan) return;
     window.history.replaceState(null, '', '/studio');
     billing('refresh').then(({ live }) => {
-      if (plan === 'started') setNotice(live ? 'Your Studio plan is active. Happy building.' : 'Your payment is still processing. Refresh this page in a minute.');
+      if (plan === 'started') setNotice(live ? 'Your Studio plan is active. Describe your next app above.' : 'Your payment is still processing. Refresh this page in a minute.');
       return refresh();
     }).catch((e: Error) => setProblem(e.message));
   }, [uid, refresh]);
@@ -118,27 +127,37 @@ export function StudioHome() {
         <h1 className="text-display">Studio opens soon</h1>
         <p className="mx-auto mt-4 max-w-lg text-muted">You will describe an app in plain English, watch it appear, and publish it to your portfolio. Until then, start with a guided project.</p>
         <Link href="/lab" className="btn-primary mt-6">Open the project labs</Link>
+        <section aria-labelledby="soon" className="mt-16 text-left">
+          <h2 id="soon" className="mb-5 text-xl font-bold tracking-tight">Apps you will be able to start from</h2>
+          <ExampleApps />
+        </section>
       </main>
     );
   }
   if (busy) return <main className="h-[calc(100dvh-4rem)]"><BuildProgress {...busy} /></main>;
 
+  const examples = (
+    <section aria-labelledby="examples" className="mt-14">
+      <h2 id="examples" className="text-xl font-bold tracking-tight">Start from an example</h2>
+      <p className="mb-5 mt-1 text-sm text-muted">Pick one to fill in the box, then change the words to fit your idea.</p>
+      <ExampleApps onPick={(prompt) => { setIdea(prompt); box.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }} />
+    </section>
+  );
+  // People who already have apps see those first. Everyone else sees what is possible.
+  const hasApps = Boolean(user && projects?.length);
+
   return (
     <main className="wrap py-10 sm:py-16">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-center text-display">What do you want to build?</h1>
-        <p className="mx-auto mt-3 max-w-xl text-center text-muted">Describe it like you would to a friend. You get a working app you can change, publish and show people.</p>
+        <p className="mx-auto mt-3 max-w-xl text-center text-muted">Say who it is for and what it should do. You get a working app you can change and publish.</p>
         <div className="mt-8">
-          <PromptBox value={idea} onChange={setIdea} onSubmit={() => void start()} label="Describe your app" placeholder="A packing list for camping trips that remembers what I already own…" submitLabel="Build it" picked={picked} onPick={setPicked} />
+          <PromptBox boxRef={box} value={idea} onChange={setIdea} onSubmit={() => void start()} label="Describe your app" placeholder="A packing list for camping trips that remembers what I already own…" submitLabel="Build it" picked={picked} onPick={setPicked} />
         </div>
         {notice && <p role="status" className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold">{notice}</p>}
         {problem && <p role="alert" className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">{problem}</p>}
         {upgrade && <div className="mt-3"><PlanButton /></div>}
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {starters.map((s) => (
-            <button key={s.id} type="button" title={s.hint} onClick={() => setIdea(s.prompt)} className="min-h-10 rounded-full border border-line bg-white px-4 text-sm font-medium text-muted transition hover:border-signal/40 hover:text-ink">{s.label}</button>
-          ))}
-        </div>
+        {ready && !user && <p className="mt-4 text-center text-sm text-muted">Your first builds are free. After that, Studio is ${studioPlan.price} a month. <Link href="/pricing" className="font-semibold text-[#1D4ED8] hover:underline">See plans</Link></p>}
         {idea.trim() && (
           <section aria-labelledby="elsewhere" className="mt-8">
             <h2 id="elsewhere" className="text-center text-sm font-semibold text-muted">Or take this idea to another builder</h2>
@@ -147,6 +166,7 @@ export function StudioHome() {
         )}
       </div>
 
+      {!hasApps && examples}
       {ready && user && (
         <div className="mt-14 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
           <section aria-labelledby="mine">
@@ -155,7 +175,7 @@ export function StudioHome() {
               <Link href="/portfolio" className="text-sm font-semibold text-[#1D4ED8] hover:underline">Your public page</Link>
             </div>
             {projects === null ? <p className="mt-4 text-sm text-muted">Loading…</p> : !projects.length ? (
-              <p className="card mt-4 p-6 text-sm text-muted">Nothing here yet. Your first app will show up as soon as you build it.</p>
+              <p className="card mt-4 p-6 text-sm text-muted">No apps yet. Describe one above, or start from an example. It is saved here as soon as it is built.</p>
             ) : (
               <ul className="card mt-4 divide-y divide-line">
                 {projects.map((p) => (
@@ -174,6 +194,7 @@ export function StudioHome() {
           {access && <AccessPanel access={access} refresh={() => void refresh()} />}
         </div>
       )}
+      {hasApps && examples}
     </main>
   );
 }

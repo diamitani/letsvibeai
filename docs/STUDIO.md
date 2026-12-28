@@ -1,5 +1,7 @@
 # Studio
 
+How it is designed, what could go wrong and what to change as it grows: [STUDIO_SYSTEM_DESIGN.md](STUDIO_SYSTEM_DESIGN.md).
+
 Studio is the in-browser app builder: describe an app, see it run, change it by chatting, publish it.
 
 ## Turn it on
@@ -128,6 +130,20 @@ Members use their own accounts there. The list is `otherBuilders` in `src/lib/st
 ## Add a skill
 
 Add an entry to `skills` in `src/lib/studio.ts` with an id, a label, a short hint and the instruction for the AI.
+
+## Words we use
+
+Use the same word for the same thing on every screen.
+
+| Say | Meaning | Not |
+| --- | --- | --- |
+| Build | One request to the AI that makes or changes an app | Generation, credit, run |
+| AI tokens | What the monthly plan buys. Always give the number of builds beside it | Credits, usage units |
+| Publish | Put the app on a public link | Deploy, ship |
+| Export | Download the code or carry on in another builder | Share |
+| Monthly plan | The $19 Studio plan | Pro, subscription tier |
+
+Errors say what happened, that the work is safe, and what to do next.
 
 ## Test
 

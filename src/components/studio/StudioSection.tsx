@@ -3,7 +3,7 @@ import { studioPlan } from '@/lib/site';
 import { HomePrompt } from './HomeStudio';
 
 const steps = [
-  { title: 'Describe it', body: 'Say who it is for and what it should do. You see the code being written, then the app itself.' },
+  { title: 'Describe it', body: 'Say who it is for and what it should do. You see each part named as it is written, then the app itself.' },
   { title: 'Change it', body: 'Ask for changes, switch on expert skills like Phone first, or edit the code by hand. Every version is kept.' },
   { title: 'Understand it', body: 'Use Ask mode to find out how any part works, then go deeper in the courses.' },
   { title: 'Publish it', body: 'Get a link anyone can open and a public page for your work, or carry on in Lovable, v0 or Google AI Studio.' },

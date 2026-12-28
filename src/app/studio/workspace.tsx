@@ -6,8 +6,8 @@ import { ArrowLeft, Code2, Eye, Globe, Monitor, RotateCcw, Share, Smartphone } f
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { studioOn } from '@/lib/site';
-import { MAX_HTML, fileName, handoffPrompt } from '@/lib/studio';
-import { build, loadProject, rpc, type Access, type Project, type Version, tokenText } from '@/lib/studio-client';
+import { MAX_HTML, fileName, handoffPrompt, nextSteps } from '@/lib/studio';
+import { build, loadProject, rpc, tokenText, type Access, type Project, type Version } from '@/lib/studio-client';
 import { AppFrame } from '@/components/studio/AppFrame';
 import { BuildProgress } from '@/components/studio/BuildProgress';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
@@ -126,6 +126,7 @@ function Workspace({ id }: { id: string }) {
   const [upgrade, setUpgrade] = useState(false);
   const [failed, setFailed] = useState('');
   const chatEnd = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
 
   const loadAccess = useCallback(() => {
     rpc<Access>('lv_studio_my_access').then((a) => { setRemaining(a.remaining); setTokens(a.tokens); }, () => {});
@@ -175,16 +176,16 @@ function Workspace({ id }: { id: string }) {
   const icon = 'grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-mist hover:text-ink';
   return (
     <main className="flex h-[calc(100dvh-4rem)] flex-col bg-white">
-      <div className="flex items-center gap-1 border-b border-line px-2 py-2 sm:px-4">
+      <div className="flex flex-wrap items-center gap-1 border-b border-line px-2 py-2 sm:flex-nowrap sm:px-4">
         <Link href="/studio" aria-label="All apps" className={icon}><ArrowLeft className="h-4 w-4" aria-hidden /></Link>
         <h1 className="min-w-0 flex-1 truncate px-1 font-bold tracking-tight">{project.title}</h1>
-        <div role="group" aria-label="View" className="flex">
+        <div role="group" aria-label="View" className="order-last flex w-full max-sm:[&>button]:flex-1 max-sm:[&>button]:justify-center sm:order-none sm:w-auto">
           <button type="button" aria-pressed={pane === 'chat'} onClick={() => setPane('chat')} className={`${toggle(pane === 'chat')} lg:!hidden`}>Chat</button>
           <button type="button" aria-pressed={pane === 'app' && tab === 'preview'} onClick={() => { setTab('preview'); setPane('app'); }} className={toggle(tab === 'preview' && pane === 'app')}><Eye className="hidden h-4 w-4 sm:block" aria-hidden /> App</button>
           <button type="button" aria-pressed={pane === 'app' && tab === 'code'} onClick={() => { setTab('code'); setPane('app'); }} className={toggle(tab === 'code' && pane === 'app')}><Code2 className="hidden h-4 w-4 sm:block" aria-hidden /> Code</button>
         </div>
         <button type="button" aria-label={phone ? 'Show desktop size' : 'Show phone size'} onClick={() => setPhone(!phone)} className={`${icon} !hidden lg:!grid`}>{phone ? <Monitor className="h-4 w-4" aria-hidden /> : <Smartphone className="h-4 w-4" aria-hidden />}</button>
-        <button type="button" aria-label="Export or continue in another builder" onClick={() => setExporting(true)} className={icon}><Share className="h-4 w-4" aria-hidden /></button>
+        <button type="button" aria-label="Export or continue in another builder" onClick={() => setExporting(true)} className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted hover:bg-mist hover:text-ink"><Share className="h-4 w-4" aria-hidden /><span className="hidden lg:inline">Export</span></button>
         <button type="button" onClick={() => setPublishing(true)} className="btn-primary !px-4 !py-2.5"><Globe className="hidden h-4 w-4 sm:block" aria-hidden /> {project.published_at && !project.removed_at ? 'Published' : 'Publish'}</button>
       </div>
 
@@ -217,7 +218,14 @@ function Workspace({ id }: { id: string }) {
               <button type="button" aria-pressed={ask} onClick={() => setAsk(true)} className={toggle(ask)}>Ask</button>
               {remaining !== null && <span className="ml-auto text-xs text-muted">{tokens ? `${tokenText(tokens.left)} tokens left` : `${remaining} free left`}</span>}
             </div>
-            <PromptBox value={message} onChange={setMessage} onSubmit={() => void send(message.trim())} busy={Boolean(busy)} label={ask ? 'Ask about your app' : 'Describe a change'} placeholder={ask ? 'How does the total get worked out?' : 'Make the headline bigger and add a search box'} submitLabel={ask ? 'Ask' : 'Build'} picked={ask ? undefined : picked} onPick={ask ? undefined : setPicked} />
+            {!busy && !message && (
+              <div role="group" aria-label="Suggestions" className="mb-2 flex gap-1.5 overflow-x-auto pb-1 lg:flex-wrap">
+                {nextSteps[ask ? 'ask' : 'build'].map((n) => (
+                  <button key={n.label} type="button" onClick={() => { setMessage(n.text); box.current?.focus(); }} className="min-h-9 shrink-0 rounded-full border border-line bg-white px-3 text-xs font-semibold text-muted transition hover:border-signal hover:text-ink">{n.label}</button>
+                ))}
+              </div>
+            )}
+            <PromptBox boxRef={box} value={message} onChange={setMessage} onSubmit={() => void send(message.trim())} busy={Boolean(busy)} label={ask ? 'Ask about your app' : 'Describe a change'} placeholder={ask ? 'How does the total get worked out?' : 'Make the headline bigger and add a search box'} submitLabel={ask ? 'Ask' : 'Build'} picked={ask ? undefined : picked} onPick={ask ? undefined : setPicked} />
           </div>
         </section>
 
@@ -231,8 +239,8 @@ function Workspace({ id }: { id: string }) {
           )}
           {appError && !busy && !old && (
             <div role="alert" className="flex flex-wrap items-center gap-3 border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950">
-              <span className="min-w-0 break-words">Your app hit an error: {appError}</span>
-              <button type="button" className="min-h-9 font-semibold underline" onClick={() => void send('Fix the error the app reported, and check nothing else broke.', { error: appError })}>Fix it (uses 1 build)</button>
+              <span className="min-w-0 break-words">Something in your app hit an error: {appError}</span>
+              <button type="button" className="min-h-9 font-semibold underline" onClick={() => void send('Fix the error the app reported, and check nothing else broke.', { error: appError })}>{tokens ? 'Fix it' : 'Fix it (uses 1 build)'}</button>
               <button type="button" className="min-h-9 font-semibold" onClick={() => setAppError('')}>Dismiss</button>
             </div>
           )}

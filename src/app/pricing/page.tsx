@@ -15,8 +15,8 @@ export default function PricingPage() {
       <p className="eyebrow text-signal">Pricing</p>
       <h1 className="mt-3 text-display">Learn free. Add a guide when you want one.</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        Every lesson on this site is free to read and follow. Live cohorts and team workshops are paid — for when you want a guide in the room.
-        {studioOn && ' Studio, the app builder, is a monthly plan you can try first.'}
+        Every lesson on this site is free to read and follow. Live cohorts and team workshops are paid, for when you want a guide in the room.
+        {studioOn && ' Studio, the app builder, is free to try, then a monthly plan.'}
       </p>
       <div className={`mt-12 grid gap-6 ${studioOn ? 'md:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {plans.map((p) => (
@@ -26,7 +26,7 @@ export default function PricingPage() {
           >
             {p.badge ? <span className="eyebrow self-start rounded-full bg-signal/10 px-2.5 py-1 text-signal">{p.badge}</span> : <span className="h-6" />}
             <h2 className="mt-4 text-xl font-bold tracking-tight">{p.name}</h2>
-            <p className="mt-1 text-sm text-muted">{p.tagline}</p>
+            <p className="mt-1 text-sm text-muted xl:min-h-10">{p.tagline}</p>
             <p className="mt-6 text-4xl font-bold tracking-tight">
               {p.price}
               {p.per && <span className="text-base font-medium text-muted">{p.per}</span>}

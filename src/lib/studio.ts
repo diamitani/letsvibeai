@@ -229,6 +229,33 @@ export const starters: Starter[] = [
   { id: 'calculator', label: 'Quote calculator', hint: 'A tool for real work', prompt: 'Build a quote calculator for a freelancer. Let me add line items with hours and rates, apply a discount and tax, and show a clean total I can print or save as a PDF.' },
 ];
 
+// ── Watching a build ─────────────────────────────────────────
+const PART_NAMES: Record<string, string> = { h: 'Heading', b: 'Button', l: 'Field' };
+/** The parts a person will recognize in a piece of app code, such as "Button: Add habit". */
+export function appParts(code: string): string[] {
+  const parts: string[] = [];
+  for (const m of code.matchAll(/<(h[1-3]|button|label)\b[^>]*>\s*([^<>{}$]{2,48}?)\s*<\/?(?:\1|input|select|textarea)\b|(localStorage\.setItem)/gi)) {
+    const text = m[2]?.replace(/&amp;/g, '&').replace(/&(?:#39|rsquo|apos);/g, '’').replace(/&[#\w]+;/g, '').replace(/\s+/g, ' ').trim();
+    if (m[3]) parts.push('Memory: Saves what people enter');
+    else if (text && /\p{L}/u.test(text)) parts.push(`${PART_NAMES[m[1][0].toLowerCase()]}: ${text}`);
+  }
+  return [...new Set(parts)];
+}
+
+// ── Ideas for the next message ───────────────────────────────
+export const nextSteps = {
+  build: [
+    { label: 'Improve the look', text: 'Make it look more polished. Pick one clear style that suits the subject and use it everywhere.' },
+    { label: 'Work better on phones', text: 'Make it comfortable to use on a phone, with large buttons and no sideways scrolling.' },
+    { label: 'Find and fix problems', text: 'Test every button and field with empty, long and repeated input. Fix what breaks and tell me what you changed.' },
+  ],
+  ask: [
+    { label: 'Explain how it works', text: 'Explain how this app works, step by step, for someone who has never coded.' },
+    { label: 'Where is my data saved?', text: 'Where does this app save what people enter, and what happens on another device?' },
+    { label: 'What would launch need?', text: 'What would this app need before real customers could use it?' },
+  ],
+};
+
 // ── Download ─────────────────────────────────────────────────
 export function fileName(title: string): string {
   return `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'my-app'}.html`;

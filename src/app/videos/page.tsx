@@ -22,7 +22,7 @@ const sections: { key: string; label: string; blurb: string }[] = [
   { key: 'daily-build', label: 'LiveBuildAI Daily', blurb: 'The daily LiveBuildAI issue as a short video.' },
   { key: 'featured', label: 'Featured', blurb: 'Talks and explainers.' },
   { key: 'ai-daily', label: 'AI Daily', blurb: 'The daily AI news video, newest first.' },
-  { key: 'courses', label: 'Course videos', blurb: 'Tutorial videos from the GitHub and free-website courses.' },
+  { key: 'courses', label: 'Course videos', blurb: 'Tutorial videos from our courses.' },
 ];
 
 function fmt(s: number) {

@@ -340,7 +340,7 @@ const aiStudio: Course = {
   short: 'AI Studio',
   tagline: 'Turn a tuned prompt into a small working prototype, without deploying or spending.',
   summary:
-    'Seven short lessons on Google AI Studio: the Playground and Google\'s latest models, building a small prototype over sample data, honest testing, how API keys and the free tier fit together, what to check before sharing, and the path from prototype to product.',
+    'Eight short lessons on Google AI Studio: the Playground and Google\'s latest models, building a small prototype over sample data, honest testing, how API keys and the free tier fit together, what to check before sharing, the path from prototype to product, and a full build from a written plan saved to GitHub.',
   level: 'Beginner',
   unit: 'Lesson',
   kind: 'reading',

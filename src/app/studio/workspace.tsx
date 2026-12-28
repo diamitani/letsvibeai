@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code2, Eye, Globe, Monitor, RotateCcw, Share, Smartphone } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Code2, Eye, Globe, Monitor, RotateCcw, Share, Smartphone } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { studioOn } from '@/lib/site';
-import { MAX_HTML, fileName, handoffPrompt, nextSteps } from '@/lib/studio';
+import { MAX_HTML, fileName, githubNewRepo, handoffPrompt, nextSteps } from '@/lib/studio';
 import { build, loadProject, rpc, tokenText, type Access, type Project, type Version } from '@/lib/studio-client';
 import { AppFrame } from '@/components/studio/AppFrame';
 import { BuildProgress } from '@/components/studio/BuildProgress';
@@ -49,6 +49,7 @@ function PublishDialog({ project, onClose, onChange }: { project: Project; onClo
         <label className="mt-4 block text-sm font-semibold">Name<input className="input mt-1" required maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
         <label className="mt-3 block text-sm font-semibold">What it does, in a sentence<textarea className="input mt-1" rows={2} maxLength={280} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
         {live && project.published_version !== project.version && <p className="mt-3 text-sm text-amber-900">The live copy is version {project.published_version}. Your latest is version {project.version}.</p>}
+        <p className="mt-3 text-sm text-muted">By publishing, you agree to the <Link href="/studio/rules" target="_blank" className="font-semibold text-[#1D4ED8] underline">publishing rules</Link>.</p>
         <p role="status" className="mt-3 min-h-5 text-sm text-muted">{note}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button className="btn-primary" disabled={busy || !title.trim()}>{live ? 'Update live app' : 'Publish'}</button>
@@ -64,24 +65,40 @@ function ExportDialog({ project, versions, html, onClose }: { project: Project; 
   const ref = useRef<HTMLDialogElement>(null);
   const [note, setNote] = useState('');
   useEffect(() => { ref.current?.showModal(); }, []);
-  const download = () => {
+  const download = (name: string, done: string) => {
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     const a = document.createElement('a');
-    a.href = url; a.download = fileName(project.title); a.click();
+    a.href = url; a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNote('Downloaded. Open the file in any browser.');
+    setNote(done);
   };
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="export-title" className="w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line p-6 text-ink shadow-lift backdrop:bg-navy/50">
       <h2 id="export-title" className="text-xl font-bold tracking-tight">Take your app further</h2>
       <p className="mt-1 text-sm text-muted">The code is yours. Keep the file, or carry on in a builder that can add sign-in, a database or payments.</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" className="btn-ghost !py-2.5" onClick={download}>Download the file</button>
+        <button type="button" className="btn-ghost !py-2.5" onClick={() => download(fileName(project.title), 'Downloaded. Open the file in any browser.')}>Download the file</button>
         <button type="button" className="btn-ghost !py-2.5" onClick={() => void navigator.clipboard.writeText(html).then(() => setNote('Code copied. Paste it into the other builder.'), () => setNote('Copying was blocked. Use Download instead.'))}>Copy the code</button>
       </div>
       <h3 className="mt-6 text-sm font-semibold">Continue in another builder</h3>
       <p className="mb-3 mt-1 text-sm text-muted">Opens with a description of your app already typed in. For the closest match, copy the code first and paste it there too. Those tools have their own accounts and prices.</p>
       <OtherBuilders text={handoffPrompt(project, versions.map((v) => v.prompt))} />
+      <details className="group mt-5 rounded-xl border border-line px-4">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-2 text-sm font-semibold">Put it on GitHub, with its own free web address <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden /></summary>
+        <p className="text-sm text-muted">GitHub is where developers keep their code, and employers often look there. You need a free GitHub account.</p>
+        <ol className="mt-3 list-decimal space-y-3 pb-4 pl-5 text-sm leading-6 marker:font-semibold">
+          <li>
+            Save your app under the name GitHub looks for.
+            <button type="button" className="btn-ghost mt-1 !flex w-fit !py-2" onClick={() => download('index.html', 'Saved as index.html.')}>Download index.html</button>
+          </li>
+          <li>
+            Make a repository, which is a folder for one project. The name is filled in. Keep it public, turn on <strong>Add README</strong>, then select <strong>Create repository</strong>.
+            <a href={githubNewRepo(project)} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-1 !flex w-fit !py-2">Open GitHub</a>
+          </li>
+          <li>In the repository, select <strong>Add file</strong>, then <strong>Upload files</strong>. Drop in index.html and select <strong>Commit changes</strong>, which means save.</li>
+          <li>Open <strong>Settings</strong>, then <strong>Pages</strong>. Under Branch choose <strong>main</strong> and select <strong>Save</strong>. Your address appears there, usually within ten minutes.</li>
+        </ol>
+      </details>
       <p role="status" className="mt-3 min-h-5 text-sm text-muted">{note}</p>
       <button type="button" className="btn-ghost mt-2" onClick={() => ref.current?.close()}>Close</button>
     </dialog>

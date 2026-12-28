@@ -29,6 +29,7 @@ export default async function PublishedAppPage({ params }: Props) {
             Made by {app.builder ? <Link href={`/b/${app.builder.handle}`} className="font-semibold text-[#1D4ED8] hover:underline">{app.builder.name}</Link> : 'a LetsVibeAI member'}. Never enter passwords or card details here.
           </p>
         </div>
+        <Link href="/studio/rules" className="text-sm font-semibold text-muted hover:text-ink">Rules</Link>
         <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Report app: ${slug}`)}`} className="text-sm font-semibold text-muted hover:text-ink">Report</a>
         <RemixButton title={app.title} html={app.html} />
       </div>

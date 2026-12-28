@@ -95,3 +95,8 @@ test('a build is described by its recognizable parts', () => {
   assert.deepEqual(S.appParts(code), ['Heading: Habit & Mood', 'Button: Add habit', 'Field: New habit', 'Memory: Saves what people enter']);
   assert.deepEqual(S.appParts('<h1>Half a hea'), []);
 });
+
+test('the GitHub link fills in a safe repository name', () => {
+  const u = new URL(S.githubNewRepo({ title: 'Habit & Mood!', description: 'Track  habits\n& moods' }));
+  assert.deepEqual([u.origin + u.pathname, u.searchParams.get('name'), u.searchParams.get('description'), u.searchParams.get('visibility')], ['https://github.com/new', 'habit-mood', 'Track habits & moods', 'public']);
+});

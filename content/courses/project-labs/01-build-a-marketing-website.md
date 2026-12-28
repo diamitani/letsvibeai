@@ -8,6 +8,10 @@ description: Your first hands-on project.
 
 Your first hands-on project. Apply techniques from Modules 1-4 to build a complete, polished marketing website for a fictional (or real) product using any hosted builder (Lovable, v0.dev, or Bolt.new). Deploy to a live URL.
 
+## Plan it first
+
+Before you open a builder, spend ten minutes on [the five planning questions](/plan) and copy your brief. For a fuller plan with a build guide, use [the POP skill](/courses/pop).
+
 ## Prerequisites
 
 - Module 1: What Is AI (basic AI literacy)

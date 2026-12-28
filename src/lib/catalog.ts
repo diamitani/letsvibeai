@@ -382,7 +382,31 @@ const readingCourses: Course[] = legacy
     lessons: loadLessons(c.slug),
   }));
 
-export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, grok, aiStudio, ...readingCourses];
+const pop: Course = {
+  slug: 'pop',
+  folder: 'pop',
+  title: 'POP: Plan Before You Build',
+  short: 'Plan Before You Build',
+  tagline: 'Five questions turn a rough idea into a plan an AI builder can follow.',
+  summary:
+    'Add the free POP skill to Claude, answer its questions, and leave with a build guide and a handoff prompt. No coding needed.',
+  level: 'Beginner',
+  unit: 'Lesson',
+  kind: 'reading',
+  accent: 'from-signal to-growth',
+  poster: '/images/course-pop-poster.jpg',
+  outcomes: [
+    'Add the POP skill to Claude on the web or in Claude Code',
+    'Describe a project clearly by answering five questions',
+    'Read a build guide and know what to do first',
+    'Hand the plan to an AI builder and check what comes back',
+  ],
+  whoFor: 'Anyone with an idea who is not sure how to explain it to an AI builder.',
+  downloads: [{ label: 'POP skill for Claude', href: '/downloads/pop-skill.zip', note: 'ZIP' }],
+  lessons: loadLessons('pop'),
+};
+
+export const catalog: Course[] = [vibe, claude, cowork, privateAi, antigravity, claudeCode, hermes, codexCourse, grok, aiStudio, pop, ...readingCourses];
 export const videoCourses = catalog.filter((c) => c.kind === 'video');
 export const readingCatalog = catalog.filter((c) => c.kind === 'reading');
 

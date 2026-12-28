@@ -127,6 +127,7 @@ export function StudioHome() {
         <h1 className="text-display">Studio opens soon</h1>
         <p className="mx-auto mt-4 max-w-lg text-muted">You will describe an app in plain English, watch it appear, and publish it to your portfolio. Until then, start with a guided project.</p>
         <Link href="/lab" className="btn-primary mt-6">Open the project labs</Link>
+        <p className="mt-3 text-sm text-muted">Or <Link href="/plan" className="font-semibold text-[#1D4ED8] hover:underline">plan your app now</Link>, so it is ready to build.</p>
         <section aria-labelledby="soon" className="mt-16 text-left">
           <h2 id="soon" className="mb-5 text-xl font-bold tracking-tight">Apps you will be able to start from</h2>
           <ExampleApps />
@@ -157,7 +158,8 @@ export function StudioHome() {
         {notice && <p role="status" className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold">{notice}</p>}
         {problem && <p role="alert" className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">{problem}</p>}
         {upgrade && <div className="mt-3"><PlanButton /></div>}
-        {ready && !user && <p className="mt-4 text-center text-sm text-muted">Your first builds are free. After that, Studio is ${studioPlan.price} a month. <Link href="/pricing" className="font-semibold text-[#1D4ED8] hover:underline">See plans</Link></p>}
+        <p className="mt-4 text-center text-sm text-muted">Not sure what to ask for? <Link href="/plan" className="font-semibold text-[#1D4ED8] hover:underline">Answer five questions first</Link></p>
+        {ready && !user && <p className="mt-2 text-center text-sm text-muted">Your first builds are free. After that, Studio is ${studioPlan.price} a month. <Link href="/pricing" className="font-semibold text-[#1D4ED8] hover:underline">See plans</Link></p>}
         {idea.trim() && (
           <section aria-labelledby="elsewhere" className="mt-8">
             <h2 id="elsewhere" className="text-center text-sm font-semibold text-muted">Or take this idea to another builder</h2>

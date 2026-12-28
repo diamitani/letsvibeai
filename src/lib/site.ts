@@ -53,6 +53,7 @@ export const nav: NavEntry[] = [
     label: 'Build',
     items: [
       ...(studioOn ? [{ label: 'Studio', href: '/studio', hint: 'Describe an app and get it working' }] : []),
+      { label: 'Plan it', href: '/plan', hint: 'Five questions before you build' },
       { label: 'Agent lab', href: '/lab', hint: 'Plan and test an AI agent' },
       { label: 'Portfolio', href: '/portfolio', hint: 'What you have made' },
       { label: 'Dashboard', href: '/dashboard', hint: 'Your progress and next step' },

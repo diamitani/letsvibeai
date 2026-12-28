@@ -1,8 +1,14 @@
 ---
 title: Get POP
 duration: 6 min
-description: Download it and add it to Claude on the web or in Claude Code.
+description: Use it on the web, or add it to Claude on the web or in Claude Code.
 ---
+
+## The quickest way: nothing to install
+
+Open [pop.skillco.work](https://pop.skillco.work), a web version of POP, and describe your idea. The site says it is free, with a few starter runs a day, or more if you add your own AI key, and that your projects stay in your browser. What you type is still sent to an AI service, so leave out private details.
+
+The rest of this lesson adds POP to Claude, so you can use it inside your own chats and projects.
 
 ## Download
 

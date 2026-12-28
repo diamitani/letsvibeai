@@ -396,7 +396,7 @@ const pop: Course = {
   accent: 'from-signal to-growth',
   poster: '/images/course-pop-poster.jpg',
   outcomes: [
-    'Add the POP skill to Claude on the web or in Claude Code',
+    'Use POP on the web, or add the skill to Claude',
     'Describe a project clearly by answering five questions',
     'Read a build guide and know what to do first',
     'Hand the plan to an AI builder and check what comes back',

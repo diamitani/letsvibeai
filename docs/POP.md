@@ -5,6 +5,7 @@
 | "Plan it" page (five questions, no AI cost) | `src/app/plan`, `src/lib/plan.ts` |
 | Course | `content/courses/pop`, listed in `src/lib/catalog.ts` |
 | Learner edition of the skill | `content/skills/pop`, downloaded from `public/downloads/pop-skill.zip` |
+| Web version the course links to | [pop.skillco.work](https://pop.skillco.work) |
 | The original skill | [github.com/diamitani/pop-skill](https://github.com/diamitani/pop-skill) |
 
 The learner edition is a copy of the original taken on December 28, 2026. It differs in four ways: a shorter description with no

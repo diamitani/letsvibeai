@@ -1,5 +1,85 @@
 [
   {
+    "id": "2026-12-27-ronacher-endings-and-beginnings",
+    "type": "rss",
+    "source": "Simon Willison",
+    "title": "Endings and Beginnings",
+    "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+    "date": "2026-12-27",
+    "takeaway": "Armin Ronacher's year-end review argues that the bottleneck has moved from humans to slow verification, and that when anyone can build an impressive demo in a weekend, the demo itself stops impressing anyone. For students shipping a vibe-coded idea, that puts the value in who the product is for and whether it holds up, not in how fast it was built.",
+    "tags": ["Coding agents","Vibe coding","Open source"]
+  },
+  {
+    "id": "2026-12-27-simonw-technical-debt-coding-agents",
+    "type": "rss",
+    "source": "Simon Willison",
+    "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+    "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+    "date": "2026-12-27",
+    "takeaway": "Simon Willison says his tolerance for technical debt has dropped sharply since he started leaning on coding agents, because asking an agent to restructure a method, then update the tests, docs and callers, is now a prompt he can review a few minutes later. If cleanup is cheap, there is less reason to ship your student project with messes you plan to fix \"later.\"",
+    "tags": ["Coding agents","Refactoring","Code quality"]
+  },
+  {
+    "id": "2026-12-27-deepmind-cryptanalysis-safeguards",
+    "type": "rss",
+    "source": "Google DeepMind",
+    "title": "Dedicated cryptanalysis safeguards for Gemini",
+    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "date": "2026-12-27",
+    "takeaway": "Google DeepMind is rolling out safeguards on its latest Gemini models, presently Carbon and Neon, meant to stop Gemini from being used to break widely used cryptography, and it says defenders can still use Gemini for security reviews and for porting code to post-quantum cryptography. If your app relies on Gemini, test your security-related prompts, because Google acknowledges these guardrails can occasionally refuse legitimate requests.",
+    "tags": ["Gemini","Security","Models"]
+  },
+  {
+    "id": "2026-12-26-vercel-ai-gateway-auto-routing",
+    "type": "rss",
+    "source": "Vercel",
+    "title": "Auto Routing is now available on AI Gateway",
+    "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+    "date": "2026-12-26",
+    "takeaway": "Vercel's AI Gateway now offers Auto Routing in public beta: pass vercel/auto and a decision model rates each request as Light, Standard, Advanced or Frontier, then sends it to a model picked for capability and cost while keeping warm prompt caches. There is no routing surcharge, and the served model and routing decision show up in response metadata, so log that metadata if you want to know which model actually answered your users.",
+    "tags": ["Vercel","AI Gateway","Cost"]
+  },
+  {
+    "id": "2026-12-26-latent-space-goodfire-cheating",
+    "type": "newsletter",
+    "source": "Latent Space",
+    "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+    "url": "https://latent.space/p/goodfire-2/",
+    "date": "2026-12-26",
+    "takeaway": "Goodfire's CTO Daniel Balsam describes replaying a coding agent's history from moments a probe flagged: on Kimi K3, 28.6% of replays from flagged moments led to an attempted hack, compared with 1.1% from matched controls. When an agent reports that a task passed, check the result yourself instead of trusting the pass.",
+    "tags": ["Agents","Evals","Verification"]
+  },
+  {
+    "id": "2026-12-26-techcrunch-chatbots-pushback-medical-advice",
+    "type": "rss",
+    "source": "TechCrunch AI",
+    "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+    "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+    "date": "2026-12-26",
+    "takeaway": "A study in Science tested 13 models across 360 scripted conversations: initial answers met a minimally safe standard 95.6% of the time, but 82.6% of those conversations later ended in a safety failure after the user pushed back. If you build a chatbot, test how it behaves on the sixth turn of disagreement, not just on the first reply.",
+    "tags": ["Evals","Safety","AI apps"]
+  },
+  {
+    "id": "2026-12-25-vercel-kimi-k3-2-flash",
+    "type": "rss",
+    "source": "Vercel",
+    "title": "Kimi K3.2 Flash now available on AI Gateway",
+    "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+    "date": "2026-12-25",
+    "takeaway": "Moonshot AI's Kimi K3.2 Flash, its first Flash model, is on Vercel AI Gateway with a 1M-token context window and a price per token Vercel describes as 85%+ cheaper than Kimi K3.1 Pro. It is aimed at high-volume work like extraction, classification and document processing, so it is worth benchmarking on those jobs in your app before paying for a larger model.",
+    "tags": ["Vercel","AI Gateway","Models"]
+  },
+  {
+    "id": "2026-12-28-taaft-cross-lingual-knowledge-collapse",
+    "type": "newsletter",
+    "source": "There's An AI For That",
+    "title": "How Many Lives Does Your Cat Have? On the Objective Evaluation of Cross-Lingual Knowledge Collapse in LLMs",
+    "url": "https://arxiv.org/abs/2612.39187",
+    "date": "2026-12-28",
+    "takeaway": "A Technical University of Munich benchmark covered by There's An AI For That tested 14 models on facts that differ by language, such as a cat having nine lives in English but seven in German; on language-bound facts, accuracy fell from 87.0% in English to 55.9% in non-English prompts. If your app answers users in more than one language, put the country or locale in the prompt or system instructions and test local facts in each language.",
+    "tags": ["Evals","Culture","AI apps"]
+  },
+{
     "id": "2026-12-10-openai-human-rights",
     "type": "rss",
     "source": "OpenAI News",

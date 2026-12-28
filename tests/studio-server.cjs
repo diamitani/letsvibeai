@@ -15,13 +15,15 @@ const say = (content) => ({ choices: [{ delta: { content } }] });
 const run = (S) => S.askModel('k', [{ role: 'user', content: 'hi' }], () => {}, undefined);
 const noHeaders = { headers: { get: () => null } };
 
-test('an OpenRouter key switches to free models', async () => {
+test('free tries use free models first, then the cheap paid one', async () => {
   let sent;
   const S = load({ OPENROUTER_API_KEY: 'or', AI_GATEWAY_API_KEY: 'gw' }, async (url, init) => { sent = { url, ...JSON.parse(init.body) }; return stream(say('a'), say('b'))(); });
   assert.equal(S.modelKey(noHeaders), 'or');
   assert.equal(await run(S), 'ab');
   assert.equal(sent.url, 'https://openrouter.ai/api/v1/chat/completions');
-  assert.ok(sent.models.length >= 1 && sent.models.every((m) => m.endsWith(':free')), 'only free models by default');
+  assert.equal(sent.models.length, 3);
+  assert.ok(sent.models.slice(0, 2).every((m) => m.endsWith(':free')), 'free models are tried first');
+  assert.equal(sent.models[2], 'anthropic/claude-haiku-5.5');
   assert.equal(sent.model, undefined);
   assert.ok(sent.models.every((m) => !m.startsWith('nvidia/')), 'trial-only models are not a live default');
 });

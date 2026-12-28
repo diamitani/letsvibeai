@@ -1,5 +1,6 @@
 // Server-only: talks to the AI model for Studio. Two services work:
-//   * OpenRouter, used whenever OPENROUTER_API_KEY is set. Free tries use free models; members use a paid one.
+//   * OpenRouter, used whenever OPENROUTER_API_KEY is set. Members use a paid model. Free tries use free
+//     models first, then the cheap paid one if they are busy.
 //   * Vercel AI Gateway otherwise (paid credit). On Vercel it signs in by itself.
 // No key is stored in the code.
 
@@ -13,7 +14,7 @@ function service(paid = false) {
     // Members have paid for tokens, so they get a paid model that answers reliably.
     const models = list(paid
       ? process.env.OPENROUTER_PAID_MODELS || 'anthropic/claude-haiku-5.5'
-      : process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free').slice(0, 3);
+      : process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free,anthropic/claude-haiku-5.5').slice(0, 3);
     return {
       key: openRouter,
       base: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',

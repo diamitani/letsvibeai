@@ -34,7 +34,7 @@ What we saw on December 26, 2026, building the sample apps with real free models
 | Flint | No output in 280 seconds | No |
 | NVIDIA Nemotron | Built working apps | **No.** [NVIDIA's terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) allow trial use only |
 
-So free models alone are not dependable. That matters for the free tries only, because members do not use them.
+So free models alone are not dependable, and free tries fall back to a cheap paid model. Members never use free models.
 
 ### What a plan buys: tokens
 
@@ -42,7 +42,7 @@ A token is a small piece of text, about four characters. AI services charge by t
 
 | Who | AI used | Who pays the AI |
 | --- | --- | --- |
-| Free tries (3 builds) | `OPENROUTER_MODELS`, free by default | Nobody |
+| Free tries (3 builds) | `OPENROUTER_MODELS`: free models, then Haiku 5.5 if they are busy | Nobody, or your OpenRouter credit |
 | Members ($19 a month, or an access code) | `OPENROUTER_PAID_MODELS`, default `anthropic/claude-haiku-5.5` | Your OpenRouter credit |
 
 Each member gets **3,000,000 tokens a month**. Every build and question is counted, and the workspace shows what is left.
@@ -56,8 +56,9 @@ at most about $1.50. A single request over 100,000 tokens costs five times as mu
 **Keep credit in the OpenRouter account.** With no credit, members see "Studio is out of building credit". Turn on
 automatic top-up there before selling.
 
-To let free tries fall back to the paid model when free ones are busy, set `OPENROUTER_MODELS` to
-`z-ai/glm-5.3:free,google/gemma-4-31b-it:free,anthropic/claude-haiku-5.5`. Each try that falls back costs under a cent.
+A free try that falls back to the paid model usually costs about a cent or less. All free members together share 300
+builds a day (change it in `/admin`), so free tries should stay under about $3 on a busy day. Unusually large apps cost
+more. To spend nothing on free tries, set `OPENROUTER_MODELS` to the two free models only.
 
 Free models also have a daily request limit for the whole site: 50 if your account ever bought less than $10 of credit,
 1,000 otherwise ([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)).

@@ -4,6 +4,10 @@ duration: ~6 hours
 description: Build a multi-page store with product catalog.
 ---
 
+## Plan it first
+
+Before you open a builder, spend ten minutes on [the five planning questions](/plan) and copy your brief. For a fuller plan with a build guide, use [the POP skill](/courses/pop).
+
 ## Prerequisites
 
 - Lab 1 completed

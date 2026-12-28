@@ -8,8 +8,9 @@ Studio is the in-browser app builder: describe an app, see it run, change it by 
 
 1. Give Studio an AI service. Free: see "Free AI through OpenRouter" below. Paid: add AI Gateway credit for the Vercel team
    and set a budget there.
-2. Database: **done** on December 27, 2026. For a new database, run the two files in `supabase/migrations` ending in
-   `_studio.sql` and then `_studio_tokens.sql`.
+2. Database: the files in `supabase/migrations` with `_studio` in the name, in date order. The first two (`_studio.sql`,
+   `_studio_tokens.sql`) were run on December 27, 2026. **`_studio_groups.sql` and `_studio_entries.sql` must also be run before
+   Studio is switched on**, or members cannot open their projects.
 3. Join free on the live site, then make that account an organizer:
    `insert into lv_admins (user_id) select id from auth.users where email = 'you@example.com';`
 4. In Vercel, set `NEXT_PUBLIC_STUDIO=1` for Production, then redeploy.
@@ -134,6 +135,24 @@ repository page with the name typed in. The member finishes the steps in their o
 
 The rules are at `/studio/rules` (`src/app/studio/rules/page.tsx`), linked from the publish box and every published app.
 They are hidden while Studio is off. Read them before you turn Studio on: they say what you will do after a report.
+
+## Groups: let a buyer see their own group
+
+In `/admin`, make an access code for the group, then add the buyer under "Group organizers" with the email of their free
+account. They open `/group` and see seats used, people who started, people who published, the published apps, and a ready-made
+invitation to send. They never see emails, private projects, other groups, or work made outside a member's seat.
+
+## Entries: apps that receive sign-ups
+
+An app can send what a visitor types to the person who made it.
+
+1. The member asks Studio for it, for example "Send what people enter to me", then publishes.
+2. In the publish box they tick "Send me what visitors submit".
+3. Before anything leaves the app, the page around it shows the visitor exactly what will be sent. Nothing goes until they agree.
+4. The member reads, downloads and deletes entries at `/studio/<project>/entries`.
+
+Passwords and card numbers are refused. Each app takes at most 10 entries a minute and 200 a day, and keeps 500. Each member
+keeps 2,000 in total. The limits are in `lv_public_submit`. Deleting a project deletes its entries.
 
 ## Add a skill
 

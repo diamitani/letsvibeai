@@ -1,16 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { FRAME_SANDBOX, cleanStorage, sandboxDocument } from '@/lib/studio';
+import { FRAME_SANDBOX, cleanStorage, sandboxDocument, type EntryResult } from '@/lib/studio';
 
 /**
  * Runs a learner's app in a locked frame. The app has no access to this site.
- * Its only way out is two small messages: "save my data" and "I hit an error".
+ * Its only way out is three small messages: "save my data", "I hit an error" and
+ * "may I send this to my maker?". Without onEntry, as in the Studio preview, nothing is sent.
  */
-export function AppFrame({ html, storageKey, title, onError, className }: { html: string; storageKey: string; title: string; onError?: (message: string) => void; className?: string }) {
+export function AppFrame({ html, storageKey, title, onError, onEntry, className }: { html: string; storageKey: string; title: string; onError?: (message: string) => void; onEntry?: (data: unknown) => Promise<EntryResult>; className?: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const report = useRef(onError);
   report.current = onError;
+  const entry = useRef(onEntry);
+  entry.current = onEntry;
   const key = `lv_app_${storageKey}`;
   const [doc, setDoc] = useState('');
 
@@ -28,6 +31,12 @@ export function AppFrame({ html, storageKey, title, onError, className }: { html
         if (data) try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
       } else if (e.data.type === 'lv-error') {
         report.current?.(String(e.data.message).slice(0, 500));
+      } else if (e.data.type === 'lv-entry' && typeof e.data.id === 'number') {
+        const { id, data } = e.data as { id: number; data: unknown };
+        const app = e.source as Window;
+        // The frame has no address of its own, so the reply cannot name one. It holds nothing private.
+        void (entry.current ? entry.current(data) : Promise.resolve({ ok: true, message: 'This is a preview, so nothing was sent. It works once your app is published.' }))
+          .then((r) => app.postMessage({ type: 'lv-entry-result', id, ok: r.ok, message: r.message }, '*'));
       }
     };
     window.addEventListener('message', onMessage);

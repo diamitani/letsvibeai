@@ -7,6 +7,7 @@ export interface PublicApp {
   description: string;
   html: string;
   published_at: string;
+  collects?: boolean;
   builder: { handle: string; name: string } | null;
 }
 export interface PublicBuilder {

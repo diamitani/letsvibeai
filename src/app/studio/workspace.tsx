@@ -14,7 +14,7 @@ import { OtherBuilders } from '@/components/studio/OtherBuilders';
 import { PlanButton } from '@/components/studio/PlanButton';
 import { PromptBox } from '@/components/studio/PromptBox';
 
-function PublishDialog({ project, onClose, onChange }: { project: Project; onClose: () => void; onChange: () => Promise<void> }) {
+function PublishDialog({ project, sends, onClose, onChange }: { project: Project; sends: boolean; onClose: () => void; onChange: () => Promise<void> }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [title, setTitle] = useState(project.title);
   const [description, setDescription] = useState(project.description);
@@ -38,7 +38,7 @@ function PublishDialog({ project, onClose, onChange }: { project: Project; onClo
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="publish-title" className="w-[min(32rem,calc(100vw-2rem))] rounded-2xl border border-line p-6 text-ink shadow-lift backdrop:bg-navy/50">
       <h2 id="publish-title" className="text-xl font-bold tracking-tight">{live ? 'Your app is published' : 'Publish your app'}</h2>
-      <p className="mt-1 text-sm text-muted">Anyone with the link can use it and copy it to make their own. Check that it holds no private details. What visitors type stays in their own browser, so the app cannot collect sign-ups or orders for you yet.</p>
+      <p className="mt-1 text-sm text-muted">Anyone with the link can use it and copy it to make their own. Check that it holds no private details.</p>
       {live && (
         <div className="mt-4 flex gap-2">
           <a href={link} target="_blank" rel="noreferrer" className="input min-w-0 truncate !py-2.5 text-[#1D4ED8]">{link}</a>
@@ -48,6 +48,14 @@ function PublishDialog({ project, onClose, onChange }: { project: Project; onClo
       <form onSubmit={(e) => { e.preventDefault(); void publish(); }}>
         <label className="mt-4 block text-sm font-semibold">Name<input className="input mt-1" required maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
         <label className="mt-3 block text-sm font-semibold">What it does, in a sentence<textarea className="input mt-1" rows={2} maxLength={280} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
+        <div className="mt-4 rounded-xl border border-line p-4 text-sm">
+          {sends || project.collects ? (
+            <>
+              <label className="flex items-start gap-3"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={project.collects} disabled={busy} onChange={(e) => { const on = e.target.checked; void act(async () => { await rpc('lv_studio_collect', { p_project: project.id, p_on: on }); return on ? 'Entries are on.' : 'Entries are off.'; }); }} /><span><strong className="block">Send me what visitors submit</strong><span className="text-muted">Visitors see exactly what is sent and agree first. Up to 500 entries.</span></span></label>
+              <Link href={`/studio/${project.id}/entries`} className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#1D4ED8] hover:underline">See entries</Link>
+            </>
+          ) : <p className="text-muted">What visitors type stays in their own browser. To receive sign-ups or feedback, ask Studio: &ldquo;Send what people enter to me.&rdquo;</p>}
+        </div>
         {live && project.published_version !== project.version && <p className="mt-3 text-sm text-amber-900">The live copy is version {project.published_version}. Your latest is version {project.version}.</p>}
         <p className="mt-3 text-sm text-muted">By publishing, you agree to the <Link href="/studio/rules" target="_blank" className="font-semibold text-[#1D4ED8] underline">publishing rules</Link>.</p>
         <p role="status" className="mt-3 min-h-5 text-sm text-muted">{note}</p>
@@ -273,7 +281,7 @@ function Workspace({ id }: { id: string }) {
         </section>
       </div>
       {exporting && <ExportDialog project={project} versions={versions.filter((v) => v.n <= current.n)} html={current.html} onClose={() => setExporting(false)} />}
-      {publishing && <PublishDialog project={project} onClose={() => setPublishing(false)} onChange={async () => { const { project: p } = await loadProject(id); setProject(p); }} />}
+      {publishing && <PublishDialog project={project} sends={versions[versions.length - 1].html.includes('LetsVibe.submit')} onClose={() => setPublishing(false)} onChange={async () => { const { project: p } = await loadProject(id); setProject(p); }} />}
     </main>
   );
 }

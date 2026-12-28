@@ -79,7 +79,7 @@ export function Nav() {
               <button type="button" onClick={() => openAuth('signin')} className="hidden whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink sm:block xl:px-3.5">
                 Sign in
               </button>
-              <button type="button" onClick={() => openAuth('signup')} className="btn-primary whitespace-nowrap !px-3 !py-2.5 xl:!px-4">
+              <button type="button" onClick={() => { setOpen(false); openAuth('signup'); }} className="btn-primary whitespace-nowrap !px-3 !py-2.5 xl:!px-4">
                 Join free
               </button>
             </>
@@ -145,7 +145,7 @@ export function Nav() {
               </Link>
             )))}
             {ready && !user && (
-              <button type="button" onClick={() => openAuth('signin')} className="btn-ghost mt-2">
+              <button type="button" onClick={() => { setOpen(false); openAuth('signin'); }} className="btn-ghost mt-2">
                 Sign in
               </button>
             )}

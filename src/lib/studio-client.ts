@@ -25,6 +25,9 @@ export interface Access {
   remaining: number;
   free_builds: number;
   plan_daily: number;
+  /** The member's monthly AI allowance. Null for people who are not paying. */
+  tokens: { limit: number; used: number; left: number; resets: string } | null;
+  plan_tokens: number;
   paid: { label: string; daily_builds: number; expires_at: string } | null;
   card: { status: string; active: boolean; period_end: string | null; ending: boolean } | null;
   admin: boolean;
@@ -45,6 +48,9 @@ function need() {
   if (!supabase) throw new Error('Accounts are not connected on this site yet.');
   return supabase;
 }
+/** 2,950,000 reads as "2.95M", 16,033 as "16K". */
+export const tokenText = (n: number) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
+
 export async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
   const { data, error } = await need().rpc(name, args);
   if (error) {

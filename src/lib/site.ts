@@ -30,7 +30,8 @@ export const IDEA_KEY = 'lv_studio_idea';
 
 // The monthly Studio plan. The price must match the Stripe price, and the builds must match
 // "Builds a day on the monthly plan" in /admin. Checkout refuses to open if the price differs.
-export const studioPlan = { price: 19, dailyBuilds: 50 };
+// tokens mirrors lv_studio_limits.plan_tokens in the database, which is what is enforced.
+export const studioPlan = { price: 19, dailyBuilds: 50, tokens: 3_000_000, tokensPerBuild: 20_000 };
 // Card checkout stays hidden until this is set to 1 in Vercel. Until then people are sent to the contact form.
 export const billingOn = studioOn && process.env.NEXT_PUBLIC_STUDIO_BILLING === '1';
 
@@ -252,7 +253,8 @@ export const plans = [
         featured: false,
         badge: 'App builder',
         features: [
-          `${studioPlan.dailyBuilds} builds a day`,
+          `About ${studioPlan.tokens / studioPlan.tokensPerBuild} builds a month, from ${studioPlan.tokens / 1_000_000} million AI tokens`,
+          `Up to ${studioPlan.dailyBuilds} builds a day`,
           'Change, publish and share every app',
           'Expert skills, Ask mode and full version history',
           'Take your code with you, or move to Lovable, v0 or Google AI Studio',
@@ -291,7 +293,7 @@ export const plans = [
       'Role-based learning paths',
       'Capstone projects on your own use cases',
       'Progress reporting for program leads',
-      ...(studioOn ? ['Studio seats for your group, with more daily builds for everyone'] : []),
+      ...(studioOn ? ['Studio seats for your group, with AI tokens for everyone'] : []),
     ],
     cta: 'Talk to Us',
     href: '/contact?topic=Teams%20%26%20Programs',

@@ -1,11 +1,11 @@
 'use client';
 
-import { useId, useRef } from 'react';
+import { useId, useRef, type Ref } from 'react';
 import { ArrowUp, Loader2 } from 'lucide-react';
 import { MAX_PROMPT, MAX_SKILLS, skills } from '@/lib/studio';
 
 /** The box where people describe what they want. Shared by the home page, Studio and the workspace. */
-export function PromptBox({ value, onChange, onSubmit, busy = false, label, placeholder, submitLabel, picked, onPick, rows = 3 }: {
+export function PromptBox({ value, onChange, onSubmit, busy = false, label, placeholder, submitLabel, picked, onPick, rows = 3, boxRef }: {
   value: string;
   onChange: (v: string) => void;
   onSubmit: () => void;
@@ -16,6 +16,7 @@ export function PromptBox({ value, onChange, onSubmit, busy = false, label, plac
   picked?: string[];
   onPick?: (ids: string[]) => void;
   rows?: number;
+  boxRef?: Ref<HTMLTextAreaElement>;
 }) {
   const id = useId();
   const panel = useRef<HTMLDetailsElement>(null);
@@ -33,13 +34,14 @@ export function PromptBox({ value, onChange, onSubmit, busy = false, label, plac
       <label htmlFor={id} className="sr-only">{label}</label>
       <textarea
         id={id}
+        ref={boxRef}
         rows={rows}
         maxLength={MAX_PROMPT}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }}
         placeholder={placeholder}
-        className="block w-full resize-none bg-transparent px-2 py-1 text-base leading-6 text-ink outline-none placeholder:text-muted/70"
+        className="block max-h-60 w-full resize-none bg-transparent [field-sizing:content] px-2 py-1 text-base leading-6 text-ink outline-none placeholder:text-muted/70"
       />
       <div className="mt-2 flex items-end justify-between gap-3">
         {onPick && picked ? (
@@ -71,7 +73,7 @@ export function PromptBox({ value, onChange, onSubmit, busy = false, label, plac
           {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <ArrowUp className="h-4 w-4" aria-hidden />} {submitLabel}
         </button>
       </div>
-      <p className="mt-2 px-2 text-xs text-muted">Don&rsquo;t type private or personal information. The AI company may keep it and learn from it.</p>
+      <p className="mt-2 px-2 text-xs text-muted">Leave out private details. The AI company may keep what you type and learn from it.</p>
     </form>
   );
 }

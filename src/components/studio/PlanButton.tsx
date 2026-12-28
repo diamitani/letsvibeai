@@ -27,7 +27,7 @@ export function PlanButton({ manage = false, className = 'btn-primary' }: { mana
   return (
     <div>
       <button type="button" className={className} disabled={busy} onClick={() => void go()}>{busy ? 'Opening…' : manage ? 'Manage or cancel plan' : `Get Studio, $${studioPlan.price} a month`}</button>
-      {!manage && <p className="mt-2 text-xs text-muted">Renews every month until you cancel.</p>}
+      {!manage && <p className="mt-2 text-xs text-muted">Renews every month. Cancel any time.</p>}
       {problem && <p role="alert" className="mt-2 text-sm text-amber-900">{problem}</p>}
     </div>
   );

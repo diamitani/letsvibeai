@@ -100,3 +100,16 @@ test('the GitHub link fills in a safe repository name', () => {
   const u = new URL(S.githubNewRepo({ title: 'Habit & Mood!', description: 'Track  habits\n& moods' }));
   assert.deepEqual([u.origin + u.pathname, u.searchParams.get('name'), u.searchParams.get('description'), u.searchParams.get('visibility')], ['https://github.com/new', 'habit-mood', 'Track habits & moods', 'public']);
 });
+
+test('entries accept a small form and refuse risky details', () => {
+  assert.deepEqual(S.cleanEntry({ ' Name ': ' Zed ', Guests: 2, Coming: true }), { ok: true, data: { Name: 'Zed', Guests: '2', Coming: 'true' } });
+  for (const v of [null, [], {}, 'x', { a: {} }, { a: null }, { '': 'x' }, Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`k${i}`, 'x']))]) assert.equal(S.cleanEntry(v).ok, false);
+  for (const v of [{ Password: 'x' }, { 'Card number': '1' }, { CVV: '123' }, { Note: 'pay 4242 4242 4242 4242 ok' }]) assert.match(S.cleanEntry(v).message, /Never share/);
+  assert.equal(S.cleanEntry({ Phone: '+1 312 555 0142', Opinion: 'My shopping list', Order: '1234567890123' }).ok, true);
+  assert.equal(S.cleanEntry({ a: 'é'.repeat(2000), b: 'é'.repeat(2000) }).ok, false);
+});
+
+test('entries download as a safe spreadsheet', () => {
+  const csv = S.entriesCsv([{ id: 1, created_at: 't1', data: { Name: '=HYPERLINK("x")' } }, { id: 2, created_at: 't2', data: { Email: 'a@b.c' } }]);
+  assert.equal(csv, '\ufeff"Received","Name","Email"\r\n"t1","\'=HYPERLINK(""x"")",""\r\n"t2","","a@b.c"');
+});

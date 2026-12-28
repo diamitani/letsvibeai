@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AppFrame } from '@/components/studio/AppFrame';
+import { PublicApp } from '@/components/studio/PublicApp';
 import { getPublicApp } from '@/lib/studio-public';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -33,7 +33,7 @@ export default async function PublishedAppPage({ params }: Props) {
         <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Report app: ${slug}`)}`} className="text-sm font-semibold text-muted hover:text-ink">Report</a>
         <RemixButton title={app.title} html={app.html} />
       </div>
-      <AppFrame html={app.html} storageKey={`p_${slug}`} title={app.title} className="block h-[calc(100dvh-8.5rem)] w-full bg-white" />
+      <PublicApp slug={slug} title={app.title} html={app.html} maker={app.builder?.name || 'the maker of this app'} collects={app.collects === true} />
     </main>
   );
 }

@@ -34,6 +34,7 @@ const sections: { title: string; body?: string; list?: string[] }[] = [
       'Read the app as a stranger would. Remove names, phone numbers, addresses and keys you would not put on a poster.',
       'Label sample data as sample data.',
       'If the app gives health, money or legal information, say it is general information and not professional advice.',
+      'If your app sends you what visitors type, ask only for what you need, say why, and delete it when someone asks.',
       'Remember that anyone with the link can use the app, and other members can copy it to make their own version.',
     ],
   },

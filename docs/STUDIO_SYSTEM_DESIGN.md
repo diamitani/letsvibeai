@@ -88,7 +88,7 @@ storage is not the first limit. The first limits are OpenRouter credit and OpenR
 | When | Change |
 | --- | --- |
 | First 20 paying members | An email to you when a build fails for lack of credit. Today it is only in the Vercel log |
-| Members ask for sign-ups or orders in their apps | A small shared data store for each app. Until then, "Export" sends them to Lovable |
+| Apps outgrow 500 entries, or need to show visitors shared data | A real database for that app. Until then, "Export" sends them to Lovable |
 | Published apps get real traffic | Serve them from a separate web address, so a bad app cannot harm letsvibeai.com's reputation |
 | Many free accounts from one person | A check at sign-up. The daily cap already protects the money, but not other people's free tries |
 | 1,000 members | Clean up very old versions, and compare a second AI company as a backup |

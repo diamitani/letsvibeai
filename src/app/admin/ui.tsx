@@ -19,15 +19,25 @@ export function AdminClient() {
   const [data, setData] = useState<Overview | null>(null);
   const [limits, setLimits] = useState({ enabled: true, free_builds: 0, plan_daily: 1, global_daily: 0 });
   const [code, setCode] = useState({ label: '', daily: 50, days: 30, uses: 10 });
+  const [organizers, setOrganizers] = useState<{ code: string; email: string }[]>([]);
+  const [person, setPerson] = useState({ code: '', email: '' });
   const [note, setNote] = useState('');
   const load = useCallback(async () => {
     const d = await rpc<Overview>('lv_admin_overview');
     setData(d); setLimits(d.limits);
+    setOrganizers(await rpc<{ code: string; email: string }[]>('lv_admin_organizers').catch(() => []));
   }, []);
   useEffect(() => { if (user) load().catch((e: Error) => setNote(e.message)); }, [user, load]);
   const act = async (work: () => Promise<string>) => {
     try { const done = await work(); await load(); setNote(done); } catch (e) { setNote((e as Error).message); }
   };
+
+  const setOrganizer = (c: string, email: string, on: boolean) => act(async () => {
+    const r = await rpc<string>('lv_admin_set_organizer', { p_code: c, p_email: email, p_on: on });
+    if (r !== 'saved') return 'No confirmed account uses that email. Ask them to join free first, then try again.';
+    if (on) setPerson({ code: '', email: '' });
+    return on ? `${email} can now see this group at ${window.location.origin}/group` : `${email} can no longer see that group.`;
+  });
 
   if (ready && !user) return <main className="wrap py-20 text-center"><h1 className="text-2xl font-bold">Sign in to continue</h1><button className="btn-primary mt-6" onClick={() => openAuth('signin')}>Sign in</button></main>;
   if (!data) return <main className="wrap py-20 text-center text-muted">{note || 'Loading…'}</main>;
@@ -91,6 +101,20 @@ export function AdminClient() {
         {data.codes.length > 0 && (
           <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[40rem] text-sm"><thead className="border-b border-line"><tr><th className={th}>Group</th><th className={th}>Code</th><th className={th}>Access</th><th className={th}>Seats used</th><th className={th}>Started an app</th><th className={th}>Published</th></tr></thead>
             <tbody className="divide-y divide-line">{data.codes.map((c) => <tr key={c.code}><td className={`${td} font-semibold`}>{c.label}</td><td className={`${td} font-mono`}>{c.code}</td><td className={td}>{c.daily_builds} a day, {c.days} days</td><td className={td}>{c.used} of {c.uses}</td><td className={td}>{c.started}</td><td className={td}>{c.shipped}</td></tr>)}</tbody></table></div>
+        )}
+        {data.codes.length > 0 && (
+          <div className="mt-6 border-t border-line pt-6">
+            <h3 className="font-bold tracking-tight">Group organizers</h3>
+            <p className="mt-1 text-sm text-muted">Let the buyer see their own group: seats used, apps started and published apps. They need a free account first.</p>
+            <form className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]" onSubmit={(e) => { e.preventDefault(); void setOrganizer(person.code, person.email.trim(), true); }}>
+              <label className="block text-sm font-semibold">Group<select className="input mt-1" required value={person.code} onChange={(e) => setPerson({ ...person, code: e.target.value })}><option value="">Choose a group</option>{data.codes.map((c) => <option key={c.code} value={c.code}>{c.label} ({c.code})</option>)}</select></label>
+              <label className="block text-sm font-semibold">Their account email<input className="input mt-1" type="email" required maxLength={254} value={person.email} onChange={(e) => setPerson({ ...person, email: e.target.value })} /></label>
+              <button className="btn-primary">Add organizer</button>
+            </form>
+            {organizers.length > 0 && <ul className="mt-4 divide-y divide-line text-sm">{organizers.map((o) => (
+              <li key={`${o.code}:${o.email}`} className="flex flex-wrap items-center gap-3 py-2"><span className="min-w-0 flex-1 break-words"><strong>{o.email}</strong> sees {data.codes.find((c) => c.code === o.code)?.label || o.code}</span><button type="button" className="btn-ghost !px-4 !py-2" onClick={() => void setOrganizer(o.code, o.email, false)}>Remove</button></li>
+            ))}</ul>}
+          </div>
         )}
       </section>
 

@@ -2,6 +2,7 @@
 
 // Browser-side helpers for Studio: database calls as the signed-in learner,
 // and the streaming build request.
+import type { Entry } from './studio';
 import { supabase } from './supabase';
 
 export interface Project {
@@ -13,6 +14,8 @@ export interface Project {
   published_version: number | null;
   published_at: string | null;
   removed_at: string | null;
+  /** The maker switched on entries from visitors. */
+  collects: boolean;
   updated_at: string;
 }
 export interface Version {
@@ -41,7 +44,7 @@ export interface Builder {
   is_public: boolean;
 }
 
-const COLUMNS = 'id,title,description,version,slug,published_version,published_at,removed_at,updated_at';
+const COLUMNS = 'id,title,description,version,slug,published_version,published_at,removed_at,collects,updated_at';
 
 /** Every call throws one plain message the page can show. */
 function need() {
@@ -68,6 +71,17 @@ export async function listProjects(): Promise<Project[]> {
   const { data, error } = await need().from('lv_studio_projects').select(COLUMNS).order('updated_at', { ascending: false });
   if (error) throw new Error('Could not load your projects. Refresh to try again.');
   return data as Project[];
+}
+export async function listEntries(project: string): Promise<Entry[]> {
+  const { data, error } = await need().from('lv_studio_entries').select('id,data,created_at').eq('project_id', project).order('created_at', { ascending: false }).limit(500);
+  if (error) throw new Error('Could not load your entries. Refresh to try again.');
+  return data as Entry[];
+}
+/** Pass null to delete every entry for the app. */
+export async function deleteEntries(project: string, ids: number[] | null): Promise<void> {
+  const all = need().from('lv_studio_entries').delete().eq('project_id', project);
+  const { error } = await (ids ? all.in('id', ids) : all);
+  if (error) throw new Error('That was not deleted. Check your connection and try again.');
 }
 export async function loadProject(id: string): Promise<{ project: Project; versions: Version[] }> {
   const db = need();

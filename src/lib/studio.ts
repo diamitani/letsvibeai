@@ -31,6 +31,7 @@ THE APP
 - The app runs in a locked sandbox: no network requests, no form posts, no sign-in, no payments. Never add fetch, XMLHttpRequest, WebSocket or external APIs. If the request needs one, build it with realistic sample data, label it as sample data in the interface, and say so in the summary.
 - Save user data with localStorage. It works and persists. Guard JSON.parse.
 - Handle forms in JavaScript with preventDefault.
+- Sending to the maker: only when the person asks to receive what visitors type (sign-ups, RSVPs, orders to follow up, feedback), check the form and then call window.LetsVibe.submit({ "Name": "...", "Email": "..." }) with 1 to 20 short text values. It returns a promise of { ok, message }. Wait for it, show the message, and clear the form only when ok is true. The visitor is asked to confirm by the page around the app, so do not add your own confirmation. If window.LetsVibe is missing, say this copy cannot send entries. Mention in the summary that entries must be switched on under Publish.
 - Images: inline SVG, emoji, CSS gradients, or https://picsum.photos/seed/WORD/800/600. Never invent other image links.
 
 QUALITY
@@ -185,6 +186,10 @@ set:function(t,p,v){t.setItem(p,v);return true},deleteProperty:function(t,p){t.r
 ownKeys:function(){return Object.keys(d)},getOwnPropertyDescriptor:function(t,p){return Object.prototype.hasOwnProperty.call(d,p)?{value:d[p],enumerable:true,configurable:true,writable:true}:undefined}})};
 Object.defineProperty(window,'localStorage',{value:make(data,true),configurable:true});
 Object.defineProperty(window,'sessionStorage',{value:make({},false),configurable:true});
+var waiting={},count=0;Object.defineProperty(window,'LetsVibe',{value:Object.freeze({submit:function(d){return new Promise(function(done){
+var id=++count;waiting[id]=done;try{parent.postMessage({type:'lv-entry',id:id,data:d},'*')}catch(e){delete waiting[id];done({ok:false,message:'That could not be sent.'})}})}})});
+addEventListener('message',function(e){var m=e.data;if(e.source!==parent||!m||m.type!=='lv-entry-result'||!waiting[m.id])return;
+var done=waiting[m.id];delete waiting[m.id];done({ok:m.ok===true,message:String(m.message||'')})});
 addEventListener('error',function(e){e.message&&send({type:'lv-error',message:String(e.message)+(e.lineno?' (line '+e.lineno+')':'')})});
 addEventListener('unhandledrejection',function(e){send({type:'lv-error',message:String(e.reason&&e.reason.message||e.reason)})});
 })();`;
@@ -210,6 +215,56 @@ export function cleanStorage(value: unknown): Record<string, string> | null {
     out[k] = v;
   }
   return out;
+}
+
+// ── Entries: what a visitor sends to an app's maker ──────────
+export interface Entry { id: number; data: Record<string, string>; created_at: string }
+export type EntryResult = { ok: boolean; message: string };
+
+/** 13 to 19 digits that pass the check every card number passes. */
+function looksLikeCard(text: string): boolean {
+  return (text.match(/\d(?:[ -]?\d){12,18}/g) || []).some((m) => {
+    const d = m.replace(/\D/g, '');
+    let sum = 0;
+    for (let i = 0; i < d.length; i++) {
+      let n = Number(d[d.length - 1 - i]);
+      if (i % 2) { n *= 2; if (n > 9) n -= 9; }
+      sum += n;
+    }
+    return sum % 10 === 0;
+  });
+}
+
+/** Accept a small, flat form. Refuse the things nobody should send to a stranger's app. */
+export function cleanEntry(value: unknown): { ok: true; data: Record<string, string> } | { ok: false; message: string } {
+  const bad = { ok: false as const, message: 'That could not be sent. Check what you typed and try again.' };
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return bad;
+  const fields = Object.entries(value as Record<string, unknown>);
+  if (!fields.length || fields.length > 20) return bad;
+  const data: [string, string][] = [];
+  for (const [k, v] of fields) {
+    const key = k.replace(/[\u0000-\u001f\s]+/g, ' ').trim();
+    if (!key || key.length > 60 || !['string', 'number', 'boolean'].includes(typeof v)) return bad;
+    const text = String(v).replace(/\u0000/g, '').trim();
+    if (text.length > 2000) return { ok: false, message: 'One of your answers is too long. Shorten it and try again.' };
+    if (/pass(word|code|phrase)|\b(cvv|cvc|ssn|pin)\b|social security|card number/i.test(key) || looksLikeCard(text)) {
+      return { ok: false, message: 'Not sent. Never share passwords, card numbers or ID numbers through an app like this.' };
+    }
+    data.push([key, text]);
+  }
+  const out = Object.fromEntries(data);
+  if (new TextEncoder().encode(JSON.stringify(out)).length > 5000) return { ok: false, message: 'That is too much to send at once. Shorten your answers and try again.' };
+  return { ok: true, data: out };
+}
+
+export const entryColumns = (entries: Entry[]): string[] => [...new Set(entries.flatMap((e) => Object.keys(e.data)))];
+
+/** A spreadsheet file. Text that a spreadsheet would run as a formula is marked as plain text. */
+export function entriesCsv(entries: Entry[]): string {
+  const cell = (t: string) => `"${(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`;
+  const columns = entryColumns(entries);
+  const rows = entries.map((e) => [e.created_at, ...columns.map((c) => e.data[c] ?? '')]);
+  return '\ufeff' + [['Received', ...columns], ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
 }
 
 // ── Starting points ──────────────────────────────────────────

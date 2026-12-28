@@ -261,6 +261,12 @@ export function fileName(title: string): string {
   return `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'my-app'}.html`;
 }
 
+/** GitHub's "new repository" page with the name and description typed in. Nothing is created until the member confirms there. */
+export function githubNewRepo(app: { title: string; description: string }): string {
+  const about = Array.from(app.description.replace(/\s+/g, ' ').trim()).slice(0, 200).join('');
+  return `https://github.com/new?${new URLSearchParams({ name: fileName(app.title).replace(/\.html$/, ''), description: about, visibility: 'public' })}`;
+}
+
 // ── Moving to another builder ────────────────────────────────
 // Each link opens the tool with the text already typed in. Nothing is built, and none of the
 // member's credits there are used, until they press send. Formats: docs.lovable.dev/integrations/build-with-url,

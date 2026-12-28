@@ -127,6 +127,14 @@ To change the price, change `studioPlan` in `src/lib/site.ts` and make a matchin
 "Export" in the workspace, and the links under the idea box, open Lovable, v0 or Google AI Studio with a description typed in.
 Members use their own accounts there. The list is `otherBuilders` in `src/lib/studio.ts`.
 
+"Export" also has a guided "Put it on GitHub" section. It downloads the app as `index.html` and opens GitHub's new
+repository page with the name typed in. The member finishes the steps in their own account, so we never hold a GitHub key.
+
+## Publishing rules
+
+The rules are at `/studio/rules` (`src/app/studio/rules/page.tsx`), linked from the publish box and every published app.
+They are hidden while Studio is off. Read them before you turn Studio on: they say what you will do after a report.
+
 ## Add a skill
 
 Add an entry to `skills` in `src/lib/studio.ts` with an id, a label, a short hint and the instruction for the AI.

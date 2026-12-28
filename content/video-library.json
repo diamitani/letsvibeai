@@ -457,5 +457,14 @@
   "seconds": 73.7,
   "src": "/videos/library/ai-daily/daily-2026-12-16.mp4",
   "poster": "/videos/library/ai-daily/daily-2026-12-16.jpg"
+ },
+ {
+  "id": "as-07-pop-to-github",
+  "category": "courses",
+  "title": "Google AI Studio 07: Build from a plan, then save it to GitHub",
+  "date": "2026-12-28",
+  "seconds": 274.7,
+  "src": "/videos/lessons/as-07-pop-to-github.mp4",
+  "poster": "/images/lessons/as-07-pop-to-github.jpg"
  }
 ]

@@ -20,7 +20,8 @@ export function AuthModal() {
     if (!modal.open) return;
     setError('');
     setNotice('');
-    setTimeout(() => first.current?.focus(), 50);
+    // Right away, not after a delay: a late move can send a password being typed into the email box.
+    first.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeAuth();
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';

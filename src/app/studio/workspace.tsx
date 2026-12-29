@@ -7,8 +7,10 @@ import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { studioOn } from '@/lib/site';
 import { MAX_HTML, fileName, githubNewRepo, handoffPrompt, nextSteps } from '@/lib/studio';
-import { NOTHING_YET, build, buildNotes, loadProject, rpc, tokenText, type Access, type Live, type Project, type Version } from '@/lib/studio-client';
+import { readPointer } from '@/lib/real-app';
+import { NOTHING_YET, build, buildNotes, loadProject, realRestore, rpc, tokenText, type Access, type Live, type Project, type Version } from '@/lib/studio-client';
 import { AppFrame } from '@/components/studio/AppFrame';
+import { RealCode, RealDownload, RealFrame, RealPublish } from '@/components/studio/RealApp';
 import { BuildChat, LiveCode, Plan } from '@/components/studio/LiveBuild';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
 import { PlanButton } from '@/components/studio/PlanButton';
@@ -161,6 +163,7 @@ function Workspace({ id }: { id: string }) {
   const [exporting, setExporting] = useState(false);
   const [tokens, setTokens] = useState<Access['tokens']>(null);
   const [upgrade, setUpgrade] = useState(false);
+  const [restoring, setRestoring] = useState(false);
   const [failed, setFailed] = useState('');
   const chatEnd = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -181,6 +184,8 @@ function Workspace({ id }: { id: string }) {
 
   const latest = versions[versions.length - 1];
   const current = versions.find((v) => v.n === showing) || latest;
+  // A full app has one running copy, always the latest. Older versions can be brought back but not run side by side.
+  const full = Boolean(latest && readPointer(latest.html));
   const old = Boolean(current && latest && current.n !== latest.n);
 
   const send = async (text: string, extra: { error?: string } = {}) => {
@@ -205,6 +210,12 @@ function Workspace({ id }: { id: string }) {
       setAppError(''); setProblem('');
       await load();
     } catch (e) { setProblem((e as Error).message); setPane('chat'); }
+  };
+  const goBack = async (n: number) => {
+    if (!full) return save(current.html, `Went back to version ${n}`);
+    setProblem(''); setRestoring(true);
+    try { await realRestore(id, n); await load(); } catch (e) { setProblem((e as Error).message); setPane('chat'); }
+    setRestoring(false);
   };
   const onAppError = useCallback((m: string) => setAppError((was) => was || m), []);
 
@@ -247,7 +258,7 @@ function Workspace({ id }: { id: string }) {
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6">{x.a}</p>
               </li>
             ))}
-            {busy === 'build' && <li><BuildChat prompt={asked} live={live} /></li>}
+            {busy === 'build' && <li><BuildChat prompt={asked} live={live} full={full} /></li>}
             {busy === 'ask' && (
               <li>
                 <p className="ml-6 whitespace-pre-wrap break-words rounded-2xl bg-white p-3 text-sm shadow-card">{asked}</p>
@@ -276,11 +287,11 @@ function Workspace({ id }: { id: string }) {
         </section>
 
         <section aria-label="Your app" className={`${pane === 'app' ? 'flex' : 'hidden'} min-w-0 flex-1 flex-col lg:flex`}>
-          {busy === 'build' && tab === 'preview' && <p className="border-b border-line bg-mist px-4 py-2 text-sm text-muted">Version {current.n} stays here until your change is ready.</p>}
+          {busy === 'build' && tab === 'preview' && <p className="border-b border-line bg-mist px-4 py-2 text-sm text-muted">{full ? 'Your app reloads here when the change is ready.' : `Version ${current.n} stays here until your change is ready.`}</p>}
           {old && !busy && (
             <div className="flex flex-wrap items-center gap-3 border-b border-line bg-mist px-4 py-2 text-sm">
-              <span>You are looking at version {current.n}.</span>
-              <button type="button" className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[#1D4ED8]" onClick={() => void save(current.html, `Went back to version ${current.n}`)}><RotateCcw className="h-4 w-4" aria-hidden /> Use this version</button>
+              <span>{full ? `You picked version ${current.n}. The app below is still version ${latest.n}.` : `You are looking at version ${current.n}.`}</span>
+              <button type="button" className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-[#1D4ED8]" disabled={restoring} onClick={() => void goBack(current.n)}><RotateCcw className="h-4 w-4" aria-hidden /> {restoring ? 'Going back…' : full ? `Go back to version ${current.n}` : 'Use this version'}</button>
               <button type="button" className="min-h-9 font-semibold text-muted hover:text-ink" onClick={() => setShowing(latest.n)}>Back to latest</button>
             </div>
           )}
@@ -292,7 +303,13 @@ function Workspace({ id }: { id: string }) {
             </div>
           )}
           <div className="min-h-0 flex-1 overflow-auto bg-mist">
-            {busy === 'build' && tab === 'code' ? <LiveCode live={live} /> : tab === 'code' ? (
+            {full ? (
+              <>
+                {/* Stays open behind the code, so the app does not start again. */}
+                <div className={`mx-auto h-full ${tab === 'code' ? 'hidden' : phone ? 'w-[390px] border-x border-line shadow-lift' : 'w-full'}`}><RealFrame key={latest.n} id={id} title={project.title} /></div>
+                {tab === 'code' && <RealCode key={latest.n} id={id} />}
+              </>
+            ) : busy === 'build' && tab === 'code' ? <LiveCode live={live} /> : tab === 'code' ? (
               <CodeEditor key={current.n} html={current.html} onSave={(h) => save(h, 'Edited the code by hand')} />
             ) : (
               <div className={`mx-auto h-full ${phone ? 'w-[390px] border-x border-line shadow-lift' : 'w-full'}`}>
@@ -302,8 +319,10 @@ function Workspace({ id }: { id: string }) {
           </div>
         </section>
       </div>
-      {exporting && <ExportDialog project={project} versions={versions.filter((v) => v.n <= current.n)} html={current.html} onClose={() => setExporting(false)} />}
-      {publishing && <PublishDialog project={project} sends={versions[versions.length - 1].html.includes('LetsVibe.submit')} onClose={() => setPublishing(false)} onChange={async () => { const { project: p } = await loadProject(id); setProject(p); }} />}
+      {exporting && full && <RealDownload project={project} onClose={() => setExporting(false)} />}
+      {publishing && full && <RealPublish onClose={() => setPublishing(false)} onDownload={() => { setPublishing(false); setExporting(true); }} />}
+      {exporting && !full && <ExportDialog project={project} versions={versions.filter((v) => v.n <= current.n)} html={current.html} onClose={() => setExporting(false)} />}
+      {publishing && !full && <PublishDialog project={project} sends={versions[versions.length - 1].html.includes('LetsVibe.submit')} onClose={() => setPublishing(false)} onChange={async () => { const { project: p } = await loadProject(id); setProject(p); }} />}
     </main>
   );
 }

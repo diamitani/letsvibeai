@@ -1,9 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 import { rateLimited } from '@/lib/event-api';
 import { MAX_HTML, MAX_PROMPT, buildMessages, pickSkills, readReply, type Turn } from '@/lib/studio';
+import { closingWords, describeParts, pointerPage, readPointer, wroteFiles } from '@/lib/real-app';
 import { ModelError, askModel, modelKey, wantsWholeApp } from '@/lib/studio-server';
+import { askV0, ownChat, realAppsOn } from '@/lib/v0-server';
 
-export const maxDuration = 300;
+export const maxDuration = 800;
 export const dynamic = 'force-dynamic';
 
 const MAX_BODY = 24_000;
@@ -38,7 +40,7 @@ export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const key = modelKey(req);
-  if (process.env.NEXT_PUBLIC_STUDIO !== '1' || !url || !anon || !key) return fail(503, 'Studio is not switched on yet.');
+  if (process.env.NEXT_PUBLIC_STUDIO !== '1' || !url || !anon || !(key || realAppsOn())) return fail(503, 'Studio is not switched on yet.');
   // Counts everyone on one Wi-Fi together, so it must fit a full workshop. The database sets each person's limit.
   if (rateLimited(req, 'studio-build', 1000)) return fail(429, 'Too many requests. Wait a few minutes.');
 
@@ -47,7 +49,7 @@ export async function POST(req: Request) {
 
   const raw = await req.text();
   if (raw.length > MAX_BODY) return fail(413, 'That request is too long. Shorten it and try again.');
-  let body: { projectId?: unknown; message?: unknown; error?: unknown; skills?: unknown; mode?: unknown };
+  let body: { projectId?: unknown; message?: unknown; error?: unknown; skills?: unknown; mode?: unknown; kind?: unknown };
   try { body = JSON.parse(raw) || {}; } catch { return fail(400, 'Could not read that request.'); }
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const projectId = typeof body.projectId === 'string' ? body.projectId : null;
@@ -77,6 +79,16 @@ export async function POST(req: Request) {
     if (latest.error) return fail(502, 'Could not open that project. Try again.');
     html = latest.data.html;
     history = [...data].reverse();
+  }
+
+  // A project stays the kind it started as.
+  const pointer = readPointer(html);
+  const real = projectId ? Boolean(pointer) : body.kind === 'full';
+  if (real && !realAppsOn()) return fail(503, 'Full apps are paused right now. Your work is saved.');
+  if (!real && !key) return fail(503, 'One-page apps are paused right now. Your work is saved.');
+  if (pointer) try { await ownChat(pointer.chat, auth.user.id); } catch (e) {
+    console.error('studio chat check failed', e instanceof Error ? e.message : e);
+    return fail(502, 'Could not open that project. Try again.');
   }
 
   const { data: spend, error: spendError } = await db.rpc('lv_studio_spend');
@@ -118,7 +130,43 @@ export async function POST(req: Request) {
         const { error } = await db.rpc('lv_studio_use_tokens', { p_tokens: n });
         if (error) console.error('studio token count failed', error.message);
       };
+      const save = async (title: string, summary: string, file: string) => {
+        const { data, error } = await db.rpc('lv_studio_save', { p_project: projectId, p_title: title, p_prompt: savedPrompt, p_summary: summary, p_html: file });
+        if (error || !data) {
+          console.error('studio save failed', error?.message);
+          await giveBack(error?.message === 'too_many_projects' ? 'You have 50 projects, which is the limit. Delete one to start another.' : 'Your app was built but could not be saved. Please try again.');
+        } else {
+          send({ type: 'done', project: data, version: { n: data.version, prompt: savedPrompt, summary, html: file }, remaining: spend.remaining });
+        }
+      };
       try {
+        if (real) {
+          let stepsAt = 0;
+          const onParts = (parts: unknown) => {
+            if (Date.now() - stepsAt < 300) return;
+            stepsAt = Date.now();
+            send({ type: 'steps', ...describeParts(parts) });
+          };
+          const skillText = chosen.length ? `\n\nApply these skills:\n${chosen.map((s) => `- ${s.label}: ${s.instruction}`).join('\n')}` : '';
+          const text = ask
+            ? `Answer this question about the app in plain English for a beginner, in under 200 words. Do not change any files.\n\n${message}`
+            : message + skillText;
+          const made = await askV0({ chat: pointer?.chat, text, user: auth.user.id, paid: use.paid }, onParts, AbortSignal.timeout(770_000));
+          tokens += made.tokens;
+          await count();
+          const words = closingWords(made.parts, ask ? 1500 : 600);
+          if (ask) {
+            if (words) send({ type: 'answer', text: words, remaining: spend.remaining });
+            else await giveBack('No answer came back. Please ask again.');
+          } else if (!wroteFiles(made.parts)) {
+            // Nothing was made: v0 said no, or only talked. Its own words explain it best.
+            send({ type: 'error', message: words || REPLY_TEXT.declined, remaining: spend.remaining });
+          } else {
+            await save((made.title || message).slice(0, 80), words, pointerPage({ chat: made.chat, message: made.message }));
+          }
+          return;
+        }
+        if (!key) return;
         const signal = AbortSignal.timeout(280_000);
         const messages = buildMessages({ message, html, history, error: appError, skills: ask ? [] : chosen, ask });
         if (ask) {
@@ -147,15 +195,7 @@ export async function POST(req: Request) {
         } else if (result.html.length > MAX_HTML) {
           await giveBack(REPLY_TEXT.truncated);
         } else {
-          const { data, error } = await db.rpc('lv_studio_save', {
-            p_project: projectId, p_title: result.name, p_prompt: savedPrompt, p_summary: result.summary, p_html: result.html,
-          });
-          if (error || !data) {
-            console.error('studio save failed', error?.message);
-            await giveBack(error?.message === 'too_many_projects' ? 'You have 50 projects, which is the limit. Delete one to start another.' : 'Your app was built but could not be saved. Please try again.');
-          } else {
-            send({ type: 'done', project: data, version: { n: data.version, prompt: savedPrompt, summary: result.summary, html: result.html }, remaining: spend.remaining });
-          }
+          await save(result.name, result.summary, result.html);
         }
       } catch (e) {
         console.error('studio build failed', e instanceof Error ? e.message : e);

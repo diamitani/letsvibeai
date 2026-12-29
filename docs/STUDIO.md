@@ -73,6 +73,34 @@ Free tries cost nothing. All free members together share 300 builds a day (chang
 Free models also have a daily request limit for the whole site: 50 if your account ever bought less than $10 of credit,
 1,000 otherwise ([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)).
 
+## Full apps through v0
+
+Studio makes two kinds of app. A **one-page app** is a single HTML file written by the AI above: quick, cheap, and it can be published here. A **full app** is a React and Next.js project with several pages. v0 writes it and runs it in v0's own sandbox. The choice only appears once a v0 key is set.
+
+### Turn full apps on
+
+1. Sign in at v0.app. Pick a plan: the free one has a small one-time credit and a few messages a day, so it is only good for testing.
+2. Set a spending limit in v0's billing settings.
+3. In v0, open Settings, then Keys, and create a key.
+4. In Vercel, add it as a sensitive variable named `V0_API_KEY` for Production, then redeploy.
+
+To turn full apps off, remove the key and redeploy. People keep their projects, but cannot open full apps until the key is back.
+
+Optional: `V0_MODEL` (default `v0-mini`), `V0_PAID_MODEL` (a stronger model for paying members), `STUDIO_PREVIEW_ORIGIN` (the address apps run on; change it in `src/middleware.ts` too).
+
+### How it is put together
+
+- `src/lib/v0-server.ts` talks to v0. It never sends a build twice, because v0 would charge twice.
+- v0 keeps the project. Our database keeps a pointer to it in each version (`src/lib/real-app.ts`), so no database change was needed. A pointer proves nothing: the server asks v0 who the chat belongs to before using it.
+- Apps run at `letsvibeai-inky.vercel.app`, a different site from letsvibeai.com, so an app cannot reach a member's account. Anyone else who visits that address is sent to letsvibeai.com. The frame opens with a signed pass for one app that lasts four hours.
+- Cost: v0 reports dollars. A member's plan is charged 500,000 tokens a dollar, so 3 million tokens is about $6 of v0. Check this against the first real bills before selling the plan.
+
+### Not there yet
+
+- Publishing full apps. v0 would create one Vercel project for each app, and all previews share one address, so that address must not be used for the public.
+- Editing full-app code by hand. People read it, download it, or ask for a change.
+- Two full apps of the same person share browser storage, so they can see each other's saved data if they use the same names.
+
 ## How it works
 
 | Part | Where |
@@ -83,7 +111,7 @@ Free models also have a daily request limit for the whole site: 50 if your accou
 | Screens | `src/app/studio`, `src/app/p`, `src/app/b`, `src/app/admin` |
 | Data, limits and access rules | `supabase/migrations` |
 
-- Each app is one HTML file, saved as numbered versions.
+- Each one-page app is one HTML file, saved as numbered versions.
 - Apps run in a sandboxed frame. They cannot read a visitor's LetsVibeAI account, load the network or open other pages.
   What people type into an app is stored in their own browser.
 - Courses are free. Studio gives everyone 3 free builds in total, then it is a monthly plan that buys 3 million AI tokens
@@ -197,7 +225,3 @@ The reply starts with a short `<plan>` in plain words, so there is something to 
 `src/components/studio/LiveBuild.tsx` turns these into the plan, the parts list, the code view and a preview that draws itself. The preview uses the same locked frame and policy as a finished app. It leaves out scripts in the page body until the app is finished, so buttons only work at the end. When an app is being changed, the current version stays on screen until the new one is saved.
 
 The plan is not stored. It can be reread until the page is refreshed.
-
-### Why apps are one HTML file and not React components
-
-v0 writes React components for a Next.js project, which then has to be installed and compiled before it runs. Studio writes one HTML file: it runs at once in any browser, costs little to make, and a beginner can download and open it. To continue in v0 or another builder, use Export.

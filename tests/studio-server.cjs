@@ -98,3 +98,13 @@ test('a reply that is cut off is still counted', async () => {
   await assert.rejects(S.askModel('or', [{ role: 'user', content: 'y'.repeat(400) }], () => {}, undefined, { paid: true, onTokens: (n) => counted.push(n) }));
   assert.deepEqual(counted, [200]);
 });
+
+test('thinking and waiting are passed on, and thinking is never mixed into the reply', async () => {
+  const thoughts = [];
+  let waits = 0, calls = 0;
+  const S = load({ OPENROUTER_API_KEY: 'or' }, async () => (calls++ ? stream({ choices: [{ delta: { reasoning: 'hm ' } }] }, { choices: [{ delta: { reasoning: 'ok' } }] }, say('done'))() : new Response('{}', { status: 503 })));
+  const out = await S.askModel('or', [{ role: 'user', content: 'hi' }], () => {}, undefined, { retryWait: 0, onThought: (t) => thoughts.push(t), onWait: () => { waits++; } });
+  assert.equal(out, 'done');
+  assert.deepEqual(thoughts, ['hm ', 'hm ok']);
+  assert.equal(waits, 1);
+});

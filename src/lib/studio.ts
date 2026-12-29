@@ -16,7 +16,8 @@ export interface Turn {
 
 export const SYSTEM_PROMPT = `You are the builder inside LetsVibeAI Studio. You turn a beginner's plain-English request into a working web app.
 
-OUTPUT FORMAT. Reply with exactly these parts and nothing else:
+OUTPUT FORMAT. Reply with exactly these parts, in this order, and nothing else:
+<plan>Two to five short lines, each starting with "- ". Tell the beginner what you are about to make or change and why, in plain words. They read this while they wait, so no code, library names or jargon.</plan>
 <summary>One to three short sentences for a beginner: what you built or changed, and one thing to try next. Plain words, no hype.</summary>
 <name>Two to four word app name</name>
 Then EITHER the complete app:
@@ -116,7 +117,9 @@ export type BuildResult =
 const trimEdge = (s: string) => s.replace(/^\r?\n/, '').replace(/\r?\n[ \t]*$/, '');
 
 /** Read a model reply and produce the new file, applying edits to the current one. */
-export function readReply(reply: string, current = ''): BuildResult {
+export function readReply(full: string, current = ''): BuildResult {
+  // The plan is only for reading along. Dropping it keeps a tag it mentions from being taken for the app.
+  const reply = full.replace(/^\s*<plan>[\s\S]*?<\/plan>/, '');
   const summary = (between(reply, 'summary') || '').replace(/\s+/g, ' ').trim().slice(0, 600);
   const name = (between(reply, 'name') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
 
@@ -296,6 +299,49 @@ export function appParts(code: string): string[] {
   }
   return [...new Set(parts)];
 }
+
+/** What can be shown so far from a reply that is still arriving. */
+export interface LiveReply {
+  plan: string[];
+  /** The app or the changes, as far as they are written. */
+  code: string;
+  /** True once `code` is a whole app rather than changes to one. */
+  whole: boolean;
+  finished: boolean;
+}
+export function liveReply(soFar: string): LiveReply {
+  const planOpen = soFar.indexOf('<plan>');
+  const planEnd = soFar.indexOf('</plan>');
+  const planText = planOpen === -1 ? '' : soFar.slice(planOpen + 6, planEnd === -1 ? undefined : planEnd);
+  const plan = planText.replace(/<[^>]*$/, '').split('\n').map((l) => l.replace(/^\s*[-*•]\s*/, '').trim()).filter(Boolean).slice(0, 8);
+  const rest = planEnd === -1 ? (planOpen === -1 ? soFar : '') : soFar.slice(planEnd + 7);
+  const app = rest.indexOf('<app>');
+  if (app !== -1) {
+    const close = rest.lastIndexOf('</app>');
+    return { plan, code: rest.slice(app + 5, close > app ? close : undefined), whole: true, finished: close > app };
+  }
+  const edit = rest.indexOf('<edit>');
+  const code = edit === -1 ? '' : [...rest.slice(edit).matchAll(/<replace>([\s\S]*?)(?:<\/replace>|$)/g)].map((m) => m[1].trim()).join('\n\n');
+  return { plan, code, whole: false, finished: false };
+}
+
+/**
+ * The start of a half-written app that is safe to draw: everything up to its first script in the body.
+ * Each call returns the same text as before with more on the end, so a page can be fed only what is new.
+ */
+export function drawable(html: string): string {
+  const body = html.match(/<body\b[^>]*>/i);
+  if (body?.index === undefined) return '';
+  const script = html.slice(body.index).search(/<script\b/i);
+  const out = script === -1 ? html : html.slice(0, body.index + script);
+  const open = out.lastIndexOf('<');
+  return open > out.lastIndexOf('>') ? out.slice(0, open) : out;
+}
+
+/** An empty locked page that draws an app piece by piece as the pieces arrive. Same rules as a finished app. */
+export const LIVE_DOCUMENT = `<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="${APP_POLICY}"><script>
+addEventListener('message',function(e){if(e.source!==parent||!e.ports[0])return;var port=e.ports[0],open=false;
+port.onmessage=function(m){if(!open){open=true;document.open()}document.write(m.data)}});</script>`;
 
 // ── Ideas for the next message ───────────────────────────────
 export const nextSteps = {

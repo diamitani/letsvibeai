@@ -113,3 +113,29 @@ test('entries download as a safe spreadsheet', () => {
   const csv = S.entriesCsv([{ id: 1, created_at: 't1', data: { Name: '=HYPERLINK("x")' } }, { id: 2, created_at: 't2', data: { Email: 'a@b.c' } }]);
   assert.equal(csv, '\ufeff"Received","Name","Email"\r\n"t1","\'=HYPERLINK(""x"")",""\r\n"t2","","a@b.c"');
 });
+
+test('a reply can be followed while it is still arriving', () => {
+  const full = '<plan>\n- A tip splitter for <b>unequal</b> shares\n- Saves the bill\n</plan>\n<summary>s</summary><name>Tips</name><app><!DOCTYPE html><html><head><style>p{}</style></head><body><h1>Tips</h1><p>Hi</p><script>if (1 < 2) go();</script></body></html></app>';
+  assert.deepEqual(S.liveReply(''), { plan: [], code: '', whole: false, finished: false });
+  assert.deepEqual(S.liveReply('<plan>\n- A tip').plan, ['A tip']);
+  const done = S.liveReply(full);
+  assert.equal(done.plan.length, 2);
+  assert.ok(done.whole && done.finished && done.code.startsWith('<!DOCTYPE') && done.code.endsWith('</html>'));
+  assert.equal(S.liveReply('<plan>- x</plan><edit><find>a</find><replace>new co').code, 'new co');
+
+  // Drawn piece by piece: only ever adds to the end, and never includes a script from the body.
+  let was = '';
+  for (let i = 0; i <= full.length; i++) {
+    const { code, whole } = S.liveReply(full.slice(0, i));
+    const now = whole ? S.drawable(code) : '';
+    assert.ok(now.startsWith(was), `went backwards at ${i}`);
+    assert.ok(!now.includes('<script') && !now.includes('<scr'));
+    was = now;
+  }
+  assert.ok(was.endsWith('<p>Hi</p>'));
+});
+
+test('a plan that mentions a tag does not change what gets built', () => {
+  const r = S.readReply(`<plan>- I will write <app> and <edit> parts</plan><summary>s</summary><name>N</name><app>${page}</app>`);
+  assert.ok(r.ok && r.html.includes('<html'));
+});

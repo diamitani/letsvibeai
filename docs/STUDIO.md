@@ -182,3 +182,22 @@ Errors say what happened, that the work is safe, and what to do next.
 ## Test
 
 `node --test tests/studio.cjs tests/studio-server.cjs tests/billing.cjs`
+
+## What people see during a build
+
+The reply starts with a short `<plan>` in plain words, so there is something to read within seconds. The build address sends one JSON object per line:
+
+| Line | Meaning |
+| --- | --- |
+| `waiting` | The AI is busy and is being asked again |
+| `thinking` | The model's own thinking, for models that share it. The free model does not: with thinking on it took over two minutes |
+| `progress` | The newest piece of the reply, overlapping the piece before |
+| `done`, `answer` or `error` | The end |
+
+`src/components/studio/LiveBuild.tsx` turns these into the plan, the parts list, the code view and a preview that draws itself. The preview uses the same locked frame and policy as a finished app. It leaves out scripts in the page body until the app is finished, so buttons only work at the end. When an app is being changed, the current version stays on screen until the new one is saved.
+
+The plan is not stored. It can be reread until the page is refreshed.
+
+### Why apps are one HTML file and not React components
+
+v0 writes React components for a Next.js project, which then has to be installed and compiled before it runs. Studio writes one HTML file: it runs at once in any browser, costs little to make, and a beginner can download and open it. To continue in v0 or another builder, use Export.

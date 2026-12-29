@@ -7,9 +7,9 @@ import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { studioOn } from '@/lib/site';
 import { MAX_HTML, fileName, githubNewRepo, handoffPrompt, nextSteps } from '@/lib/studio';
-import { build, loadProject, rpc, tokenText, type Access, type Project, type Version } from '@/lib/studio-client';
+import { NOTHING_YET, build, buildNotes, loadProject, rpc, tokenText, type Access, type Live, type Project, type Version } from '@/lib/studio-client';
 import { AppFrame } from '@/components/studio/AppFrame';
-import { BuildProgress } from '@/components/studio/BuildProgress';
+import { BuildChat, LiveCode, Plan } from '@/components/studio/LiveBuild';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
 import { PlanButton } from '@/components/studio/PlanButton';
 import { PromptBox } from '@/components/studio/PromptBox';
@@ -129,6 +129,17 @@ function CodeEditor({ html, onSave }: { html: string; onSave: (html: string) => 
   );
 }
 
+/** What the AI planned for a version made in this visit. */
+function HowItWasBuilt({ note }: { note?: { plan: string[]; seconds: number } }) {
+  if (!note?.plan.length) return null;
+  return (
+    <details className="mb-1 text-muted">
+      <summary className="inline-flex min-h-8 cursor-pointer items-center font-semibold hover:text-ink">Built in {note.seconds} {note.seconds === 1 ? 'second' : 'seconds'}. See the plan</summary>
+      <Plan lines={note.plan} />
+    </details>
+  );
+}
+
 function Workspace({ id }: { id: string }) {
   const [project, setProject] = useState<Project | null>(null);
   const [versions, setVersions] = useState<Version[]>([]);
@@ -139,7 +150,8 @@ function Workspace({ id }: { id: string }) {
   const [ask, setAsk] = useState(false);
   const [answers, setAnswers] = useState<{ q: string; a: string }[]>([]);
   const [busy, setBusy] = useState<'build' | 'ask' | null>(null);
-  const [progress, setProgress] = useState({ chars: 0, tail: '' });
+  const [live, setLive] = useState<Live>(NOTHING_YET);
+  const [asked, setAsked] = useState('');
   const [problem, setProblem] = useState('');
   const [appError, setAppError] = useState('');
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
@@ -164,7 +176,8 @@ function Workspace({ id }: { id: string }) {
     load().catch((e: Error) => setFailed(e.message));
     loadAccess();
   }, [load, loadAccess]);
-  useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }); }, [versions.length, answers.length, busy]);
+  const answer = busy === 'ask' ? live.text : '';
+  useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }); }, [versions.length, answers.length, busy, answer]);
 
   const latest = versions[versions.length - 1];
   const current = versions.find((v) => v.n === showing) || latest;
@@ -172,16 +185,17 @@ function Workspace({ id }: { id: string }) {
 
   const send = async (text: string, extra: { error?: string } = {}) => {
     const asking = ask && !extra.error;
-    setBusy(asking ? 'ask' : 'build'); setProblem(''); setUpgrade(false); setProgress({ chars: 0, tail: '' });
-    if (!asking) { setTab('preview'); setPane('app'); }
+    setBusy(asking ? 'ask' : 'build'); setProblem(''); setUpgrade(false); setLive(NOTHING_YET); setAsked(text);
+    if (!asking) setTab('preview');
+    setPane('chat'); // on a phone, the plan and steps are what to watch
     track('studio_build', { kind: asking ? 'ask' : extra.error ? 'fix' : 'change' });
-    const r = await build({ projectId: id, message: text, skills: picked, mode: asking ? 'ask' : 'build', ...extra }, setProgress);
+    const r = await build({ projectId: id, message: text, skills: picked, mode: asking ? 'ask' : 'build', ...extra }, setLive);
     setBusy(null);
     if (typeof r.remaining === 'number') setRemaining(r.remaining);
     loadAccess();
     if (r.type === 'error') { setProblem(r.message); setUpgrade(Boolean(r.upgrade)); setPane('chat'); return; }
     if (r.type === 'answer') { setAnswers((a) => [...a, { q: text, a: r.text }]); setMessage(''); return; }
-    setAppError(''); setMessage(''); setPicked([]);
+    setAppError(''); setMessage(''); setPicked([]); setPane('app');
     setVersions((v) => [...v, r.version].slice(-30)); setShowing(r.version.n);
     setProject((p) => p && { ...p, version: r.version.n });
   };
@@ -221,6 +235,7 @@ function Workspace({ id }: { id: string }) {
               <li key={v.n}>
                 <p className="ml-6 whitespace-pre-wrap break-words rounded-2xl bg-white p-3 text-sm shadow-card">{v.prompt}</p>
                 <div className="mt-2 text-sm leading-6">
+                  <HowItWasBuilt note={buildNotes.get(`${id}:${v.n}`)} />
                   {v.summary && <p>{v.summary}</p>}
                   <button type="button" aria-pressed={v.n === current.n} onClick={() => { setShowing(v.n); setAppError(''); setTab('preview'); setPane('app'); }} className={`mt-1 inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold ${v.n === current.n ? 'border-signal bg-signal/10 text-[#1D4ED8]' : 'border-line text-muted hover:text-ink'}`}>Version {v.n}</button>
                 </div>
@@ -232,7 +247,13 @@ function Workspace({ id }: { id: string }) {
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6">{x.a}</p>
               </li>
             ))}
-            {busy === 'ask' && <li role="status" className="text-sm text-muted">Reading your app…</li>}
+            {busy === 'build' && <li><BuildChat prompt={asked} live={live} /></li>}
+            {busy === 'ask' && (
+              <li>
+                <p className="ml-6 whitespace-pre-wrap break-words rounded-2xl bg-white p-3 text-sm shadow-card">{asked}</p>
+                {live.text ? <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6">{live.text}</p> : <p role="status" className="mt-2 text-sm text-muted">{live.waiting ? 'The AI is busy, trying again…' : 'Reading your app…'}</p>}
+              </li>
+            )}
             <li aria-hidden><div ref={chatEnd} /></li>
           </ol>
           <div className="border-t border-line p-3">
@@ -255,6 +276,7 @@ function Workspace({ id }: { id: string }) {
         </section>
 
         <section aria-label="Your app" className={`${pane === 'app' ? 'flex' : 'hidden'} min-w-0 flex-1 flex-col lg:flex`}>
+          {busy === 'build' && tab === 'preview' && <p className="border-b border-line bg-mist px-4 py-2 text-sm text-muted">Version {current.n} stays here until your change is ready.</p>}
           {old && !busy && (
             <div className="flex flex-wrap items-center gap-3 border-b border-line bg-mist px-4 py-2 text-sm">
               <span>You are looking at version {current.n}.</span>
@@ -270,7 +292,7 @@ function Workspace({ id }: { id: string }) {
             </div>
           )}
           <div className="min-h-0 flex-1 overflow-auto bg-mist">
-            {busy === 'build' ? <BuildProgress {...progress} /> : tab === 'code' ? (
+            {busy === 'build' && tab === 'code' ? <LiveCode live={live} /> : tab === 'code' ? (
               <CodeEditor key={current.n} html={current.html} onSave={(h) => save(h, 'Edited the code by hand')} />
             ) : (
               <div className={`mx-auto h-full ${phone ? 'w-[390px] border-x border-line shadow-lift' : 'w-full'}`}>

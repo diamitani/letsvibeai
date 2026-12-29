@@ -8,6 +8,10 @@ const frames = "frame-src 'self' https://www.youtube.com https://www.youtube-noc
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: { unoptimized: true },
+  // Old or guessed addresses that people still open.
+  async redirects() {
+    return ['/product', '/products'].map((source) => ({ source, destination: '/pricing', permanent: false }));
+  },
   async headers() {
     return [{ source: '/:path*', headers: [{ key: 'Content-Security-Policy', value: frames }] }];
   },

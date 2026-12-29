@@ -51,9 +51,12 @@ function loadPrompts(): LibraryItem[] {
     const title = part.split('\n')[0].replace(/^##\s+/, '').trim();
     const body = part.split('\n').slice(1).join('\n').trim();
     const fence = body.match(/```[a-z]*\n([\s\S]*?)```/);
+    // Two sections can share a heading. Each still needs its own address.
+    const base = slugify(title);
+    const same = items.filter((i) => i.title === title).length;
     items.push({
       kind: 'prompts',
-      slug: slugify(title),
+      slug: same ? `${base}-${same + 1}` : base,
       title,
       summary: firstParagraph(body.replace(/```[\s\S]*?```/g, '')),
       source: 'resources/prompt-library.md',

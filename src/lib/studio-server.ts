@@ -55,6 +55,16 @@ function kindOf(status: number, detail: string) {
   return status === 503 ? 'busy' : 'failed';
 }
 
+export interface AskOptions {
+  paid?: boolean;
+  onTokens?: (tokens: number) => void;
+  /** The model's thinking so far. Only some models share it. */
+  onThought?: (soFar: string) => void;
+  /** The model was busy, and we are about to wait and ask again. */
+  onWait?: () => void;
+  retryWait?: number;
+}
+
 /**
  * Ask the model for a reply, calling onText with the full text so far as it arrives.
  * `paid` picks the members' model. onTokens reports what the call used, even if it failed part way.
@@ -64,7 +74,7 @@ export async function askModel(
   messages: { role: string; content: string }[],
   onText: (soFar: string) => void,
   signal: AbortSignal,
-  { paid = false, onTokens, retryWait = 5_000 }: { paid?: boolean; onTokens?: (tokens: number) => void; retryWait?: number } = {},
+  { paid = false, retryWait = 5_000, ...on }: AskOptions = {},
 ): Promise<string> {
   const { base, body } = service(paid);
   // Free models are often busy for a few seconds, so keep asking for about a minute.
@@ -81,8 +91,9 @@ export async function askModel(
     const detail = `gateway ${res.status}: ${(await res.text().catch(() => '')).slice(0, 300)}`;
     const kind = kindOf(res.status, detail);
     // Paid credit has run out: build with the free model rather than turn a member away.
-    if (kind === 'credit' && paid && !isFree(paid) && isFree(false)) return askModel(key, messages, onText, signal, { onTokens, retryWait });
+    if (kind === 'credit' && paid && !isFree(paid) && isFree(false)) return askModel(key, messages, onText, signal, { retryWait, ...on });
     if (kind !== 'busy' || --tries < 1) throw new ModelError(kind, detail);
+    on.onWait?.();
     await new Promise((done) => setTimeout(done, retryWait));
   }
 
@@ -90,20 +101,22 @@ export async function askModel(
   const decoder = new TextDecoder();
   let buffer = '';
   let text = '';
+  let thought = '';
   let used = 0;
   const readLine = (line: string) => {
     if (!line.startsWith('data:')) return;
     const data = line.slice(5).trim();
     if (!data || data === '[DONE]') return;
-    let chunk: { error?: { code?: number | string; message?: string }; choices?: { delta?: { content?: string } }[]; usage?: { total_tokens?: number } };
+    let chunk: { error?: { code?: number | string; message?: string }; choices?: { delta?: { content?: string; reasoning?: string } }[]; usage?: { total_tokens?: number } };
     try { chunk = JSON.parse(data); } catch { return; }
     if (chunk.usage?.total_tokens) used = chunk.usage.total_tokens;
     if (chunk.error) {
       const detail = `gateway stream: ${chunk.error.message || 'unknown'}`;
       throw new ModelError(kindOf(Number(chunk.error.code) || 0, detail), detail);
     }
-    const part = chunk.choices?.[0]?.delta?.content;
-    if (part) { text += part; onText(text); }
+    const { content, reasoning } = chunk.choices?.[0]?.delta || {};
+    if (reasoning) { thought += reasoning; on.onThought?.(thought); }
+    if (content) { text += content; onText(text); }
   };
   try {
     for (;;) {
@@ -117,6 +130,6 @@ export async function askModel(
   } finally {
     // If the service never sent a count (a cut-off reply), estimate about four characters to a token.
     if (!used && text) used = Math.ceil((messages.reduce((n, m) => n + m.content.length, 0) + text.length) / 4);
-    if (used) onTokens?.(used);
+    if (used) on.onTokens?.(used);
   }
 }

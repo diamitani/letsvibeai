@@ -28,15 +28,25 @@ While that variable is set, Studio uses OpenRouter with the free models in `src/
 The idea box and the privacy page say so. If your OpenRouter account blocks such hosts, allow free endpoints that train at
 openrouter.ai/settings/privacy.
 
-What we saw on December 26, 2026, building the sample apps with real free models:
+What we saw building real apps with the free models on December 26 and 29, 2026:
 
 | Free model | Result | Usable on the live site |
 | --- | --- | --- |
-| GLM 5.3, Gemma 4 31B | Refused every time: "temporarily rate-limited" | Yes, when they answer |
+| **Particle-1 (the default)** | 6 new apps and 3 changes, all complete. 39 to 60 seconds each with "thinking" off | Yes. [Particle's terms](https://particle.ai/terms/) allow use inside your own app, and it says it does not keep or train on prompts. It also calls free access "for testing", with no promise it stays up |
+| GLM 5.3, Gemma 4, INTELLECT-4 | Busy every time | Not dependable |
 | Flint | No output in 280 seconds | No |
 | NVIDIA Nemotron | Built working apps | **No.** [NVIDIA's terms](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf) allow trial use only |
 
-So free models alone are not dependable, and free tries fall back to a cheap paid model. Members never use free models.
+Things to know about Particle-1:
+
+- It is often busy for a few seconds. Studio asks again every 5 seconds for about a minute before showing "very busy".
+- It garbles small edits, so on a free model Studio asks for the whole app on every change.
+- Its terms cover the United States and other places it supports, and people aged 18 or over holding the account.
+- It could be withdrawn without notice. Then set `OPENROUTER_MODELS` to another free model, or a cheap paid one.
+- Do not list GLM or INTELLECT-4 with thinking switched off: they refuse, and the whole request fails.
+
+Free services we ruled out: Groq (8,000 tokens a minute, a build needs more) and Google Gemini (its free tier may not
+serve people in the EU, UK or Switzerland, or sites likely to be used by under-18s).
 
 ### What a plan buys: tokens
 
@@ -44,7 +54,7 @@ A token is a small piece of text, about four characters. AI services charge by t
 
 | Who | AI used | Who pays the AI |
 | --- | --- | --- |
-| Free tries (3 builds) | `OPENROUTER_MODELS`: free models, then Haiku 5.5 if they are busy | Nobody, or your OpenRouter credit |
+| Free tries (3 builds) | `OPENROUTER_MODELS`, default `particle-ai/particle-1:free` | Nobody |
 | Members ($19 a month, or an access code) | `OPENROUTER_PAID_MODELS`, default `anthropic/claude-haiku-5.5` | Your OpenRouter credit |
 
 Each member gets **3,000,000 tokens a month**. Every build and question is counted, and the workspace shows what is left.
@@ -55,12 +65,10 @@ One real test build of a new app used 16,033 tokens. At the default model's pric
 ($0.10 per million read, $0.50 per million written) that is under one cent, and a member who used every token would cost
 at most about $1.50. A single request over 100,000 tokens costs five times as much; normal apps are far smaller.
 
-**Keep credit in the OpenRouter account.** With no credit, members see "Studio is out of building credit". Turn on
-automatic top-up there before selling.
+**Before selling the plan, keep credit in the OpenRouter account.** With no credit, members are moved to the free model:
+Studio keeps working, but it is slower and can be busy, which is not what they paid for.
 
-A free try that falls back to the paid model usually costs about a cent or less. All free members together share 300
-builds a day (change it in `/admin`), so free tries should stay under about $3 on a busy day. Unusually large apps cost
-more. To spend nothing on free tries, set `OPENROUTER_MODELS` to the two free models only.
+Free tries cost nothing. All free members together share 300 builds a day (change it in `/admin`).
 
 Free models also have a daily request limit for the whole site: 50 if your account ever bought less than $10 of credit,
 1,000 otherwise ([OpenRouter limits](https://openrouter.ai/docs/api_reference/limits)).

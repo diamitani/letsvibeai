@@ -30,7 +30,7 @@ flowchart LR
 1. The route checks the sign-in and the size of the request.
 2. The database takes one build from the person's allowance and one from the site's daily free total. It does this in a
    single locked step, so sending many requests at once cannot get around it.
-3. The AI writes the app. Free tries ask free models first, members use the paid one.
+3. The AI writes the app. Free tries use a free model, members use the paid one.
 4. The screen shows each heading, field and button as it is written.
 5. The route saves a new numbered version and counts the tokens. Old versions are never changed.
 6. If the build fails, it is given back. The tokens it used still count, because the AI company still charges for them.
@@ -66,16 +66,17 @@ storage is not the first limit. The first limits are OpenRouter credit and OpenR
 
 | Problem | What people see | What you do |
 | --- | --- | --- |
-| OpenRouter credit runs out | "Studio is out of building credit" and the build is given back | Add credit. Turn on automatic top-up so this never happens |
-| Free models are busy | Nothing. The cheap paid model takes over | Nothing |
+| OpenRouter credit runs out | Members are moved to the free model: slower, and it can be busy | Add credit. Turn on automatic top-up so this never happens |
+| The free model is busy | Studio keeps asking for about a minute, then "very busy" and the build is given back | Nothing. If it happens a lot, change `OPENROUTER_MODELS` |
+| The free model is withdrawn | "The builder stopped before it finished" and the build is given back | Set `OPENROUTER_MODELS` to another model |
 | Database is down | Builds stop and published apps do not open. Courses still work | Check Supabase status |
 | Stripe is down | Checkout fails. Current members keep building | Wait. Stripe sends missed messages again |
 | A published app is harmful | The app is live until reported | Take it down in `/admin` |
 | Costs look wrong | Nothing | Untick "Building is switched on" in `/admin`. It stops at once |
 
-## Before switching it on
+## Before selling the plan
 
-1. **Add OpenRouter credit with automatic top-up.** The balance was below zero on December 26, so paid builds are refused.
+1. **Add OpenRouter credit with automatic top-up.** The balance was below zero on December 29.
 2. **Test the paid model with real builds.** Its app quality has not been checked, because of point 1. This matters most:
    it is what members pay for.
 3. **Set a monthly spending limit on the OpenRouter key.** It is the last safety net if our own limits have a mistake.

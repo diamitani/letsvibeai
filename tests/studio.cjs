@@ -20,7 +20,7 @@ test('reads a complete app', () => {
 
 test('refuses to save an unfinished app', () => {
   assert.equal(S.readReply('<summary>x</summary><app><!DOCTYPE html><html><body>cut').reason, 'truncated');
-  assert.equal(S.readReply('<edit><find>a</find><replace>b</replace></edit><edit><find>c', 'abc').reason, 'truncated');
+  assert.equal(S.readReply('<edit><find>a</find><replace>b</replace></edit><edit><find>c', 'abc').reason, 'edit_failed', 'half an edit: Studio asks for the whole app instead');
 });
 
 test('applies edits exactly, or not at all', () => {

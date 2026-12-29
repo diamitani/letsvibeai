@@ -102,9 +102,15 @@ export async function POST(req: Request) {
         send({ type: 'progress', chars: soFar.length, tail: soFar.slice(Math.max(0, Math.min(soFar.length - 600, sent - 120))) });
         sent = soFar.length;
       };
+      let thoughtAt = 0;
+      const thinking = (soFar: string) => {
+        if (Date.now() - thoughtAt < 250) return;
+        thoughtAt = Date.now();
+        send({ type: 'thinking', text: soFar.slice(-600) });
+      };
       // Members get the paid model. Every call is counted against their monthly tokens.
       let tokens = 0;
-      const use = { paid: Boolean(spend.paid), onTokens: (n: number) => { tokens += n; } };
+      const use = { paid: Boolean(spend.paid), onTokens: (n: number) => { tokens += n; }, onThought: thinking, onWait: () => send({ type: 'waiting' }) };
       const count = async () => {
         if (!tokens) return;
         const n = tokens;
@@ -116,7 +122,7 @@ export async function POST(req: Request) {
         const signal = AbortSignal.timeout(280_000);
         const messages = buildMessages({ message, html, history, error: appError, skills: ask ? [] : chosen, ask });
         if (ask) {
-          const answer = (await askModel(key, messages, () => {}, signal, use)).trim();
+          const answer = (await askModel(key, messages, progress, signal, use)).trim();
           await count();
           if (!answer) await giveBack('No answer came back. Please ask again.');
           else send({ type: 'answer', text: answer.slice(0, 4000), remaining: spend.remaining });

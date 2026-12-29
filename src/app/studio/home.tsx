@@ -7,9 +7,9 @@ import { ExternalLink, Trash2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { IDEA_KEY, billingOn, studioOn, studioPlan } from '@/lib/site';
-import { billing, build, deleteProject, listProjects, rpc, tokenText, type Access, type Project } from '@/lib/studio-client';
+import { NOTHING_YET, billing, build, deleteProject, listProjects, rpc, tokenText, type Access, type Live, type Project } from '@/lib/studio-client';
 import { PromptBox } from '@/components/studio/PromptBox';
-import { BuildProgress } from '@/components/studio/BuildProgress';
+import { BuildChat, LiveCode, LivePreview } from '@/components/studio/LiveBuild';
 import { ExampleApps } from '@/components/studio/ExampleApps';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
 import { PlanButton } from '@/components/studio/PlanButton';
@@ -76,7 +76,8 @@ export function StudioHome() {
   const router = useRouter();
   const [idea, setIdea] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
-  const [busy, setBusy] = useState<{ chars: number; tail: string } | null>(null);
+  const [busy, setBusy] = useState<Live | null>(null);
+  const [tab, setTab] = useState<'app' | 'code'>('app');
   const [problem, setProblem] = useState('');
   const [upgrade, setUpgrade] = useState(false);
   const [notice, setNotice] = useState('');
@@ -109,7 +110,7 @@ export function StudioHome() {
 
   const start = async () => {
     if (!user) return openAuth('signup', 'studio');
-    setProblem(''); setNotice(''); setUpgrade(false); setBusy({ chars: 0, tail: '' });
+    setProblem(''); setNotice(''); setUpgrade(false); setBusy(NOTHING_YET); setTab('app');
     track('studio_build', { kind: 'new' });
     const r = await build({ message: idea.trim(), skills: picked }, setBusy);
     if (r.type === 'done') return router.push(`/studio/${r.project.id}`);
@@ -136,7 +137,28 @@ export function StudioHome() {
       </main>
     );
   }
-  if (busy) return <main className="h-[calc(100dvh-4rem)]"><BuildProgress {...busy} /></main>;
+  if (busy) {
+    const toggle = (on: boolean) => `inline-flex min-h-10 items-center rounded-full px-3 text-sm font-semibold ${on ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'}`;
+    return (
+      <main className="flex h-[calc(100dvh-4rem)] flex-col bg-white">
+        <div className="flex items-center gap-1 border-b border-line px-4 py-2">
+          <h1 className="min-w-0 flex-1 truncate font-bold tracking-tight">New app</h1>
+          <div role="group" aria-label="View" className="flex">
+            <button type="button" aria-pressed={tab === 'app'} onClick={() => setTab('app')} className={toggle(tab === 'app')}>App</button>
+            <button type="button" aria-pressed={tab === 'code'} onClick={() => setTab('code')} className={toggle(tab === 'code')}>Code</button>
+          </div>
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+          <section aria-label="Chat" className="h-1/2 overflow-y-auto border-b border-line bg-mist p-4 lg:h-auto lg:w-[24rem] lg:shrink-0 lg:border-b-0 lg:border-r"><BuildChat prompt={idea.trim()} live={busy} /></section>
+          <section aria-label="Your app" className="min-h-0 min-w-0 flex-1">
+            {/* Kept in place while the code is open, so the drawing carries on. */}
+            <div className={tab === 'app' ? 'h-full' : 'hidden'}><LivePreview live={busy} /></div>
+            {tab === 'code' && <LiveCode live={busy} />}
+          </section>
+        </div>
+      </main>
+    );
+  }
 
   const examples = (
     <section aria-labelledby="examples" className="mt-14">

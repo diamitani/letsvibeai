@@ -2,7 +2,7 @@
 
 // Browser-side helpers for Studio: database calls as the signed-in learner,
 // and the streaming build request.
-import type { Entry } from './studio';
+import { liveReply, type Entry } from './studio';
 import { supabase } from './supabase';
 
 export interface Project {
@@ -119,14 +119,33 @@ export async function billing(action: 'subscribe' | 'manage' | 'refresh'): Promi
 
 export type BuildEvent =
   | { type: 'progress'; chars: number; tail: string }
+  | { type: 'thinking'; text: string }
+  | { type: 'waiting' }
   | { type: 'done'; project: { id: string; title: string; version: number }; version: Version; remaining: number }
   | { type: 'answer'; text: string; remaining: number }
   | { type: 'error'; message: string; remaining?: number; upgrade?: boolean };
 
+type Finished = Exclude<BuildEvent, { type: 'progress' | 'thinking' | 'waiting' }>;
+
+/** Everything the page can show while the AI works. */
+export interface Live {
+  /** The reply so far, exactly as the AI is writing it. */
+  text: string;
+  thinking: string;
+  /** The AI was busy and is being asked again. */
+  waiting: boolean;
+}
+export const NOTHING_YET: Live = { text: '', thinking: '', waiting: false };
+
+/** How each version made in this visit came about, so the plan can be reread. Keyed by project and version. */
+export const buildNotes = new Map<string, { plan: string[]; seconds: number }>();
+
 export async function build(
   body: { projectId?: string; message: string; error?: string; skills?: string[]; mode?: 'build' | 'ask' },
-  onProgress: (e: { chars: number; tail: string }) => void,
-): Promise<Exclude<BuildEvent, { type: 'progress' }>> {
+  onLive: (live: Live) => void,
+): Promise<Finished> {
+  const started = Date.now();
+  let live = NOTHING_YET;
   const lost = { type: 'error' as const, message: 'The connection dropped. Your app may still have finished, so refresh the page before you build again.' };
   try {
     const session = (await need().auth.getSession()).data.session;
@@ -150,8 +169,15 @@ export async function build(
       for (const line of lines) {
         if (!line) continue;
         const event = JSON.parse(line) as BuildEvent;
-        if (event.type === 'progress') onProgress(event);
-        else return event;
+        // Each piece overlaps the one before, so put it where it belongs rather than on the end.
+        if (event.type === 'progress') live = { ...live, waiting: false, text: live.text.slice(0, event.chars - event.tail.length) + event.tail };
+        else if (event.type === 'thinking') live = { ...live, waiting: false, thinking: event.text };
+        else if (event.type === 'waiting') live = { ...live, waiting: true };
+        else {
+          if (event.type === 'done') buildNotes.set(`${event.project.id}:${event.version.n}`, { plan: liveReply(live.text).plan, seconds: Math.round((Date.now() - started) / 1000) });
+          return event;
+        }
+        onLive(live);
       }
       if (done) return lost;
     }

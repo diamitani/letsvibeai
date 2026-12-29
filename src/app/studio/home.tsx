@@ -7,9 +7,9 @@ import { ExternalLink, Trash2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { track } from '@/lib/analytics';
 import { IDEA_KEY, billingOn, studioOn, studioPlan } from '@/lib/site';
-import { NOTHING_YET, billing, build, deleteProject, listProjects, rpc, tokenText, type Access, type Live, type Project } from '@/lib/studio-client';
+import { NOTHING_YET, billing, build, deleteProject, listProjects, rpc, tokenText, type Access, type Kind, type Live, type Project } from '@/lib/studio-client';
 import { PromptBox } from '@/components/studio/PromptBox';
-import { BuildChat, LiveCode, LivePreview } from '@/components/studio/LiveBuild';
+import { BuildChat, LiveCode, LiveFiles, LivePreview } from '@/components/studio/LiveBuild';
 import { ExampleApps } from '@/components/studio/ExampleApps';
 import { OtherBuilders } from '@/components/studio/OtherBuilders';
 import { PlanButton } from '@/components/studio/PlanButton';
@@ -71,7 +71,7 @@ function AccessPanel({ access, refresh }: { access: Access; refresh: () => void 
   );
 }
 
-export function StudioHome() {
+export function StudioHome({ full }: { full: boolean }) {
   const { user, ready, openAuth } = useAuth();
   const router = useRouter();
   const [idea, setIdea] = useState('');
@@ -83,6 +83,7 @@ export function StudioHome() {
   const [notice, setNotice] = useState('');
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [access, setAccess] = useState<Access | null>(null);
+  const [kind, setKind] = useState<Kind>(full ? 'full' : 'page');
   const uid = user?.id;
   const box = useRef<HTMLTextAreaElement>(null);
 
@@ -111,8 +112,8 @@ export function StudioHome() {
   const start = async () => {
     if (!user) return openAuth('signup', 'studio');
     setProblem(''); setNotice(''); setUpgrade(false); setBusy(NOTHING_YET); setTab('app');
-    track('studio_build', { kind: 'new' });
-    const r = await build({ message: idea.trim(), skills: picked }, setBusy);
+    track('studio_build', { kind: kind === 'full' ? 'new_full' : 'new' });
+    const r = await build({ message: idea.trim(), skills: picked, kind }, setBusy);
     if (r.type === 'done') return router.push(`/studio/${r.project.id}`);
     setBusy(null);
     if (r.type === 'error') { setProblem(r.message); setUpgrade(Boolean(r.upgrade)); }
@@ -143,17 +144,19 @@ export function StudioHome() {
       <main className="flex h-[calc(100dvh-4rem)] flex-col bg-white">
         <div className="flex items-center gap-1 border-b border-line px-4 py-2">
           <h1 className="min-w-0 flex-1 truncate font-bold tracking-tight">New app</h1>
-          <div role="group" aria-label="View" className="flex">
+          <div role="group" aria-label="View" className={kind === 'full' ? 'hidden' : 'flex'}>
             <button type="button" aria-pressed={tab === 'app'} onClick={() => setTab('app')} className={toggle(tab === 'app')}>App</button>
             <button type="button" aria-pressed={tab === 'code'} onClick={() => setTab('code')} className={toggle(tab === 'code')}>Code</button>
           </div>
         </div>
         <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-          <section aria-label="Chat" className="h-1/2 overflow-y-auto border-b border-line bg-mist p-4 lg:h-auto lg:w-[24rem] lg:shrink-0 lg:border-b-0 lg:border-r"><BuildChat prompt={idea.trim()} live={busy} /></section>
+          <section aria-label="Chat" className="h-1/2 overflow-y-auto border-b border-line bg-mist p-4 lg:h-auto lg:w-[24rem] lg:shrink-0 lg:border-b-0 lg:border-r"><BuildChat prompt={idea.trim()} live={busy} full={kind === 'full'} /></section>
           <section aria-label="Your app" className="min-h-0 min-w-0 flex-1">
+            {kind === 'full' ? <LiveFiles live={busy} /> : <>
             {/* Kept in place while the code is open, so the drawing carries on. */}
             <div className={tab === 'app' ? 'h-full' : 'hidden'}><LivePreview live={busy} /></div>
             {tab === 'code' && <LiveCode live={busy} />}
+            </>}
           </section>
         </div>
       </main>
@@ -174,8 +177,19 @@ export function StudioHome() {
     <main className="wrap py-10 sm:py-16">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-center text-display">What do you want to build?</h1>
-        <p className="mx-auto mt-3 max-w-xl text-center text-muted">Say who it is for and what it should do. You get a working app you can change and publish.</p>
-        <div className="mt-8">
+        <p className="mx-auto mt-3 max-w-xl text-center text-muted">Say who it is for and what it should do. You get a working app you can {kind === 'full' ? 'use, change and download' : 'change and publish'}.</p>
+        {full && (
+          <fieldset className="mt-8 flex flex-wrap justify-center gap-2">
+            <legend className="sr-only">What kind of app?</legend>
+            {([['full', 'Full app', 'Several pages, built in React. Takes a few minutes.'], ['page', 'One-page app', 'A single screen in about a minute. You can publish it here.']] as const).map(([id, name, hint]) => (
+              <label key={id} className={`flex w-full max-w-xs cursor-pointer items-start gap-3 rounded-xl border bg-white px-4 py-3 text-left text-sm has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-signal/25 ${kind === id ? 'border-signal' : 'border-line hover:border-muted'}`}>
+                <input type="radio" name="kind" value={id} checked={kind === id} onChange={() => setKind(id)} className="mt-1 h-4 w-4 shrink-0" />
+                <span><span className="block font-semibold">{name}</span><span className="text-muted">{hint}</span></span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <div className={full ? 'mt-4' : 'mt-8'}>
           <PromptBox boxRef={box} value={idea} onChange={setIdea} onSubmit={() => void start()} label="Describe your app" placeholder="A packing list for camping trips that remembers what I already own…" submitLabel="Build it" picked={picked} onPick={setPicked} />
         </div>
         {notice && <p role="status" className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold">{notice}</p>}

@@ -1,4 +1,5 @@
 import { pageMeta } from '@/lib/seo';
+import { realAppsOn } from '@/lib/v0-server';
 import { StudioHome } from './home';
 
 export const metadata = pageMeta({
@@ -8,5 +9,5 @@ export const metadata = pageMeta({
 });
 
 export default function StudioPage() {
-  return <StudioHome />;
+  return <StudioHome full={realAppsOn()} />;
 }

@@ -3,6 +3,7 @@
 // Browser-side helpers for Studio: database calls as the signed-in learner,
 // and the streaming build request.
 import { liveReply, type Entry } from './studio';
+import type { Step } from './real-app';
 import { supabase } from './supabase';
 
 export interface Project {
@@ -117,15 +118,20 @@ export async function billing(action: 'subscribe' | 'manage' | 'refresh'): Promi
   return data;
 }
 
+/** A full app is a React project that v0 builds and runs. A one-page app is a single file. */
+export type Kind = 'full' | 'page';
+
 export type BuildEvent =
   | { type: 'progress'; chars: number; tail: string }
   | { type: 'thinking'; text: string }
   | { type: 'waiting' }
+  /** A full app: what has been done so far, all of it each time. */
+  | { type: 'steps'; steps: Step[]; thinking: string }
   | { type: 'done'; project: { id: string; title: string; version: number }; version: Version; remaining: number }
   | { type: 'answer'; text: string; remaining: number }
   | { type: 'error'; message: string; remaining?: number; upgrade?: boolean };
 
-type Finished = Exclude<BuildEvent, { type: 'progress' | 'thinking' | 'waiting' }>;
+type Finished = Exclude<BuildEvent, { type: 'progress' | 'thinking' | 'waiting' | 'steps' }>;
 
 /** Everything the page can show while the AI works. */
 export interface Live {
@@ -134,14 +140,15 @@ export interface Live {
   thinking: string;
   /** The AI was busy and is being asked again. */
   waiting: boolean;
+  steps: Step[];
 }
-export const NOTHING_YET: Live = { text: '', thinking: '', waiting: false };
+export const NOTHING_YET: Live = { text: '', thinking: '', waiting: false, steps: [] };
 
 /** How each version made in this visit came about, so the plan can be reread. Keyed by project and version. */
 export const buildNotes = new Map<string, { plan: string[]; seconds: number }>();
 
 export async function build(
-  body: { projectId?: string; message: string; error?: string; skills?: string[]; mode?: 'build' | 'ask' },
+  body: { projectId?: string; message: string; error?: string; skills?: string[]; mode?: 'build' | 'ask'; kind?: Kind },
   onLive: (live: Live) => void,
 ): Promise<Finished> {
   const started = Date.now();
@@ -172,9 +179,10 @@ export async function build(
         // Each piece overlaps the one before, so put it where it belongs rather than on the end.
         if (event.type === 'progress') live = { ...live, waiting: false, text: live.text.slice(0, event.chars - event.tail.length) + event.tail };
         else if (event.type === 'thinking') live = { ...live, waiting: false, thinking: event.text };
+        else if (event.type === 'steps') live = { ...live, steps: event.steps, thinking: event.thinking };
         else if (event.type === 'waiting') live = { ...live, waiting: true };
         else {
-          if (event.type === 'done') buildNotes.set(`${event.project.id}:${event.version.n}`, { plan: liveReply(live.text).plan, seconds: Math.round((Date.now() - started) / 1000) });
+          if (event.type === 'done') buildNotes.set(`${event.project.id}:${event.version.n}`, { plan: live.steps.length ? live.steps.flatMap((s) => (s.kind === 'say' ? [s.text] : [])).slice(0, -1) : liveReply(live.text).plan, seconds: Math.round((Date.now() - started) / 1000) });
           return event;
         }
         onLive(live);
@@ -185,3 +193,20 @@ export async function build(
     return lost;
   }
 }
+
+/** Running, reading, downloading or going back a version of a full app. */
+async function real(projectId: string, action: string, version?: number): Promise<Response> {
+  const session = (await need().auth.getSession()).data.session;
+  if (!session) throw new Error('Your session ended. Sign in again.');
+  const res = await fetch('/api/studio/real', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ projectId, action, version }),
+  }).catch(() => null);
+  if (!res?.ok) throw new Error((await res?.json().catch(() => null))?.error || 'That did not go through. Check your connection and try again.');
+  return res;
+}
+export const realPreview = async (id: string): Promise<string> => (await (await real(id, 'preview')).json()).url;
+export const realFiles = async (id: string): Promise<{ path: string; content: string }[]> => (await (await real(id, 'files')).json()).files;
+export const realZip = async (id: string) => (await real(id, 'download')).blob();
+export const realRestore = async (id: string, version: number) => { await real(id, 'restore', version); };

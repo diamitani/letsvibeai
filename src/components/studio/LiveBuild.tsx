@@ -3,26 +3,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Loader2 } from 'lucide-react';
 import { FRAME_SANDBOX, LIVE_DOCUMENT, appParts, drawable, liveReply, sandboxDocument } from '@/lib/studio';
+import type { Step } from '@/lib/real-app';
 import type { Live } from '@/lib/studio-client';
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /** The left side while the AI works: the request, its plan, then each part as it is written. */
-export function BuildChat({ prompt, live }: { prompt: string; live: Live }) {
+export function BuildChat({ prompt, live, full = false }: { prompt: string; live: Live; full?: boolean }) {
   const [seconds, setSeconds] = useState(0);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { const t = setInterval(() => setSeconds((s) => s + 1), 1000); return () => clearInterval(t); }, []);
   const { plan, code, finished } = useMemo(() => liveReply(live.text), [live.text]);
   const parts = useMemo(() => appParts(code), [code]);
   const thinking = !live.text && live.thinking;
+  const lastStep = live.steps[live.steps.length - 1];
   const writing = code !== '';
-  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [plan.length, parts.length, thinking, writing]);
+  useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [plan.length, parts.length, live.steps, thinking, writing]);
 
   const stage = live.waiting ? 'The AI is busy, trying again'
     : finished ? 'Saving your app'
     : code ? 'Writing the code'
     : live.text ? 'Planning'
-    : thinking ? 'Thinking' : 'Reading your request';
+    : thinking ? 'Thinking'
+    : lastStep ? (lastStep.kind === 'did' ? DOING[lastStep.verb] || 'Working on your app' : 'Working on your app') : 'Reading your request';
   return (
     <div>
       <p className="ml-6 whitespace-pre-wrap break-words rounded-2xl bg-white p-3 text-sm shadow-card">{prompt}</p>
@@ -31,8 +34,9 @@ export function BuildChat({ prompt, live }: { prompt: string; live: Live }) {
         <p role="status" className="font-semibold">{stage}</p>
         <p aria-hidden className="ml-auto tabular-nums text-muted">{clock(seconds)}</p>
       </div>
+      <Steps steps={live.steps} />
       {thinking && <p aria-hidden className="mt-2 line-clamp-6 whitespace-pre-wrap break-words text-sm leading-6 text-muted">{live.thinking.length > 320 ? `…${live.thinking.slice(-320).replace(/^\S*\s/, '')}` : live.thinking}</p>}
-      {!live.text && !thinking && seconds > 3 && <p className="mt-2 text-sm text-muted">Most apps take about a minute.</p>}
+      {!live.text && !thinking && !live.steps.length && seconds > 3 && <p className="mt-2 text-sm text-muted">{full ? 'A full app takes a few minutes. You can leave this page open and come back.' : 'Most apps take about a minute.'}</p>}
       {plan.length > 0 && <Plan lines={plan} />}
       {code && (
         <div className="mt-4 border-t border-line pt-3">
@@ -46,6 +50,39 @@ export function BuildChat({ prompt, live }: { prompt: string; live: Live }) {
         </div>
       )}
       <div ref={end} aria-hidden />
+    </div>
+  );
+}
+
+const DOING: Record<string, string> = { Wrote: 'Writing the code', Changed: 'Changing the code', Read: 'Reading the code', 'Looked up': 'Looking something up', Ran: 'Checking that it works' };
+
+/** What v0 has said and done so far on a full app. */
+function Steps({ steps }: { steps: Step[] }) {
+  if (!steps.length) return null;
+  return (
+    <ul className="mt-3 space-y-2.5 text-sm leading-6">
+      {steps.map((s, i) => s.kind === 'say'
+        ? <li key={i} className="whitespace-pre-wrap break-words">{s.text.replace(/\*\*|`/g, '')}</li>
+        : (
+          <li key={i} className="flex items-start gap-2">
+            <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden />
+            <span className="min-w-0 break-words"><span className="text-muted">{s.verb}</span> {s.items.slice(0, 6).join(', ')}{s.items.length > 6 ? ` and ${s.items.length - 6} more` : ''}</span>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
+/** The right side while a full app is built for the first time: its files as they appear. */
+export function LiveFiles({ live }: { live: Live }) {
+  const files = [...new Set(live.steps.flatMap((s) => (s.kind === 'did' && (s.verb === 'Wrote' || s.verb === 'Changed') ? s.items : [])))];
+  return (
+    <div className="grid h-full place-items-center overflow-y-auto bg-mist p-6">
+      <div className="w-full max-w-sm">
+        <p className="font-semibold">{files.length ? `${files.length} ${files.length === 1 ? 'file' : 'files'} written so far` : 'Setting up a place to run your app'}</p>
+        <p className="mt-1 text-sm text-muted">Your app opens here, running for real, as soon as it is ready.</p>
+        {files.length > 0 && <ul className="mt-4 space-y-1.5 border-t border-line pt-4 font-mono text-xs">{files.slice(-14).map((f) => <li key={f} className="truncate">{f}</li>)}</ul>}
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { rateLimited } from '@/lib/event-api';
 import { MAX_HTML, MAX_PROMPT, buildMessages, pickSkills, readReply, type Turn } from '@/lib/studio';
-import { ModelError, askModel, modelKey } from '@/lib/studio-server';
+import { ModelError, askModel, modelKey, wantsWholeApp } from '@/lib/studio-server';
 
 export const maxDuration = 300;
 export const dynamic = 'force-dynamic';
@@ -25,6 +25,7 @@ const MODEL_TEXT = {
   daily: 'Studio has used up its AI requests for today. Your work is saved. They reset at midnight UTC.',
   failed: 'The builder stopped before it finished. Please try again.',
 };
+const WHOLE_APP = '\n\nReply with the complete <app> file this time, not <edit> blocks.';
 const REPLY_TEXT = {
   truncated: 'That app was too big to finish in one go. Ask for a smaller first version, then add to it.',
   edit_failed: 'The builder could not apply that change cleanly, so nothing was altered. Try describing it another way.',
@@ -121,11 +122,13 @@ export async function POST(req: Request) {
           else send({ type: 'answer', text: answer.slice(0, 4000), remaining: spend.remaining });
           return;
         }
+        const whole = Boolean(html) && wantsWholeApp(use.paid);
+        if (whole) messages[messages.length - 1].content += WHOLE_APP;
         let result = readReply(await askModel(key, messages, progress, signal, use), html);
-        if (!result.ok && result.reason === 'edit_failed') {
+        if (!result.ok && result.reason === 'edit_failed' && !whole) {
           // The edit did not match the file. Ask once for the whole file instead.
           const again = messages.map((m) => ({ ...m }));
-          again[again.length - 1].content += '\n\nReply with the complete <app> file this time, not <edit> blocks.';
+          again[again.length - 1].content += WHOLE_APP;
           sent = 0;
           send({ type: 'progress', chars: 0, tail: '' });
           result = readReply(await askModel(key, again, progress, signal, use), html);

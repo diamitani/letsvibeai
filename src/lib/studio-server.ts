@@ -1,6 +1,6 @@
 // Server-only: talks to the AI model for Studio. Two services work:
-//   * OpenRouter, used whenever OPENROUTER_API_KEY is set. Members use a paid model. Free tries use free
-//     models first, then the cheap paid one if they are busy.
+//   * OpenRouter, used whenever OPENROUTER_API_KEY is set. Free tries use a free model, so they cost nothing.
+//     Members use a paid model.
 //   * Vercel AI Gateway otherwise (paid credit). On Vercel it signs in by itself.
 // No key is stored in the code.
 
@@ -9,17 +9,19 @@ const list = (value: string) => value.split(',').map((m) => m.trim()).filter(Boo
 function service(paid = false) {
   const openRouter = process.env.OPENROUTER_API_KEY;
   if (openRouter) {
-    // Tried in order: if one is busy or down, OpenRouter moves to the next. It accepts three.
+    // Up to three, tried in order: if one is busy or down, OpenRouter moves to the next.
     // NVIDIA's free models are left out on purpose: their terms allow trial use only, not a live site.
     // Members have paid for tokens, so they get a paid model that answers reliably.
     const models = list(paid
       ? process.env.OPENROUTER_PAID_MODELS || 'anthropic/claude-haiku-5.5'
-      : process.env.OPENROUTER_MODELS || 'z-ai/glm-5.3:free,google/gemma-4-31b-it:free,anthropic/claude-haiku-5.5').slice(0, 3);
+      : process.env.OPENROUTER_MODELS || 'particle-ai/particle-1:free').slice(0, 3);
     return {
       key: openRouter,
       base: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
       // Free hosts may keep and train on what learners type. The idea box and privacy page say so.
-      body: { models, max_tokens: 32_000, reasoning: { effort: 'low' } },
+      // Particle takes over twice as long if it thinks first, and builds fine without. Some models refuse this
+      // setting, and one refusal fails the whole request, so it is only sent when Particle is the only model.
+      body: { models, max_tokens: 32_000, reasoning: models.every((m) => m.startsWith('particle-ai/')) ? { enabled: false } : { effort: 'low' } },
     };
   }
   return {
@@ -33,6 +35,11 @@ export function modelKey(req: Request): string | null {
   if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
   return service().key || req.headers.get('x-vercel-oidc-token') || process.env.VERCEL_OIDC_TOKEN || null;
 }
+
+const isFree = (paid: boolean) => Boolean(process.env.OPENROUTER_API_KEY) && service(paid).body.models?.[0]?.endsWith(':free') === true;
+
+/** Free models often garble small edits to an app, so they are asked for the whole app every time. */
+export const wantsWholeApp = isFree;
 
 /** `kind` decides what the learner is told. `detail` is only for the server log. */
 export class ModelError extends Error {
@@ -57,21 +64,29 @@ export async function askModel(
   messages: { role: string; content: string }[],
   onText: (soFar: string) => void,
   signal: AbortSignal,
-  { paid = false, onTokens }: { paid?: boolean; onTokens?: (tokens: number) => void } = {},
+  { paid = false, onTokens, retryWait = 5_000 }: { paid?: boolean; onTokens?: (tokens: number) => void; retryWait?: number } = {},
 ): Promise<string> {
   const { base, body } = service(paid);
-  const res = await fetch(`${base}/chat/completions`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    body: JSON.stringify({ ...body, messages, stream: true }),
-    signal,
-  });
-  if (!res.ok || !res.body) {
+  // Free models are often busy for a few seconds, so keep asking for about a minute.
+  let tries = isFree(paid) ? 12 : 1;
+  let res: Response;
+  for (;;) {
+    res = await fetch(`${base}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ ...body, messages, stream: true }),
+      signal,
+    });
+    if (res.ok && res.body) break;
     const detail = `gateway ${res.status}: ${(await res.text().catch(() => '')).slice(0, 300)}`;
-    throw new ModelError(kindOf(res.status, detail), detail);
+    const kind = kindOf(res.status, detail);
+    // Paid credit has run out: build with the free model rather than turn a member away.
+    if (kind === 'credit' && paid && !isFree(paid) && isFree(false)) return askModel(key, messages, onText, signal, { onTokens, retryWait });
+    if (kind !== 'busy' || --tries < 1) throw new ModelError(kind, detail);
+    await new Promise((done) => setTimeout(done, retryWait));
   }
 
-  const reader = res.body.getReader();
+  const reader = res.body!.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
   let text = '';

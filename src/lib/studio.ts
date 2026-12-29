@@ -136,7 +136,7 @@ export function readReply(reply: string, current = ''): BuildResult {
   const re = /<edit>\s*<find>([\s\S]*?)<\/find>\s*<replace>([\s\S]*?)<\/replace>\s*<\/edit>/g;
   for (let m = re.exec(reply); m; m = re.exec(reply)) blocks.push({ find: trimEdge(m[1]), replace: trimEdge(m[2]) });
   if (blocks.length) {
-    if ((reply.match(/<edit>/g) || []).length !== blocks.length) return { ok: false, reason: 'truncated', summary };
+    if ((reply.match(/<edit>/g) || []).length !== blocks.length) return { ok: false, reason: 'edit_failed', summary };
     let html = current;
     for (const b of blocks) {
       const at = b.find ? html.indexOf(b.find) : -1;

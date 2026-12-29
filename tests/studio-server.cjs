@@ -12,20 +12,53 @@ function load(env, fetch) {
 }
 const stream = (...chunks) => async () => new Response(chunks.map((c) => `data: ${JSON.stringify(c)}\n\n`).join(''));
 const say = (content) => ({ choices: [{ delta: { content } }] });
-const run = (S) => S.askModel('k', [{ role: 'user', content: 'hi' }], () => {}, undefined);
+const run = (S) => S.askModel('k', [{ role: 'user', content: 'hi' }], () => {}, undefined, { retryWait: 0 });
 const noHeaders = { headers: { get: () => null } };
 
-test('free tries use free models first, then the cheap paid one', async () => {
+test('free tries only ever use free models', async () => {
   let sent;
   const S = load({ OPENROUTER_API_KEY: 'or', AI_GATEWAY_API_KEY: 'gw' }, async (url, init) => { sent = { url, ...JSON.parse(init.body) }; return stream(say('a'), say('b'))(); });
   assert.equal(S.modelKey(noHeaders), 'or');
   assert.equal(await run(S), 'ab');
   assert.equal(sent.url, 'https://openrouter.ai/api/v1/chat/completions');
-  assert.equal(sent.models.length, 3);
-  assert.ok(sent.models.slice(0, 2).every((m) => m.endsWith(':free')), 'free models are tried first');
-  assert.equal(sent.models[2], 'anthropic/claude-haiku-5.5');
+  assert.ok(sent.models.length && sent.models.every((m) => m.endsWith(':free')), 'a free try never costs money');
+  assert.deepEqual(sent.reasoning, { enabled: false });
   assert.equal(sent.model, undefined);
   assert.ok(sent.models.every((m) => !m.startsWith('nvidia/')), 'trial-only models are not a live default');
+  assert.equal(S.wantsWholeApp(false), true);
+  assert.equal(S.wantsWholeApp(true), false);
+});
+
+test('thinking is only switched off for models that allow it', async () => {
+  let sent;
+  const S = load({ OPENROUTER_API_KEY: 'or', OPENROUTER_MODELS: 'particle-ai/particle-1:free, z-ai/glm-5.3:free' }, async (url, init) => { sent = JSON.parse(init.body); return stream(say('a'))(); });
+  await run(S);
+  assert.equal(sent.models.length, 2);
+  assert.deepEqual(sent.reasoning, { effort: 'low' });
+});
+
+test('a busy free model is asked again, a busy paid one is not', async () => {
+  const busy = () => new Response('{"error":{"message":"temporarily rate-limited upstream"}}', { status: 429 });
+  const go = async (paid, fails) => {
+    let calls = 0;
+    const S = load({ OPENROUTER_API_KEY: 'or' }, async () => (++calls <= fails ? busy() : stream(say('ok'))()));
+    const out = await S.askModel('or', [{ role: 'user', content: 'hi' }], () => {}, undefined, { paid, retryWait: 0 }).catch((e) => e.kind);
+    return [out, calls];
+  };
+  assert.deepEqual(await go(false, 3), ['ok', 4]);
+  assert.deepEqual(await go(false, 99), ['busy', 12]);
+  assert.deepEqual(await go(true, 99), ['busy', 1]);
+});
+
+test('members get the free model when paid credit runs out', async () => {
+  const asked = [];
+  const S = load({ OPENROUTER_API_KEY: 'or' }, async (url, init) => {
+    const { models } = JSON.parse(init.body);
+    asked.push(models[0]);
+    return models[0].endsWith(':free') ? stream(say('ok'))() : new Response('Insufficient credits', { status: 402 });
+  });
+  assert.equal(await S.askModel('or', [{ role: 'user', content: 'hi' }], () => {}, undefined, { paid: true }), 'ok');
+  assert.deepEqual(asked, ['anthropic/claude-haiku-5.5', 'particle-ai/particle-1:free']);
 });
 
 test('without it, AI Gateway is used as before', async () => {

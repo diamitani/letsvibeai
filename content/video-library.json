@@ -466,5 +466,14 @@
   "seconds": 274.7,
   "src": "/videos/lessons/as-07-pop-to-github.mp4",
   "poster": "/images/lessons/as-07-pop-to-github.jpg"
+ },
+ {
+  "id": "ai-spyware-2026-12-31",
+  "category": "featured",
+  "title": "AI spyware? Here's what actually happened (Dec 31, 2026)",
+  "date": "2026-12-31",
+  "seconds": 130.5,
+  "src": "/videos/library/featured/ai-spyware-2026-12-31.mp4",
+  "poster": "/videos/library/featured/ai-spyware-2026-12-31.jpg"
  }
 ]

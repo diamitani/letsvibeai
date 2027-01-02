@@ -35,11 +35,12 @@ export function Nav() {
 
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
   const initial = user?.name?.[0]?.toUpperCase() || '?';
+  const dark = path === '/';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
+    <header className={`sticky top-0 z-40 border-b backdrop-blur-md ${dark ? 'border-white/10 bg-[#090D17]/90' : 'border-line/80 bg-white/90'}`}>
       <div className="wrap flex h-16 items-center justify-between gap-2 xl:gap-4">
-        <Logo dark={false} />
+        <Logo dark={dark} />
         <nav
           ref={navRef}
           className="hidden items-center gap-1 lg:flex"
@@ -49,7 +50,7 @@ export function Nav() {
         >
           {nav.map((l) => {
             const on = 'items' in l ? l.items.some((i) => active(i.href)) : active(l.href);
-            const look = `inline-flex min-h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition ${on ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink'}`;
+            const look = `inline-flex min-h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition ${dark ? (on ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white') : (on ? 'bg-navy/5 text-ink' : 'text-muted hover:text-ink')}`;
             if (!('items' in l)) return <Link key={l.label} href={l.href} aria-current={path === l.href ? 'page' : undefined} className={look}>{l.label}</Link>;
             const shown = group === l.label;
             return (
@@ -76,7 +77,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           {ready && !user && (
             <>
-              <button type="button" onClick={() => openAuth('signin')} className="hidden whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink sm:block xl:px-3.5">
+              <button type="button" onClick={() => openAuth('signin')} className={`hidden whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold sm:block xl:px-3.5 ${dark ? 'text-white/70 hover:text-white' : 'text-muted hover:text-ink'}`}>
                 Sign in
               </button>
               <button type="button" onClick={() => { setOpen(false); openAuth('signup'); }} className="btn-primary whitespace-nowrap !px-3 !py-2.5 xl:!px-4">
@@ -89,7 +90,7 @@ export function Nav() {
               <button
                 type="button"
                 onClick={() => setMenu((m) => !m)}
-                className="flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-2.5 text-sm font-medium text-ink hover:bg-mist"
+                className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-2.5 text-sm font-medium ${dark ? 'border-white/20 text-white hover:bg-white/10' : 'border-line text-ink hover:bg-mist'}`}
                 aria-expanded={menu}
                 aria-haspopup="menu"
               >
@@ -124,7 +125,7 @@ export function Nav() {
               )}
             </div>
           )}
-          <button type="button" className="rounded-lg p-2 text-ink lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
+          <button type="button" className={`rounded-lg p-2 lg:hidden ${dark ? 'text-white' : 'text-ink'}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>

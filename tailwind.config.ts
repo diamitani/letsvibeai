@@ -17,6 +17,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['Sora', 'Inter', 'Arial', 'sans-serif'],
+        serif: ['"Crimson Pro"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {

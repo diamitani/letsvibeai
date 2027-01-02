@@ -206,7 +206,7 @@ export const faqs = [
   },
   {
     q: 'How long until I build something real?',
-    a: 'Your first deliverable comes at the end of Module 1. Most learners ship their first live project within two weeks of steady practice.',
+    a: 'Your first deliverable comes at the end of Module 1. How fast you ship after that depends on your project and how much you practice.',
   },
   {
     q: 'Can you train my team or program?',

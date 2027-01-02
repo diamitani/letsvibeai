@@ -15,7 +15,7 @@ const parts = ['A form to add a book', 'The list of books', 'A button to mark on
 // 0 typing, 1-3 parts written, 4 app ready, 5 change asked, 6 changed
 const holds = [2600, 900, 900, 900, 2600, 1400, 5000];
 
-/** A short replay of one Studio session: the request, the parts being written, the app, then a change. */
+/** A scripted example of a Studio build: the request, the parts being written, the app, then a change. */
 export function StudioReplay() {
   const [at, setAt] = useState(0);
   const [typed, setTyped] = useState(0);
@@ -98,7 +98,7 @@ export function StudioReplay() {
           )}
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-muted">A short replay of a Studio session, sped up. The app on the right works: try the buttons.</figcaption>
+      <figcaption className="mt-3 text-center text-xs text-muted">An example Studio build, shortened. The app on the right works: try the buttons.</figcaption>
     </figure>
   );
 }

@@ -245,7 +245,7 @@ export default function HomePage() {
         <section className="wrap grid max-w-5xl items-center gap-10 py-16 sm:py-20 md:grid-cols-2">
           <div>
             <p className="eyebrow text-signal">Your proof</p>
-            <h2 className="mt-3 text-display text-ink">Leave with a portfolio, not a certificate</h2>
+            <h2 className="mt-3 text-display text-ink">Leave with a portfolio you can show</h2>
             <p className="mt-5 leading-8 text-muted">
               Publish what you build and it gets its own link. Your public page collects your apps and a line about you,
               so you have one address to send an employer, a client or a friend.

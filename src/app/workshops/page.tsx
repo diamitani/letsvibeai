@@ -35,7 +35,7 @@ export default function WorkshopsPage() {
         ))}
       </div>
       <p className="mt-12 max-w-xl text-sm text-muted">
-        These programs do not list a public price in the source site content. Write to {site.email} and we will put together a plan.
+        Write to {site.email} and we will put together a plan.
       </p>
     </div>
   );

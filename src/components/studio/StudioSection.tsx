@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { studioPlan } from '@/lib/site';
 import { HomePrompt } from './HomeStudio';
+import { StudioReplay } from './StudioReplay';
 
 const steps = [
   { title: 'Describe it', body: 'Say who it is for and what it should do. You see each part named as it is written, then the app itself.' },
@@ -19,8 +20,7 @@ export function StudioSection() {
           <p className="mt-3 text-muted">Put what you learn to work. Type an idea in plain English and get a working app in your browser. Your first builds are free.</p>
         </div>
         <HomePrompt />
-        {/* Real screenshot of Studio with a sample app open. */}
-        <img src="/images/studio-workspace.webp" width={1440} height={860} loading="lazy" alt="LetsVibeAI Studio: a chat on the left asking for a reading log, and the finished app running on the right" className="mx-auto mt-12 h-auto w-full max-w-5xl rounded-2xl border border-line shadow-lift" />
+        <StudioReplay />
         <ol className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="border-t-2 border-signal pt-4">

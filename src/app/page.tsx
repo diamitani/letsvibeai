@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight, Check, Clapperboard, Hammer, PlayCircle, Rocket } from 'lucide-react';
 import { CourseCard } from '@/components/CourseCard';
+import { LessonTabs } from '@/components/home/LessonTabs';
 import { JoinButton } from '@/components/JoinButton';
 import { NewsStrip } from '@/components/NewsStrip';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { catalog, posterSrc, readingCatalog, totalVideoLessons, videoCourses, videoMinutesTotal } from '@/lib/catalog';
-import { faqs, offers, processSteps, site, studioOn } from '@/lib/site';
+import { faqs, offers, processSteps, site, studioOn, studioPlan } from '@/lib/site';
 import { StudioSection } from '@/components/studio/StudioSection';
 import { pageMeta } from '@/lib/seo';
 
@@ -31,12 +32,21 @@ export default function HomePage() {
       .map((l) => ({ c, l })),
   );
   const [flagship, ...moreVideo] = videoCourses;
+  const moduleSteps = flagship.lessons
+    .filter((l) => l.number > 0)
+    .map((l) => ({
+      href: `/courses/${flagship.slug}/${l.slug}`,
+      title: l.title,
+      summary: l.summary,
+      duration: l.duration,
+      poster: l.videoId ? posterSrc(l.videoId) : undefined,
+    }));
 
   return (
     <div className="lv-dark">
       {/* Hero: one action */}
       <section className="wrap pb-20 pt-16 text-center sm:pt-24">
-        <p className="eyebrow text-signal">From idea to shipped product</p>
+        <p className="eyebrow text-signal">Learn AI. Ship an app.</p>
         <h1 className="mx-auto mt-5 max-w-4xl text-hero text-ink">
           You bring the idea.
           <br />
@@ -80,6 +90,77 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Problem */}
+      <section className="wrap py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow text-signal">The problem</p>
+          <h2 className="mt-3 text-display text-ink">You don&apos;t need to learn to code. You need to learn how software fits together.</h2>
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-muted">
+            There is always a new model or tool you are supposedly behind on, and watching more demos does not get your
+            idea built. What lasts is knowing the parts of an app, describing what you want, and checking what the AI gives
+            back. You are the film director; the AI agent is your crew.
+          </p>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="border-y border-line bg-white py-16 sm:py-20">
+        <div className="wrap">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow inline-flex rounded-full border border-line bg-mist px-3 py-1 text-signal">How it works</p>
+            <h2 className="mt-4 text-display text-ink">Watch, do the mission, ship</h2>
+            <p className="mt-3 text-muted">Every lesson follows the same simple rhythm. No jargon, no fluff.</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              { icon: Clapperboard, title: 'Watch', body: 'A two-minute video explains one idea with a real-world analogy. No jargon, no fluff.' },
+              { icon: Hammer, title: 'Do the mission', body: 'Every lesson ends with a hands-on task. Open Claude next to the video and try it right away.' },
+              { icon: Rocket, title: 'Ship', body: 'Stack the lessons and you have a working setup, real automations and a skill you can show at work.' },
+            ].map(({ icon: Icon, title, body }, i) => (
+              <div key={title} className="card p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-signal/40 bg-signal/10 text-signal">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="font-mono text-xs text-muted">Step {i + 1}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold tracking-tight">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mechanism: the course as numbered steps */}
+      <section className="wrap max-w-5xl py-16 text-center sm:py-20">
+        <p className="eyebrow text-signal">The course</p>
+        <h2 className="mt-3 text-display text-ink">Ten steps from idea to shipped app</h2>
+        <LessonTabs lessons={moduleSteps} />
+      </section>
+
+      {/* Studio: practice what the courses teach */}
+      {studioOn && <StudioSection />}
+
+      {/* The path — four moves */}
+      <section className="wrap py-16 sm:py-20">
+        <p className="eyebrow text-signal">The path</p>
+        <h2 className="mt-3 max-w-2xl text-display">From typist to director in four moves</h2>
+        <p className="mt-3 max-w-2xl text-muted">The method from the curriculum, in the order you will actually work.</p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((s, i) => (
+            <div key={s.title} className="card p-6">
+              <span className="font-mono text-xs text-muted">0{i + 1}</span>
+              <h3 className="mt-3 text-lg font-bold tracking-tight">{s.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+        <Link href="/paths" className="btn-ghost mt-8">
+          Walk the full journey <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
 
       {/* Course picker — Talkee-style grid, beginner first */}
@@ -127,63 +208,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Studio: practice what the courses teach */}
-      {studioOn && <StudioSection />}
-
-      {/* How it works */}
-      <section className="border-y border-line bg-white py-16 sm:py-20">
-        <div className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow inline-flex rounded-full border border-line bg-mist px-3 py-1 text-signal">How it works</p>
-            <h2 className="mt-4 text-display text-ink">Watch, do the mission, ship</h2>
-            <p className="mt-3 text-muted">Every lesson follows the same simple rhythm. No jargon, no fluff.</p>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {[
-              { icon: Clapperboard, title: 'Watch', body: 'A two-minute video explains one idea with a real-world analogy. No jargon, no fluff.' },
-              { icon: Hammer, title: 'Do the mission', body: 'Every lesson ends with a hands-on task. Open Claude next to the video and try it right away.' },
-              { icon: Rocket, title: 'Ship', body: 'Stack the lessons and you have a working setup, real automations and a skill you can show at work.' },
-            ].map(({ icon: Icon, title, body }, i) => (
-              <div key={title} className="card p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-signal/40 bg-signal/10 text-signal">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs text-muted">Step {i + 1}</span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold tracking-tight">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* The path — four moves */}
-      <section className="wrap py-16 sm:py-20">
-        <p className="eyebrow text-signal">The path</p>
-        <h2 className="mt-3 max-w-2xl text-display">From typist to director in four moves</h2>
-        <p className="mt-3 max-w-2xl text-muted">The method from the curriculum, in the order you will actually work.</p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((s, i) => (
-            <div key={s.title} className="card p-6">
-              <span className="font-mono text-xs text-muted">0{i + 1}</span>
-              <h3 className="mt-3 text-lg font-bold tracking-tight">{s.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{s.body}</p>
-            </div>
-          ))}
-        </div>
-        <Link href="/paths" className="btn-ghost mt-8">
-          Walk the full journey <ArrowRight className="h-4 w-4" />
-        </Link>
-      </section>
-
-      <NewsStrip />
-
-      <section className="wrap py-10">
-        <NewsletterSignup source="home" />
-      </section>
-
       {/* Lesson preview */}
       <section className="wrap py-16 sm:py-20">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -216,6 +240,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Proof: what you leave with */}
+      {studioOn && (
+        <section className="wrap grid max-w-5xl items-center gap-10 py-16 sm:py-20 md:grid-cols-2">
+          <div>
+            <p className="eyebrow text-signal">Your proof</p>
+            <h2 className="mt-3 text-display text-ink">Leave with a portfolio, not a certificate</h2>
+            <p className="mt-5 leading-8 text-muted">
+              Publish what you build and it gets its own link. Your public page collects your apps and a line about you,
+              so you have one address to send an employer, a client or a friend.
+            </p>
+            <Link href="/portfolio" className="btn-ghost mt-6">
+              See your portfolio <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <figure className="card p-6">
+            <p className="font-mono text-xs text-muted">letsvibeai.com/b/your-name</p>
+            <p className="mt-4 font-serif text-2xl text-ink">Your name</p>
+            <p className="text-sm text-muted">One line about you</p>
+            <ul className="mt-5 divide-y divide-line border-y border-line text-sm">
+              {['Your first app', 'Your second app', 'Your third app'].map((t) => (
+                <li key={t} className="flex items-center justify-between py-3 text-ink">
+                  {t} <ArrowRight className="h-4 w-4 text-signal" />
+                </li>
+              ))}
+            </ul>
+            <figcaption className="mt-4 text-xs text-muted">Example layout. Only what you publish appears.</figcaption>
+          </figure>
+        </section>
+      )}
+
       {/* Operators — teachers section */}
       <section className="border-y border-line bg-white py-16 sm:py-20">
         <div className="wrap grid items-center gap-10 md:grid-cols-[auto_1fr]">
@@ -236,6 +290,16 @@ export default function HomePage() {
             <p className="mt-4 text-sm text-muted">100% open curriculum. Real code, real databases, real deployments.</p>
           </div>
         </div>
+      </section>
+
+      {/* Offer */}
+      <section className="wrap max-w-5xl py-16 text-center sm:py-20">
+        <p className="eyebrow text-signal">The offer</p>
+        <h2 className="mt-3 text-display text-ink">Every course is free</h2>
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
+          One free account opens all {catalog.length} courses.{studioOn ? ` Your first Studio builds are free too, then Studio is $${studioPlan.price} a month if you want to keep building there.` : ''} Live help is optional.
+        </p>
+        <JoinButton className="btn-primary mt-8 !rounded-lg !px-7 !py-3.5 text-base" />
       </section>
 
       {/* Workshops */}
@@ -286,6 +350,12 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <NewsStrip />
+
+      <section className="wrap py-10">
+        <NewsletterSignup source="home" />
       </section>
 
       {/* Dark closing CTA */}

@@ -75,3 +75,28 @@
 .prose-news h2 { @apply mt-12 mb-4 text-[1.45rem] leading-snug tracking-[-0.02em]; }
 .prose-news p { @apply my-5; }
 .prose-news p strong:first-child { @apply text-signal; }
+
+/* Dark homepage: re-skins the shared light components without touching other pages. */
+.lv-dark { background: #090D17; color: rgba(255,255,255,.9); }
+.lv-dark h1, .lv-dark h2, .lv-dark h3 { font-family: 'Crimson Pro', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+.lv-dark h3 { font-size: 1.3rem; line-height: 1.35; }
+.lv-dark .lv-accent { color: #5B9BFF; }
+.lv-dark .eyebrow { color: #8BB8FF; background: transparent; border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+.lv-dark .eyebrow.bg-signal\/10 { background: rgba(91,155,255,.12); padding-left: .625rem; padding-right: .625rem; }
+.lv-dark .text-ink, .lv-dark .hover\:text-ink:hover { color: #fff; }
+.lv-dark .text-ink\/80, .lv-dark .text-ink\/85, .lv-dark .text-ink\/70 { color: rgba(255,255,255,.78); }
+.lv-dark .text-muted { color: rgba(255,255,255,.62); }
+.lv-dark .text-muted\/70 { color: rgba(255,255,255,.45); }
+.lv-dark .text-signal, .lv-dark .group:hover .group-hover\:text-signal, .lv-dark .hover\:text-signal:hover { color: #8BB8FF; }
+.lv-dark .border-line, .lv-dark .border-line\/70 { border-color: rgba(255,255,255,.1); }
+.lv-dark .card, .lv-dark article.bg-white, .lv-dark form.bg-white, .lv-dark button.bg-white { background-color: rgba(255,255,255,.035); box-shadow: none; border-color: rgba(255,255,255,.1); }
+.lv-dark section.bg-white { background-color: rgba(255,255,255,.025); border-top-width: 1px; border-color: rgba(255,255,255,.05); }
+.lv-dark .bg-mist { background-color: rgba(255,255,255,.05); }
+.lv-dark .bg-navy\/5 { background-color: rgba(255,255,255,.08); }
+.lv-dark .btn-ghost { background: transparent; border-color: rgba(255,255,255,.2); color: #fff; }
+.lv-dark .btn-ghost:hover { border-color: #5B9BFF; color: #8BB8FF; }
+.lv-dark textarea { color: #fff; }
+.lv-dark textarea::placeholder { color: rgba(255,255,255,.4); }
+.lv-dark .hero-bg { background: #0E1628; border: 1px solid rgba(255,255,255,.1); }
+.lv-dark .text-growth, .lv-dark .text-violet, .lv-dark .text-\[\#0b8f70\], .lv-dark .text-\[\#1D4ED8\] { color: #8BB8FF; }
+.lv-dark .bg-growth\/10, .lv-dark .bg-violet\/10 { background-color: rgba(91,155,255,.12); }
